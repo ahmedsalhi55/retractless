@@ -1,0 +1,20 @@
+id: AU-HF-04
+title: Historical/foreign estimate - reliability with reference to Table 1 criteria
+source_ref: "ASX LR 5.12.4"
+source_id: ASXLR5
+severity: must_fix
+enabled: true
+applies_when: {regime: [AU], profile_any: [historical_estimate, foreign_code_estimate], material_project: true}
+check: {kind: llm}
+message: "The report does not comment on the reliability of the estimate with reference to the relevant JORC Table 1 criteria."
+fix: "Discuss reliability by reference to the JORC Table 1 criteria (sampling, assaying, data verification, estimation)."
+requirement: "Comment on the reliability of the historical or foreign estimates, including by reference to any of the criteria in Table 1 of the JORC Code which are relevant to understanding the reliability."
+fixtures:
+  fail:
+    - {text: "A historical estimate of 2 Mt at 3 g/t Au was reported in 1985 by Gold Corp.", context: {regime: au}}
+    - {text: "Historical resources of 5 Mt at 1.2% Cu were reported in 1979; they appear reasonable.", context: {regime: au}}
+    - {text: "The foreign estimate is 10 Mt at 1.2% Li2O (NI 43-101, 2024).", context: {regime: au}}
+  pass:
+    - {text: "The 1985 historical estimate is of uncertain reliability: sampling methods and QA/QC (JORC Table 1 Section 1) are undocumented, though drill spacing was 25 m.", context: {regime: au}}
+    - {text: "The 1979 historical resource is considered moderately reliable: assays were by fire assay and density was measured, but no check assays exist (Table 1 criteria).", context: {regime: au}}
+    - {text: "The NI 43-101 foreign estimate is considered reliable; sampling, assaying and estimation were documented in line with JORC Table 1 criteria.", context: {regime: au}}

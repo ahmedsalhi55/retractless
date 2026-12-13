@@ -1,0 +1,31 @@
+id: AU-CP-01
+title: Full Competent Person statement
+source_ref: "ASX LR 5.22(a)–(c); JORC cl.9"
+source_id: ASXLR5
+severity: must_fix
+enabled: true
+applies_when: {regime: [AU], profile_any: [exploration_info, resources, reserves, exploration_target], first_disclosure: true, material_project: true}
+check:
+  kind: hybrid
+  evaluator: full_cp_statement
+  params:
+    required: [name, relationship, professional_org, fairly_represents]
+    near_miss:
+      "named Competent Person": ["competent\\s+persons?\\b[^.]{0,200}(?-i:\\b(?:Mr|Ms|Mrs|Dr)\\.?\\s+[A-Z])", "(?-i:\\b(?:Mr|Ms|Mrs|Dr)\\.?\\s+[A-Z][a-z]+\\s+[A-Z][a-z]+)[^.]{0,200}competent\\s+person"]
+      "whether the CP is an employee/related party, or else their employer": ["competent\\s+persons?\\b[^.]{0,300}\\b(?:employee|consultant|director|independent|employed)\\b"]
+      "the CP's professional organisation": ["AusIMM|\\bAIG\\b|Recognised\\s+Professional\\s+Organisation|\\bRPO\\b"]
+      "that the information fairly represents information prepared by the CP": ["fairly\\s+represents?"]
+message: "The announcement lacks a full Competent Person statement: that the information is based on and fairly represents information prepared by a named CP, whether the CP is an employee or related party (or else their employer), and the CP's professional organisation."
+fix: "Add a full CP statement meeting ASX LR 5.22(a)–(c), copied from your approved template, naming the CP, their professional organisation and their relationship to the entity."
+todo: ["Copy the exact LR 5.22 requirements from https://asxonline.com/static/companies/files/listings/chapters/Chapter05.pdf into the fix text after legal review."]
+requirement: "A report of new or materially changed exploration results or estimates for a material project must include a statement that the information is based on, and fairly represents, information prepared by a named competent person, whether the CP is an employee or related party (and if not, the CP's employer), and the CP's professional organisation."
+required_items: ["named CP", "fairly represents", "employee/related party or employer", "professional organisation"]
+fixtures:
+  fail:
+    - {text: "Hole AB-25-01 intersected 12.4 g/t Au over 3.0 m.", context: {regime: au}}
+    - {text: "Hole AB-25-01 intersected 12.4 g/t Au over 3.0 m. The information in this announcement was compiled by Ann Brown, a Competent Person.", context: {regime: au}}
+    - {text: "Hole AB-25-01 intersected 12.4 g/t Au over 3.0 m. The information was compiled by Ann Brown, a Competent Person who is a Member of the AusIMM.", context: {regime: au}}
+  pass:
+    - {text: "Hole AB-25-01 intersected 12.4 g/t Au over 3.0 m. The information in this announcement that relates to Exploration Results is based on, and fairly represents, information compiled by Ann Brown, a Competent Person who is a Member of the Australasian Institute of Mining and Metallurgy and a full-time employee of the Company.", context: {regime: au}}
+    - {text: "Indicated Mineral Resources are 2.0 Mt at 1.1 g/t Au. This information is based on, and fairly represents, information compiled by Tom Green, a Competent Person who is a Member of the Australian Institute of Geoscientists and a consultant employed by Geo Services Pty Ltd.", context: {regime: au}}
+    - {text: "Channel samples returned 4.2 g/t Au over 6.5 m. The Exploration Results fairly represent information compiled by Sarah Lee, MAusIMM, a Competent Person and an employee of the Company.", context: {regime: au}}

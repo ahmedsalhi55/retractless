@@ -1,0 +1,20 @@
+id: CA-PEA-03
+title: Say how a new PEA affects an existing pre-feasibility or feasibility study
+source_ref: "NI 43-101 s.2.3(3)(c); 43-101CP s.2.3(4)"
+source_id: NI43101
+severity: must_fix
+enabled: true
+applies_when: {regime: [CA], profile_all: [pea, pfs_fs_terms, economic_analysis]}
+check: {kind: llm}
+message: "A PEA is disclosed while a pre-feasibility or feasibility study exists, without stating the PEA's impact on that study or whether it remains current."
+fix: "State the impact of the PEA on the existing PFS/FS and whether the earlier study remains current."
+requirement: "If a pre-feasibility or feasibility study is current, state the impact of the PEA results on that study."
+fixtures:
+  fail:
+    - "The PEA for the expansion shows an NPV of US$200M. The 2023 feasibility study covers the current pit."
+    - "Acme's new PEA outlines an IRR of 30%; a pre-feasibility study was completed in 2022."
+    - "The PEA case adds 5 years of mine life and US$80M of NPV to the PFS case."
+  pass:
+    - "The PEA for the expansion shows an NPV of US$200M. The 2023 feasibility study remains current and is not affected by the PEA."
+    - "Acme's new PEA outlines an IRR of 30%. The 2022 pre-feasibility study is no longer current and should not be relied on."
+    - "The PEA case adds 5 years of mine life and US$80M of NPV; the PFS remains current and the PEA does not change its results."

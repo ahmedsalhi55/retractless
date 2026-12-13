@@ -1,0 +1,19 @@
+id: AU-ET-04
+title: The exploration target is not a headline statement
+source_ref: "JORC cl.17"
+source_id: JORC2012
+severity: must_fix
+enabled: true
+applies_when: {regime: [AU], profile_all: [exploration_target, headline_present]}
+check: {kind: deterministic, evaluator: exploration_target_not_headline}
+message: "The exploration target appears in the headline or highlights."
+fix: "Remove the exploration target from the headline and highlights; report it in the body with the required caution."
+fixtures:
+  fail:
+    - {text: "# Acme Defines 20–30 Mt Exploration Target at Lithium Project\n\nThe Exploration Target of 20–30 Mt at 1.2–1.6% Li2O is conceptual in nature.", context: {regime: au}}
+    - {text: "Acme defines exploration target of 20–30 Mt at Lithium Project\n\nThe Exploration Target of 20–30 Mt at 1.2–1.6% Li2O is conceptual in nature.", context: {regime: au}}
+    - {text: "# Acme Lithium Update\n\n## Highlights\n\n- Exploration target of 20–30 Mt at 1.2–1.6% Li2O defined\n- Drilling continues\n\nThe Exploration Target is conceptual in nature.", context: {regime: au}}
+  pass:
+    - {text: "# Acme Lithium Drilling Update\n\nThe Exploration Target of 20–30 Mt at 1.2–1.6% Li2O is conceptual in nature.", context: {regime: au}}
+    - {text: "Acme reports drilling progress at Lithium Project\n\nAn Exploration Target of 5–8 Mt at 0.8–1.1% Cu was estimated.", context: {regime: au}}
+    - {text: "# Acme Lithium Update\n\n## Highlights\n\n- 12 holes drilled\n- Assays pending\n\nThe Exploration Target of 20–30 Mt at 1.2–1.6% Li2O is conceptual in nature.", context: {regime: au}}

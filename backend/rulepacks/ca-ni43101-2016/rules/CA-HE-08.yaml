@@ -1,0 +1,20 @@
+id: CA-HE-08
+title: Do not treat a historical estimate as current
+source_ref: "43-101CP s.2.4(5)"
+source_id: CP43101
+severity: must_fix
+enabled: true
+applies_when: {regime: [CA], profile_any: [historical_estimate]}
+check: {kind: llm}
+message: "The historical estimate appears to be treated as current: used in economics, added to current estimates, or described as something the company is 'building on'."
+fix: "Do not use the historical estimate in economics, do not add it to current estimates and do not describe current work as building on it."
+requirement: "A historical estimate must not be treated as current: it must not be used in economic analysis, added to current estimates, or described as being built on."
+fixtures:
+  fail:
+    - "Together with our new Inferred resource, the historical estimate brings total resources to 3 Moz."
+    - "We are building on the historical estimate of 2 Mt at 3 g/t Au."
+    - "At current gold prices, the historical estimate would generate an NPV of US$300M."
+  pass:
+    - "A historical estimate of 2 Mt at 3 g/t Au was reported in 1985. The Company is not treating it as current and it is not included in any current estimate."
+    - "The historical estimate is presented for information only and is not used in the PEA."
+    - "Drilling will test the area of the historical estimate."

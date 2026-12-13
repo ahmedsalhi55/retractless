@@ -1,0 +1,14 @@
+id: au-asx-ch5-jorc2026
+regime: AU
+title: "New JORC Code (being finalised) + ASX consultation - NOT IN FORCE"
+version: 0.1.0
+status: not_in_force
+notes:
+  - "Stub only (SPEC M10). JORC targeted finalisation in Q3-Q4 2026, then ASX consultation and a transition period."
+  - "No section mapping yet: the new clause numbers are not in SPEC. Add them from the final Code."
+sources:
+  - id: JORCREVIEW
+    title: "JORC Code review status (Aug 2026)"
+    url: https://www.jorc.org/docs/Update-on-the-JORC-Code-Review-August-2026.pdf
+section_mapping:
+  - {topic: "All JORC 2012 clauses used by au-asx-ch5-jorc2012", current_ref: "JORC 2012", proposed_ref: null, note: "TODO: map once the new Code is published"}

@@ -1,0 +1,20 @@
+id: AU-HF-01
+title: Historical/foreign estimate - source and date
+source_ref: "ASX LR 5.12.1"
+source_id: ASXLR5
+severity: must_fix
+enabled: true
+applies_when: {regime: [AU], profile_any: [historical_estimate, foreign_code_estimate], material_project: true}
+check: {kind: llm}
+message: "The historical or foreign estimate is reported without its source and date."
+fix: "State the source (report, author, company) and the date of the estimate."
+requirement: "State the source and date of the historical estimates or foreign estimates."
+fixtures:
+  fail:
+    - {text: "A historical estimate of 2 Mt at 3 g/t Au exists on the project.", context: {regime: au}}
+    - {text: "Historical resources of 5 Mt at 1.2% Cu are reported for the deposit.", context: {regime: au}}
+    - {text: "The project hosts a foreign estimate of 10 Mt at 1.2% Li2O.", context: {regime: au}}
+  pass:
+    - {text: "A historical estimate of 2 Mt at 3 g/t Au was reported by Gold Corp. in a 1985 report by J. Smith.", context: {regime: au}}
+    - {text: "Historical resources of 5 Mt at 1.2% Cu were reported in Noranda's 1979 annual report.", context: {regime: au}}
+    - {text: "The foreign estimate of 10 Mt at 1.2% Li2O was reported under NI 43-101 by Lithium Inc. on 5 May 2024.", context: {regime: au}}

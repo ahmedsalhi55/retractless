@@ -1,0 +1,20 @@
+id: CA-HE-04
+title: Historical estimate - say whether non-CIM categories are used, and which
+source_ref: "NI 43-101 s.2.4(d)"
+source_id: NI43101
+severity: must_fix
+enabled: true
+applies_when: {regime: [CA], profile_any: [historical_estimate]}
+check: {kind: llm}
+message: "The historical estimate is disclosed without saying whether it uses categories other than the CIM categories, and if so which ones."
+fix: "State the categories used in the historical estimate and whether they differ from the CIM categories."
+requirement: "State whether the historical estimate uses categories other than those in the CIM Definition Standards and, if so, include an explanation of the differences."
+fixtures:
+  fail:
+    - "A historical estimate of 2 Mt at 3 g/t Au was reported by Gold Corp. in 1985."
+    - "Noranda reported a historical resource of 5 Mt at 1.2% Cu in 1979."
+    - "The historical estimate is 1.1 Mt at 6 g/t Au (Brown, 1992)."
+  pass:
+    - "The 1985 historical estimate of 2 Mt at 3 g/t Au uses 'probable ore', a category that is not a CIM category."
+    - "Noranda's 1979 historical resource of 5 Mt at 1.2% Cu used 'drill-indicated reserves', which does not correspond to CIM categories."
+    - "The 1992 historical estimate used categories similar to CIM Indicated resources."

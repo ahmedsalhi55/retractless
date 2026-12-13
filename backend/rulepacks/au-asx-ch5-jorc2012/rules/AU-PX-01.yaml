@@ -1,0 +1,51 @@
+id: AU-PX-01
+title: Every required caution is proximate and equally prominent
+source_ref: "ASX GN31 s.2.6; ASX Compliance Update 08/24"
+source_id: ASXGN31
+severity: must_fix
+enabled: true
+applies_when: {regime: [AU], profile_any: [exploration_target, scoping_study, visual_estimate, historical_estimate, foreign_code_estimate, production_target]}
+check:
+  kind: style
+  evaluator: cautions_proximate
+  style: true
+  params:
+    cautions:
+      - name: exploration_target
+        trigger_flags: [exploration_target]
+        placement: adjacent
+        concepts:
+          conceptual: ["conceptual"]
+          insufficient_exploration: ["insufficient\\s+exploration", "exploration\\s+(?:has\\s+been\\s+|is\\s+)?insufficient"]
+      - name: scoping_study
+        trigger_flags: [scoping_study]
+        placement: adjacent
+        concepts:
+          low_level_study: ["low[- ]level\\s+(?:technical\\s+and\\s+economic\\s+)?(?:study|assessment)", "preliminary\\s+(?:technical\\s+and\\s+economic\\s+)?(?:study|assessment)"]
+          no_certainty: ["no\\s+certainty", "not\\s+certain", "uncertain"]
+      - name: visual_estimate
+        trigger_flags: [visual_estimate]
+        placement: adjacent
+        concepts:
+          no_substitute_for_lab: ["(?:no|not\\s+a)\\s+substitute\\s+for\\s+(?:laboratory|lab)", "not\\s+(?:a\\s+)?(?:proxy|substitute)\\s+for"]
+      - name: historical_foreign
+        trigger_flags: [historical_estimate, foreign_code_estimate]
+        placement: adjacent
+        concepts:
+          cp_insufficient_work: ["competent\\s+person\\s+has\\s+not\\s+(?:done|undertaken|completed|carried\\s+out)\\s+sufficient\\s+work"]
+      - name: inferred_production_target
+        trigger_flags: [production_target]
+        placement: adjacent
+        concepts:
+          low_geological_confidence: ["low\\s+level\\s+of\\s+geological\\s+confidence"]
+message: "A required cautionary statement is not proximate (same page; same or immediately preceding/following paragraph) or not equally prominent (same font, size, colour, emphasis; a heading if the information is a heading)."
+fix: "Move each caution next to the information it qualifies and format it exactly like that information."
+fixtures:
+  fail:
+    - {text: "Visual estimates show 5–10% chalcopyrite in hole AB-25-01.\n\n{size=7} Visual estimates are no substitute for laboratory analysis.", context: {regime: au}}
+    - {text: "Visual estimates show 5–10% chalcopyrite in hole AB-25-01.\n\nDrilling continues.\n\nThe Company is well funded.\n\nVisual estimates are no substitute for laboratory analysis.", context: {regime: au}}
+    - {text: "An Exploration Target of 20–30 Mt at 1.2–1.6% Li2O was estimated.\n\n{italic} The Exploration Target is conceptual in nature and there has been insufficient exploration to estimate a Mineral Resource.", context: {regime: au}}
+  pass:
+    - {text: "Visual estimates show 5–10% chalcopyrite in hole AB-25-01. Visual estimates are no substitute for laboratory analysis.", context: {regime: au}}
+    - {text: "An Exploration Target of 20–30 Mt at 1.2–1.6% Li2O was estimated.\n\nThe Exploration Target is conceptual in nature and there has been insufficient exploration to estimate a Mineral Resource.", context: {regime: au}}
+    - {text: "The Scoping Study outlines a post-tax NPV of A$450M. It is a low-level technical and economic study and there is no certainty its conclusions will be realised.", context: {regime: au}}

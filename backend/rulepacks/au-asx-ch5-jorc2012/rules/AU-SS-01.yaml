@@ -1,0 +1,31 @@
+id: AU-SS-01
+title: Scoping study caution in the same paragraph or immediately after
+source_ref: "JORC cl.38; ASX scoping study guidance"
+source_id: ASXSCOPING
+severity: must_fix
+enabled: true
+applies_when: {regime: [AU], profile_any: [scoping_study]}
+check:
+  kind: hybrid
+  evaluator: caution_statement
+  style: true
+  params:
+    trigger_flags: [scoping_study]
+    placement: same_or_next
+    concepts:
+      low_level_study: ["low[- ]level\\s+(?:technical\\s+and\\s+economic\\s+)?(?:study|assessment)", "preliminary\\s+(?:technical\\s+and\\s+economic\\s+)?(?:study|assessment)"]
+      not_sufficient_for_reserves: ["insufficient\\s+to\\s+support", "not\\s+sufficient\\s+to\\s+support", "does\\s+not\\s+support"]
+      no_economic_assurance: ["assur\\w*\\s+(?:of\\s+)?an\\s+economic", "economic\\s+development\\s+case"]
+      no_certainty: ["no\\s+certainty", "not\\s+certain", "uncertain"]
+message: "Scoping study results lack, in the same paragraph or immediately after, the caution that it is a low-level study, insufficient to support Ore Reserves or provide assurance of an economic development case, and that there is no certainty its conclusions will be realised."
+fix: "Copy the scoping-study cautionary statement required by JORC cl.38 and ASX guidance and place it in the same paragraph or immediately after the first results, in the same font."
+todo: ["Copy the exact wording from https://www.asx.com.au/content/dam/asx/about/compliance/asx-guidance-on-reporting-scoping-studies-with-checklist.pdf after legal review."]
+fixtures:
+  fail:
+    - {text: "The Scoping Study outlines a post-tax NPV of A$450M.", context: {regime: au}, styled: true}
+    - {text: "The Scoping Study outlines a post-tax NPV of A$450M.\n\nDrilling continues.\n\nThe Scoping Study is a low-level technical and economic study that is insufficient to support the estimation of Ore Reserves or to provide assurance of an economic development case, and there is no certainty that its conclusions will be realised.", context: {regime: au}, styled: true}
+    - {text: "The Scoping Study outlines a post-tax NPV of A$450M. It is a preliminary study.", context: {regime: au}, styled: true}
+  pass:
+    - {text: "The Scoping Study outlines a post-tax NPV of A$450M. The Scoping Study is a low-level technical and economic study that is insufficient to support the estimation of Ore Reserves or to provide assurance of an economic development case, and there is no certainty that its conclusions will be realised.", context: {regime: au}, styled: true}
+    - {text: "The Scoping Study outlines a post-tax NPV of A$450M.\n\nThe Scoping Study is a low-level technical and economic study that is insufficient to support the estimation of Ore Reserves or to provide assurance of an economic development case, and there is no certainty that its conclusions will be realised.", context: {regime: au}, styled: true}
+    - {text: "The scoping study indicates an IRR of 35%. As a preliminary technical and economic study it is not sufficient to support Ore Reserves or assure an economic development case; its conclusions are uncertain.", context: {regime: au}, styled: true}

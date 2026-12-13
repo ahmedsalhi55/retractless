@@ -1,0 +1,20 @@
+id: AU-HF-07
+title: Historical/foreign estimate - evaluation and exploration work needed to verify under JORC
+source_ref: "ASX LR 5.12.7"
+source_id: ASXLR5
+severity: must_fix
+enabled: true
+applies_when: {regime: [AU], profile_any: [historical_estimate, foreign_code_estimate], material_project: true}
+check: {kind: llm}
+message: "The report does not state the evaluation and/or exploration work required to verify the estimate as Mineral Resources or Ore Reserves under JORC."
+fix: "Describe the work needed (e.g. twin holes, re-assaying, new estimate) to report the estimate under JORC."
+requirement: "State the evaluation and/or exploration work that needs to be completed to verify the historical or foreign estimates as mineral resources or ore reserves in accordance with the JORC Code."
+fixtures:
+  fail:
+    - {text: "A historical estimate of 2 Mt at 3 g/t Au was reported in 1985 by Gold Corp.", context: {regime: au}}
+    - {text: "Historical resources of 5 Mt at 1.2% Cu were reported in 1979.", context: {regime: au}}
+    - {text: "The foreign estimate is 10 Mt at 1.2% Li2O (NI 43-101, 2024).", context: {regime: au}}
+  pass:
+    - {text: "To verify the 1985 historical estimate under JORC, the Company must drill 15 twin holes, re-assay core and prepare a new estimate.", context: {regime: au}}
+    - {text: "Verification of the 1979 historical resource requires database validation, density measurements and confirmation drilling.", context: {regime: au}}
+    - {text: "To report the foreign estimate under JORC, a Competent Person must review the data and re-estimate using JORC criteria.", context: {regime: au}}

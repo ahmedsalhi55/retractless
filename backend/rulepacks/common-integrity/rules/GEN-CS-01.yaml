@@ -1,0 +1,19 @@
+id: GEN-CS-01
+title: The same figure is quoted identically in headline, body and tables
+source_ref: "Integrity check (not a regulation)"
+source_id: INTEGRITY
+severity: should_fix
+enabled: true
+applies_when: {regime: [CA, AU], profile_any: [scientific_technical]}
+check: {kind: deterministic, evaluator: figure_consistency}
+message: "The same result is quoted with different figures in different places (headline, body or table)."
+fix: "Make every occurrence of the figure identical, checked against the source data."
+fixtures:
+  fail:
+    - "# Acme Intersects 12.4 g/t Au over 3.0 m in Hole AB-25-01\n\nHole AB-25-01 intersected 12.1 g/t Au over 3.0 m."
+    - "Hole AB-25-01 intersected 12.4 g/t Au over 3.0 m.\n\n| Hole ID | From (m) | To (m) | Width (m) | Au (g/t) |\n|---|---|---|---|---|\n| AB-25-01 | 120.0 | 123.0 | 3.0 | 14.2 |"
+    - "# Acme Reports Indicated Resource of 2.1 Mt at 5.4 g/t Au\n\nIndicated Mineral Resources are 2.3 Mt at 5.4 g/t Au."
+  pass:
+    - "# Acme Intersects 12.4 g/t Au over 3.0 m in Hole AB-25-01\n\nHole AB-25-01 intersected 12.4 g/t Au over 3.0 m."
+    - "Hole AB-25-01 intersected 12.4 g/t Au over 3.0 m.\n\n| Hole ID | From (m) | To (m) | Width (m) | Au (g/t) |\n|---|---|---|---|---|\n| AB-25-01 | 120.0 | 123.0 | 3.0 | 12.4 |"
+    - "# Acme Reports Indicated Resource of 2.1 Mt at 5.4 g/t Au\n\nIndicated Mineral Resources are 2.1 Mt at 5.4 g/t Au."

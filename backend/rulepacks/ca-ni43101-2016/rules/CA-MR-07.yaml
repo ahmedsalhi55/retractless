@@ -1,0 +1,21 @@
+id: CA-MR-07
+title: State key assumptions, parameters and methods, including cut-off grade and prices
+source_ref: "NI 43-101 s.3.4(c)"
+source_id: NI43101
+severity: must_fix
+enabled: true
+applies_when: {regime: [CA], profile_any: [resources, reserves]}
+check: {kind: llm}
+message: "The estimate is disclosed without its key assumptions, parameters and methods (including cut-off grade and metal prices)."
+fix: "Summarize the estimation method, key parameters, cut-off grade and metal price assumptions."
+requirement: "Identify the key assumptions, parameters and methods used to estimate the mineral resources or reserves, including cut-off grade and metal prices."
+required_items: ["key assumptions", "parameters", "estimation methods", "cut-off grade", "metal prices"]
+fixtures:
+  fail:
+    - "Indicated Mineral Resources are 2.0 Mt at 1.1 g/t Au."
+    - "Indicated Mineral Resources are 2.0 Mt at 1.1 g/t Au at a 0.3 g/t Au cut-off."
+    - "Probable Mineral Reserves are 3.1 Mt at 1.8 g/t Au, estimated by ordinary kriging."
+  pass:
+    - "Indicated Mineral Resources are 2.0 Mt at 1.1 g/t Au, estimated by ordinary kriging in 10 m blocks, constrained by an open-pit shell at US$1,800/oz Au and reported at a 0.3 g/t Au cut-off."
+    - "Inferred Mineral Resources of 3.0 Mt at 0.9% Cu were estimated by inverse distance squared using capped composites, a 0.2% Cu cut-off and US$4.00/lb Cu."
+    - "Probable Mineral Reserves are 3.1 Mt at 1.8 g/t Au using US$1,700/oz Au, 92% recovery, 10% dilution and a 0.9 g/t Au cut-off, based on a pit design."

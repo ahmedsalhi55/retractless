@@ -1,0 +1,24 @@
+id: CA-MR-03
+title: Do not add inferred resources to other categories
+source_ref: "NI 43-101 s.2.2(c)"
+source_id: NI43101
+severity: must_fix
+enabled: true
+applies_when:
+  regime: [CA]
+  profile_any: [resources]
+check:
+  kind: deterministic
+  evaluator: inferred_not_added
+message: "Inferred mineral resources appear to be added to measured and/or indicated resources (an M+I+I style total)."
+fix: "Report inferred resources on their own line. Remove any total that combines inferred with measured or indicated resources."
+why_it_matters: "Inferred resources have the lowest geological confidence; adding them to higher categories overstates the deposit."
+fixtures:
+  fail:
+    - "The deposit hosts a total Measured, Indicated and Inferred Mineral Resource of 12.5 Mt at 1.8 g/t Au for 723,000 oz."
+    - "MI&I resources now total 2.4 Moz gold."
+    - "Global resources (Indicated plus Inferred) of 30.1 Mt at 0.9% Cu were reported."
+  pass:
+    - "The deposit hosts Indicated Mineral Resources of 10.2 Mt at 1.9 g/t Au for 623,000 oz and Inferred Mineral Resources of 2.3 Mt at 1.4 g/t Au for 104,000 oz."
+    - "Measured and Indicated Mineral Resources total 8.1 Mt at 2.2 g/t Au for 573,000 oz, with an additional Inferred Mineral Resource of 1.5 Mt at 1.7 g/t Au for 82,000 oz."
+    - "Inferred Mineral Resources are reported separately and are not added to the other categories. Indicated: 4.0 Mt at 1.0% Cu. Inferred: 1.1 Mt at 0.8% Cu."

@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+/* Editorial, document-review look: warm paper on a desk, ink text, hairline rules.
+   Serif for the document being reviewed, system sans for the tool, mono for rule IDs. */
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, "Iowan Old Style", Georgia, serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
+
+  --color-desk: #efede8;
+  --color-paper: #fdfcf9;
+  --color-ink: #1d1c1a;
+  --color-muted: #6c685f;
+  --color-faint: #9a958b;
+  --color-hairline: #dcd8cf;
+  --color-fail: #a8261d;
+  --color-review: #8f5600;
+  --color-pass: #2e6a3b;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background: var(--color-desk);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: #e6dcc4;
+}
+
+/* Reviewer marks in the document. */
+.mark {
+  border-radius: 1px;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+.mark-fail {
+  background: color-mix(in srgb, var(--color-fail) 11%, transparent);
+  box-shadow: inset 0 -1.5px 0 color-mix(in srgb, var(--color-fail) 75%, transparent);
+}
+.mark-needs_review {
+  background: color-mix(in srgb, var(--color-review) 13%, transparent);
+  box-shadow: inset 0 -1.5px 0 color-mix(in srgb, var(--color-review) 55%, transparent);
+}
+.mark-selected.mark-fail {
+  background: color-mix(in srgb, var(--color-fail) 24%, transparent);
+}
+.mark-selected.mark-needs_review {
+  background: color-mix(in srgb, var(--color-review) 28%, transparent);
+}
+
+@keyframes flash {
+  0% { outline-color: var(--color-ink); }
+  100% { outline-color: transparent; }
+}
+.flash {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  animation: flash 1.2s ease-out;
+}
+
+/* Small caps labels used for section headings in the tool chrome. */
+.label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}

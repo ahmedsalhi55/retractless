@@ -1,0 +1,20 @@
+id: CA-ST-02
+title: Disclose a production decision not based on a feasibility study, with its added risk
+source_ref: "43-101CP s.4.2(6)"
+source_id: CP43101
+severity: should_fix
+enabled: true
+applies_when: {regime: [CA], profile_any: [production_decision]}
+check: {kind: llm}
+message: "A production decision is announced without saying whether it is based on a feasibility study of mineral reserves, and the added uncertainty and risk if it is not."
+fix: "State that the production decision is not based on a feasibility study of mineral reserves and describe the increased uncertainty and economic and technical risks."
+requirement: "If a production decision is not based on a feasibility study of mineral reserves demonstrating economic and technical viability, disclose this and the associated increased uncertainty and risk."
+fixtures:
+  fail:
+    - "The board approved a production decision for the Main project."
+    - "Acme has made a decision to commence production at the North pit."
+    - "The construction decision follows the positive PEA."
+  pass:
+    - "The board approved a production decision. The decision is not based on a feasibility study of mineral reserves, so there is increased uncertainty and risk of economic and technical failure."
+    - "Acme has made a decision to commence production based on a feasibility study of Proven and Probable Mineral Reserves."
+    - "The construction decision is based on the PEA only; there is a higher risk of economic and technical failure as no feasibility study of mineral reserves has been completed."

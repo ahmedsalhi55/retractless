@@ -1,0 +1,20 @@
+id: CA-HE-03
+title: Historical estimate - key assumptions, parameters and methods
+source_ref: "NI 43-101 s.2.4(c)"
+source_id: NI43101
+severity: must_fix
+enabled: true
+applies_when: {regime: [CA], profile_any: [historical_estimate]}
+check: {kind: llm}
+message: "The historical estimate is disclosed without its key assumptions, parameters and methods (to the extent known)."
+fix: "Describe the key assumptions, parameters and methods used for the historical estimate, to the extent known."
+requirement: "To the extent known, provide the key assumptions, parameters and methods used to prepare the historical estimate."
+fixtures:
+  fail:
+    - "A historical estimate of 2 Mt at 3 g/t Au was reported by Gold Corp. in 1985."
+    - "Noranda reported a historical resource of 5 Mt at 1.2% Cu in 1979."
+    - "The historical estimate is 1.1 Mt at 6 g/t Au (Brown, 1992)."
+  pass:
+    - "The 1985 historical estimate of 2 Mt at 3 g/t Au used polygonal methods on 40 holes with a 1 g/t Au cut-off."
+    - "Noranda's 1979 historical resource of 5 Mt at 1.2% Cu used cross-sections and a 0.5% Cu cut-off; other parameters are unknown."
+    - "The 1992 historical estimate used inverse distance weighting; the gold price assumed is not known."

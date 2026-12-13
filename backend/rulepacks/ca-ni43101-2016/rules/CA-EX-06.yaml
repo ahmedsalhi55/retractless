@@ -1,0 +1,21 @@
+id: CA-EX-06
+title: Disclose factors that could affect accuracy or reliability of results
+source_ref: "NI 43-101 s.3.3(2)(e)"
+source_id: NI43101
+severity: must_fix
+enabled: true
+applies_when: {regime: [CA], profile_any: [assay_results]}
+check: {kind: llm}
+message: "The disclosure does not discuss drilling, sampling, recovery or other factors that could materially affect the accuracy or reliability of the results."
+fix: "State any drilling, sampling or recovery factors (e.g. poor core recovery) that could affect the results, or that none are known."
+requirement: "Summarize any drilling, sampling, recovery or other factors that could materially affect the accuracy or reliability of the data."
+required_items: ["drilling/sampling/recovery factors affecting accuracy or reliability (or statement that none are known)"]
+fixtures:
+  fail:
+    - "Hole AB-25-01 intersected 12.4 g/t Au over 3.0 m."
+    - "Hole AB-25-02 returned 3.1 g/t Au over 6.0 m. Samples were split by diamond saw."
+    - "Grab samples returned up to 25.1 g/t Au."
+  pass:
+    - "Hole AB-25-01 intersected 12.4 g/t Au over 3.0 m. Core recovery averaged 98% and the Company is not aware of any drilling, sampling or recovery factors that could materially affect the results."
+    - "Hole AB-25-02 returned 3.1 g/t Au over 6.0 m. Core recovery in the fault zone was poor (60%), which may affect the reliability of this interval."
+    - "Grab samples returned up to 25.1 g/t Au. Grab samples are selective by nature and may not represent average grades."

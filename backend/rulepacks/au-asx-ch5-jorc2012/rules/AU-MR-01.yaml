@@ -1,0 +1,19 @@
+id: AU-MR-01
+title: Resource reporting - categories, contained metal, no global or aggregated totals
+source_ref: "JORC cl.26; ASX Compliance Update 08/24"
+source_id: JORC2012
+severity: must_fix
+enabled: true
+applies_when: {regime: [AU], profile_any: [resources]}
+check: {kind: deterministic, evaluator: resource_reporting_rules}
+message: "Resources are reported in a way JORC does not allow: combined categories without individual details, contained metal without tonnes and grade, a 'global resource' without categories, or resources aggregated with reserves."
+fix: "Report each JORC category with tonnes and grade (and contained metal), never a global or combined total without the categories, and never add resources to reserves."
+fixtures:
+  fail:
+    - {text: "MI&I resources now total 2.4 Moz gold.", context: {regime: au}}
+    - {text: "The global resource is 50 Mt at 1.0% Cu. Indicated Mineral Resources are 20 Mt at 1.1% Cu.", context: {regime: au}}
+    - {text: "Combined Mineral Resources and Ore Reserves total 30 Mt at 1.2 g/t Au. Indicated Mineral Resources are 20 Mt at 1.1 g/t Au.", context: {regime: au}}
+  pass:
+    - {text: "Indicated Mineral Resources are 2.0 Mt at 1.1 g/t Au for 71,000 oz and Inferred Mineral Resources are 1.0 Mt at 0.9 g/t Au for 29,000 oz.", context: {regime: au}}
+    - {text: "Measured Mineral Resources total 1.2 Mt at 2.5 g/t Au.", context: {regime: au}}
+    - {text: "Measured Mineral Resources are 1.0 Mt at 2.0 g/t Au and Indicated Mineral Resources are 3.0 Mt at 1.8 g/t Au, for Measured and Indicated Mineral Resources of 4.0 Mt at 1.85 g/t Au.", context: {regime: au}}

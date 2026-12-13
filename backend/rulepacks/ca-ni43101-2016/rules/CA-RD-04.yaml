@@ -1,0 +1,26 @@
+id: CA-RD-04
+title: Show each metal's grade whenever a metal-equivalent grade is disclosed
+source_ref: "NI 43-101 s.2.3(1)(d)"
+source_id: NI43101
+severity: must_fix
+enabled: true
+applies_when:
+  regime: [CA]
+  profile_any: [metal_equivalent]
+check:
+  kind: deterministic
+  evaluator: metal_equivalent_components
+  params:
+    min_component_elements: 2
+message: "A metal-equivalent grade is disclosed without the grade of each metal that makes it up."
+fix: "Next to every metal-equivalent grade, give the individual grade of each contributing metal (e.g. '245 g/t AgEq (180 g/t Ag and 0.75 g/t Au)')."
+requirement: "A metal or mineral equivalent grade for a multiple commodity sample, mineralized zone or deposit may be disclosed only if the grade of each metal or mineral used to establish it is also disclosed."
+fixtures:
+  fail:
+    - "Hole SV-24-11 returned 245 g/t AgEq over 8.0 m."
+    - "Highlights include 3.1 g/t AuEq over 12.0 m in hole GD-25-03."
+    - "The intercept graded 1.9% CuEq across 30.0 metres."
+  pass:
+    - "Hole SV-24-11 returned 245 g/t AgEq (180 g/t Ag and 0.75 g/t Au) over 8.0 m."
+    - "Hole GD-25-03 intersected 3.1 g/t AuEq over 12.0 m, comprising 2.4 g/t Au and 0.45% Cu."
+    - "The intercept graded 1.9% CuEq across 30.0 metres (1.2% Cu, 0.6 g/t Au and 4.1 g/t Ag)."

@@ -1,0 +1,31 @@
+id: CA-ET-02
+title: Equally prominent conceptual-nature caution for exploration targets
+source_ref: "NI 43-101 s.2.3(2)(a)"
+source_id: NI43101
+severity: must_fix
+enabled: true
+applies_when: {regime: [CA], profile_any: [exploration_target]}
+check:
+  kind: hybrid
+  evaluator: caution_statement
+  style: true
+  params:
+    trigger_flags: [exploration_target]
+    placement: anywhere
+    concepts:
+      conceptual: ["conceptual"]
+      insufficient_exploration: ["insufficient\\s+exploration", "exploration\\s+(?:has\\s+been\\s+|is\\s+)?insufficient", "not\\s+(?:been\\s+)?sufficient"]
+      uncertain_result: ["uncertain", "no\\s+certainty", "not\\s+certain"]
+message: "The exploration target lacks an equally prominent statement that it is conceptual, that exploration is insufficient to define a mineral resource, and that it is uncertain further exploration will delineate one."
+fix: "Add the s.2.3(2)(a) cautionary statement, copied word-for-word from NI 43-101, with the same type size and emphasis as the target."
+todo: ["Copy the exact s.2.3(2)(a) wording from https://osc.ca/sites/default/files/2024-04/ni_20230609_43-101_unofficial-consolidation.pdf after legal review."]
+why_it_matters: "CSA Staff Notice 43-309: 79% of reviewed exploration-target disclosures were non-compliant."
+fixtures:
+  fail:
+    - {text: "The Company has an exploration target of 20–30 Mt at 1.2–1.6% Li2O.", styled: true}
+    - {text: "The Company has an exploration target of 20–30 Mt at 1.2–1.6% Li2O.\n\n{size=8} The potential quantity and grade is conceptual in nature, there has been insufficient exploration to define a mineral resource and it is uncertain if further exploration will result in the target being delineated as a mineral resource.", styled: true}
+    - {text: "The exploration target of 20–30 Mt at 1.2–1.6% Li2O is conceptual in nature.", styled: true}
+  pass:
+    - {text: "The Company has an exploration target of 20–30 Mt at 1.2–1.6% Li2O. The potential quantity and grade is conceptual in nature, there has been insufficient exploration to define a mineral resource and it is uncertain if further exploration will result in the target being delineated as a mineral resource.", styled: true}
+    - {text: "The Company has an exploration target of 20–30 Mt at 1.2–1.6% Li2O.\n\nThe potential quantity and grade is conceptual in nature, there has been insufficient exploration to define a mineral resource and it is uncertain if further exploration will result in the target being delineated as a mineral resource.", styled: true}
+    - {text: "An exploration target of 5–8 Mt at 0.8–1.1% Cu has been estimated. This target is conceptual; exploration is insufficient to define a mineral resource and there is no certainty that further work will delineate one.", styled: true}

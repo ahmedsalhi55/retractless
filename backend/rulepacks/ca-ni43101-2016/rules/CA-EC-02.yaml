@@ -1,0 +1,20 @@
+id: CA-EC-02
+title: Reminder - economic projections may require a supporting technical report
+source_ref: "CSA SN 43-309; s.4.2"
+source_id: SN43309
+severity: check
+enabled: true
+applies_when: {regime: [CA], profile_any: [economic_analysis]}
+check: {kind: llm}
+message: "Economic projections (production rate, capex/opex, cash flows) may trigger a technical report. Confirm one supports them."
+fix: "Confirm with your QP and counsel that a filed technical report supports the economic projections, and reference it."
+requirement: "Economic projections such as production rates, capital or operating costs and cash flows may trigger a technical report requirement; check whether the disclosure references a supporting technical report."
+fixtures:
+  fail:
+    - "We expect annual production of 150,000 oz at an AISC of US$900/oz."
+    - "Initial capex is estimated at US$320M with annual free cash flow of US$100M."
+    - "The project could generate an after-tax NPV of US$450M."
+  pass:
+    - "The PEA technical report filed on SEDAR+ supports annual production of 150,000 oz at an AISC of US$900/oz."
+    - "Initial capex of US$320M is from the feasibility study technical report filed in March 2025."
+    - "The after-tax NPV of US$450M is from the PEA; a technical report will be filed within 45 days."

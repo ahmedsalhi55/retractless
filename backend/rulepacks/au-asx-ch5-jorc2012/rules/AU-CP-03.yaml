@@ -1,0 +1,21 @@
+id: AU-CP-03
+title: Streamlined CP statement only for previously reported, unchanged information
+source_ref: "ASX LR 5.23"
+source_id: ASXLR5
+severity: must_fix
+enabled: true
+applies_when: {regime: [AU], profile_any: [streamlined_cp_statement]}
+check: {kind: llm}
+message: "A streamlined CP statement is used, but it does not cross-reference the original announcement, confirm no new material information, or (for estimates) confirm assumptions are unchanged - or the information is new."
+fix: "Use the streamlined statement only for previously reported, unchanged information; cross-reference the original announcement and include the LR 5.23 confirmations."
+requirement: "A streamlined competent person statement may only be used for information previously reported; it must cross-reference the original market announcement and confirm the entity is not aware of new information or data that materially affects it and, for estimates, that material assumptions and technical parameters continue to apply and have not materially changed."
+required_items: ["cross-reference to the original announcement", "confirmation of no new material information", "for estimates: assumptions unchanged"]
+fixtures:
+  fail:
+    - {text: "Hole AB-25-01 returned 12.4 g/t Au over 3.0 m. The Company is not aware of any new information or data that materially affects the information.", context: {regime: au}}
+    - {text: "Indicated Mineral Resources are 2.0 Mt at 1.1 g/t Au (refer original announcement). The Company is not aware of any new information or data that materially affects it.", context: {regime: au}}
+    - {text: "The new drilling results in this release were previously reported in our original announcement. The Company is not aware of any new information or data that materially affects them.", context: {regime: au}}
+  pass:
+    - {text: "Exploration results were first reported in the announcement dated 3 March 2025 'Drilling Update'. The Company confirms it is not aware of any new information or data that materially affects the information included in that announcement.", context: {regime: au}}
+    - {text: "The Mineral Resource was reported on 1 May 2025 ('Maiden Resource'). The Company is not aware of any new information or data that materially affects it, and all material assumptions and technical parameters continue to apply and have not materially changed.", context: {regime: au}}
+    - {text: "Results referred to in this presentation were originally reported in the ASX announcement of 10 June 2025; the Company is not aware of any new information or data that materially affects the information in that announcement.", context: {regime: au}}

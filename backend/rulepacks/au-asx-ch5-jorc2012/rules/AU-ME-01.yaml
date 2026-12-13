@@ -1,0 +1,24 @@
+id: AU-ME-01
+title: Metal equivalents - grades, prices, recoveries, recoverability opinion and formula
+source_ref: "JORC cl.50; ASX Compliance Update 01/25"
+source_id: JORC2012
+severity: must_fix
+enabled: true
+applies_when: {regime: [AU], profile_any: [metal_equivalent]}
+check:
+  kind: hybrid
+  evaluator: metal_equivalent_disclosure
+  params: {required: [component_grades, prices, recoveries, opinion, formula]}
+message: "Metal equivalents are reported without all of: each metal's grade, the assumed price per metal (a 'spot price' reference alone is not enough), the assumed recovery per metal and its basis, the company's opinion that all elements have reasonable potential to be recovered and sold, and the formula."
+fix: "Add each metal's grade, the assumed price and recovery for each metal (with basis), the recoverability opinion statement required by JORC cl.50, and the formula."
+todo: ["Copy the exact JORC cl.50 requirements from https://jorc.org/docs/jorc_code2012.pdf after legal review."]
+requirement: "Metal equivalent reporting must include the individual grades of all metals, the assumed commodity prices, the assumed metallurgical recoveries and their basis, the company's opinion that all elements have reasonable potential to be recovered and sold, and the formula."
+fixtures:
+  fail:
+    - {text: "Hole SV-24-11 returned 245 g/t AgEq over 8.0 m.", context: {regime: au}}
+    - {text: "Hole SV-24-11 returned 245 g/t AgEq (180 g/t Ag and 0.75 g/t Au) over 8.0 m. AgEq = Ag + Au × 80 using US$24/oz Ag and US$1,900/oz Au and recoveries of 90%.", context: {regime: au}}
+    - {text: "Hole GD-25-03 intersected 3.1 g/t AuEq over 12.0 m (2.4 g/t Au and 0.45% Cu), calculated using spot prices and recoveries of 92% Au and 88% Cu. The formula is AuEq = Au + 1.5 × Cu. All metals have reasonable potential to be recovered and sold.", context: {regime: au}}
+  pass:
+    - {text: "Hole SV-24-11 returned 245 g/t AgEq (180 g/t Ag and 0.75 g/t Au) over 8.0 m. AgEq = Ag + Au × 80 using US$24/oz Ag and US$1,900/oz Au and recoveries of 90% for both metals from testwork. In the Company's opinion all metals have reasonable potential to be recovered and sold.", context: {regime: au}}
+    - {text: "Hole GD-25-03 intersected 3.1 g/t AuEq over 12.0 m (2.4 g/t Au and 0.45% Cu). AuEq is calculated as Au + 1.5 × Cu using US$1,900/oz Au, US$4.00/lb Cu and metallurgical recoveries of 92% Au and 88% Cu. Both metals have reasonable potential to be recovered and sold.", context: {regime: au}}
+    - {text: "The intercept graded 1.9% CuEq across 30.0 metres (1.2% Cu, 0.6 g/t Au and 4.1 g/t Ag). The CuEq formula uses US$4.00/lb Cu, US$1,900/oz Au and US$24/oz Ag with recoveries of 90%, 75% and 70% based on testwork; the Company believes all elements have reasonable potential to be recovered and sold.", context: {regime: au}}

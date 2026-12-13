@@ -1,0 +1,20 @@
+id: CA-EC-01
+title: Give after-tax economic results, not only pre-tax
+source_ref: "CSA SN 43-309 (37% pre-tax only)"
+source_id: SN43309
+severity: should_fix
+enabled: true
+applies_when: {regime: [CA], profile_any: [economic_analysis]}
+check: {kind: llm}
+message: "Economic results are given only on a pre-tax basis."
+fix: "Add the after-tax NPV and IRR alongside the pre-tax figures."
+requirement: "Economic results (NPV, IRR, payback) should include after-tax figures, not only pre-tax figures."
+fixtures:
+  fail:
+    - "The PEA shows a pre-tax NPV of US$600M and a pre-tax IRR of 32%."
+    - "The project's pre-tax NPV5% is US$410M."
+    - "Before-tax IRR is 28% with a 2.1-year payback."
+  pass:
+    - "The PEA shows a pre-tax NPV of US$600M (after-tax US$450M) and a pre-tax IRR of 32% (after-tax 25%)."
+    - "The project's after-tax NPV5% is US$310M and after-tax IRR is 21%."
+    - "After-tax IRR is 22% with a 2.4-year after-tax payback."

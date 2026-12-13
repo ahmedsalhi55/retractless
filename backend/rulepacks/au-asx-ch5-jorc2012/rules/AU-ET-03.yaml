@@ -1,0 +1,21 @@
+id: AU-ET-03
+title: Exploration target - detailed basis, level of exploration, planned testing and timeframe
+source_ref: "JORC cl.17"
+source_id: JORC2012
+severity: must_fix
+enabled: true
+applies_when: {regime: [AU], profile_any: [exploration_target]}
+check: {kind: llm}
+message: "The exploration target is reported without a detailed explanation of its basis (including the level of exploration done) and the proposed exploration activities and timeframe to test it."
+fix: "Explain the basis of the target and the exploration done, and describe the planned work and when it will occur."
+requirement: "An exploration target must be accompanied by a detailed explanation of the basis for the statement, including the level of exploration activity already completed, and the proposed exploration activities designed to test it with the timeframe."
+required_items: ["basis of the target", "level of exploration completed", "planned testing activities", "timeframe"]
+fixtures:
+  fail:
+    - {text: "The Exploration Target is 20–30 Mt at 1.2–1.6% Li2O.", context: {regime: au}}
+    - {text: "The Exploration Target of 5–8 Mt at 0.8–1.1% Cu is based on drilling.", context: {regime: au}}
+    - {text: "An Exploration Target of 10–15 Mt at 1.8–2.4 g/t Au will be tested.", context: {regime: au}}
+  pass:
+    - {text: "The Exploration Target of 20–30 Mt at 1.2–1.6% Li2O is based on 15 drill holes and mapping over 2 km of strike. A 40-hole program to test it is planned for the first half of 2026.", context: {regime: au}}
+    - {text: "The Exploration Target of 5–8 Mt at 0.8–1.1% Cu is based on geophysics and 40 surface samples; 20 holes will test it between March and June 2026.", context: {regime: au}}
+    - {text: "The Exploration Target of 10–15 Mt at 1.8–2.4 g/t Au is based on 22 historical holes; a 5,000 m RC program is scheduled for Q2 2026.", context: {regime: au}}

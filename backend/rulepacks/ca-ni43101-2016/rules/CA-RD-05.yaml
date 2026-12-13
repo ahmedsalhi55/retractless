@@ -1,0 +1,22 @@
+id: CA-RD-05
+title: State prices, recoveries and formula for metal equivalents (best practice)
+source_ref: "Industry practice (see AU-ME-01); not an NI 43-101 requirement"
+source_id: PRACTICE
+severity: check
+enabled: true
+applies_when: {regime: [CA], profile_any: [metal_equivalent]}
+check:
+  kind: deterministic
+  evaluator: metal_equivalent_disclosure
+  params: {required: [prices, recoveries, formula]}
+message: "The metal-equivalent calculation does not state the metal prices, recoveries and formula used."
+fix: "Below the first metal-equivalent figure, state the metal prices, the recovery assumed for each metal and the formula."
+fixtures:
+  fail:
+    - "Hole SV-24-11 returned 245 g/t AgEq (180 g/t Ag and 0.75 g/t Au) over 8.0 m."
+    - "Hole SV-24-11 returned 245 g/t AgEq (180 g/t Ag and 0.75 g/t Au) over 8.0 m. Metal prices of US$24/oz Ag and US$1,900/oz Au were used."
+    - "Hole GD-25-03 intersected 3.1 g/t AuEq over 12.0 m (2.4 g/t Au and 0.45% Cu). AuEq = Au + Cu × 1.5 using US$1,900/oz Au and US$4.00/lb Cu."
+  pass:
+    - "Hole SV-24-11 returned 245 g/t AgEq (180 g/t Ag and 0.75 g/t Au) over 8.0 m. AgEq is calculated as Ag + (Au × 80) using US$24/oz Ag and US$1,900/oz Au and assumed recoveries of 90% for both metals."
+    - "Hole GD-25-03 intersected 3.1 g/t AuEq over 12.0 m (2.4 g/t Au and 0.45% Cu). AuEq = Au + Cu × 1.5 using US$1,900/oz Au and US$4.00/lb Cu, with recoveries of 92% Au and 88% Cu."
+    - "The intercept graded 1.9% CuEq across 30.0 metres (1.2% Cu, 0.6 g/t Au and 4.1 g/t Ag). The CuEq formula uses US$4.00/lb Cu, US$1,900/oz Au, US$24/oz Ag and metallurgical recoveries of 90%, 75% and 70%."

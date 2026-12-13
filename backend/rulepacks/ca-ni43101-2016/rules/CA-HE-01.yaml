@@ -1,0 +1,20 @@
+id: CA-HE-01
+title: Historical estimate - give the original source and date
+source_ref: "NI 43-101 s.2.4(a); 43-101CP s.2.4(2)"
+source_id: NI43101
+severity: must_fix
+enabled: true
+applies_when: {regime: [CA], profile_any: [historical_estimate]}
+check: {kind: llm}
+message: "The historical estimate is disclosed without its original source and date (a third-party database is not the original source)."
+fix: "Cite the original source (author, company, report title) and the date of the historical estimate."
+requirement: "Identify the source and date of the historical estimate, citing the original source rather than a third-party database."
+fixtures:
+  fail:
+    - "A historical estimate of 2 Mt at 3 g/t Au exists on the property."
+    - "According to the provincial MINFILE database, a historical resource of 5 Mt at 1.2% Cu is reported."
+    - "Historical resources of 1 Moz gold were reported in the past."
+  pass:
+    - "A historical estimate of 2 Mt at 3 g/t Au was reported by Gold Corp. in a 1985 company report by J. Smith."
+    - "Noranda reported a historical resource of 5 Mt at 1.2% Cu in its 1979 annual report."
+    - "The historical estimate (Brown, 1992, report for Big Mines Ltd.) is 1.1 Mt at 6 g/t Au."

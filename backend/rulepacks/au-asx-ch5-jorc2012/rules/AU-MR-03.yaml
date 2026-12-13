@@ -1,0 +1,21 @@
+id: AU-MR-03
+title: New or changed resources - fair and balanced summary of the LR 5.8.1 items
+source_ref: "ASX LR 5.8.1"
+source_id: ASXLR5
+severity: must_fix
+enabled: true
+applies_when: {regime: [AU], profile_any: [resources], first_disclosure: true, material_project: true}
+check: {kind: llm}
+message: "A new or materially changed Mineral Resource is reported without a fair and balanced summary of all LR 5.8.1 items."
+fix: "Summarize: geology and interpretation; sampling and sub-sampling; drilling techniques; classification criteria (incl. drill/data spacing); sample analysis method; estimation methodology; cut-off grade(s) and basis; mining, metallurgical and other modifying factors."
+requirement: "A report of a new or materially changed mineral resource estimate for a material project must include a fair and balanced summary of each of the LR 5.8.1 items."
+required_items: ["geology and geological interpretation", "sampling and sub-sampling techniques", "drilling techniques", "classification criteria including drill and data spacing", "sample analysis method", "estimation methodology", "cut-off grade(s) and basis", "mining, metallurgical and other modifying factors"]
+fixtures:
+  fail:
+    - {text: "Indicated Mineral Resources are 2.0 Mt at 1.1 g/t Au.", context: {regime: au}}
+    - {text: "The maiden Inferred Mineral Resource is 3.0 Mt at 0.9% Cu, estimated by ordinary kriging.", context: {regime: au}}
+    - {text: "Measured Mineral Resources total 1.2 Mt at 2.5 g/t Au at a 0.5 g/t Au cut-off. Drilling was by RC.", context: {regime: au}}
+  pass:
+    - {text: "Indicated Mineral Resources are 2.0 Mt at 1.1 g/t Au. Geology: shear-hosted quartz veins. Sampling: half core at 1 m. Drilling: HQ diamond. Classification: Indicated at 25 m spacing. Analysis: 50 g fire assay. Estimation: ordinary kriging. Cut-off: 0.5 g/t Au based on A$3,000/oz. Modifying factors: open pit, 92% recovery from testwork.", context: {regime: au}}
+    - {text: "The Inferred Mineral Resource of 3.0 Mt at 0.9% Cu is in a porphyry; RC and diamond drilling sampled at 1-2 m; Inferred at 80 m spacing; four-acid ICP analysis; inverse distance estimation; 0.2% Cu cut-off from pit optimisation; open pit mining and 88% flotation recovery assumed.", context: {regime: au}}
+    - {text: "Measured Mineral Resources of 1.2 Mt at 2.5 g/t Au: BIF-hosted gold, diamond drilling with whole-core sampling, Measured at 12.5 m spacing, PhotonAssay analysis, ordinary kriging, 0.8 g/t Au cut-off for underground stoping, 95% CIL recovery.", context: {regime: au}}

@@ -1,0 +1,26 @@
+id: GEN-AR-01
+title: Contained metal matches tonnes x grade
+source_ref: "Integrity check (not a regulation)"
+source_id: INTEGRITY
+severity: should_fix
+enabled: true
+applies_when:
+  regime: [CA, AU]
+  profile_any: [resources, reserves]
+check:
+  kind: deterministic
+  evaluator: contained_metal_arithmetic
+  params:
+    tolerance_pct: 2.0
+    use_rounding_tolerance: true
+message: "Contained metal does not match tonnes x grade within the allowed tolerance."
+fix: "Recalculate the contained metal (tonnes x grade / 31.1035 for g/t to troy ounces; tonnes x % for base metals) and correct the figure or the inputs."
+fixtures:
+  fail:
+    - "Indicated Mineral Resource of 2.1 Mt at 5.4 g/t Au for 465,000 oz."
+    - "Measured Resources of 10.0 Mt at 1.00% Cu containing 150,000 t copper."
+    - "Inferred Resources of 5.0 Mt at 2.0 g/t Au for 1.2 Moz."
+  pass:
+    - "Indicated Mineral Resource of 2.1 Mt at 5.4 g/t Au for 365,000 oz."
+    - "Measured Resources of 10.0 Mt at 1.00% Cu containing 100,000 t copper."
+    - "Probable Ore Reserves of 12.4 Mt at 0.52% Cu for 142 Mlb copper."

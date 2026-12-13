@@ -1,0 +1,20 @@
+id: CA-MR-08
+title: Identify known risks that could materially affect potential development
+source_ref: "NI 43-101 s.3.4(d)"
+source_id: NI43101
+severity: must_fix
+enabled: true
+applies_when: {regime: [CA], profile_any: [resources, reserves]}
+check: {kind: llm}
+message: "The estimate is disclosed without identifying known legal, political, environmental or other risks that could materially affect potential development."
+fix: "State any known legal, political, environmental or other risks that could materially affect development, or that none are known."
+requirement: "Identify any known legal, political, environmental or other risks that could materially affect the potential development of the mineral resources or reserves."
+fixtures:
+  fail:
+    - "Indicated Mineral Resources are 2.0 Mt at 1.1 g/t Au."
+    - "Inferred Mineral Resources are 3.0 Mt at 0.9% Cu at a 0.2% Cu cut-off."
+    - "Probable Mineral Reserves are 3.1 Mt at 1.8 g/t Au."
+  pass:
+    - "Indicated Mineral Resources are 2.0 Mt at 1.1 g/t Au. The Company is not aware of any legal, political, environmental or other risks that could materially affect the potential development of the resources."
+    - "Inferred Mineral Resources are 3.0 Mt at 0.9% Cu. Part of the deposit lies under a protected wetland, which could materially affect development."
+    - "Probable Mineral Reserves are 3.1 Mt at 1.8 g/t Au. A First Nations consultation process is ongoing and permitting risk could affect development timing."

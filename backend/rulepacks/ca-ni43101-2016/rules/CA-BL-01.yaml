@@ -1,0 +1,20 @@
+id: CA-BL-01
+title: Headlines and highlights are balanced, not only the best intercepts
+source_ref: "43-101CP s.3.5; CP general guidance (6) on misleading disclosure"
+source_id: CP43101
+severity: should_fix
+enabled: true
+applies_when: {regime: [CA], profile_all: [assay_results, headline_present]}
+check: {kind: llm}
+message: "The headline or highlights show only the best intercepts without context; the disclosure as a whole may not be balanced."
+fix: "Give context in the headline/highlights (e.g. number of holes, range of results) and report low as well as high results in the body."
+requirement: "The disclosure as a whole must be factual, complete and balanced; a headline or highlights showing only the best intercepts without context may be misleading."
+fixtures:
+  fail:
+    - "# Acme Hits 45.2 g/t Au over 2.0 m\n\nOf 20 holes drilled, one returned 45.2 g/t Au over 2.0 m."
+    - "# Bonanza Grades at Main Zone\n\nHole AB-25-01 returned 88.0 g/t Au over 0.5 m."
+    - "## Highlights\n\n- 45.2 g/t Au over 2.0 m\n- 33.1 g/t Au over 1.0 m\n\nTwenty holes were drilled; most returned below 0.5 g/t Au."
+  pass:
+    - "# Acme Reports Results from 20-Hole Program at Main Zone\n\nTwenty holes were drilled; results range from 0.1 g/t Au to 45.2 g/t Au over 2.0 m, with 12 holes below 0.5 g/t Au."
+    - "# Acme Drilling Update\n\nHole AB-25-01 returned 12.4 g/t Au over 3.0 m; the other five holes returned 0.2 to 1.5 g/t Au."
+    - "## Highlights\n\n- 20 holes drilled; 8 intersected the zone\n- Best result 12.4 g/t Au over 3.0 m; median 0.8 g/t Au\n\nAll results are listed in Table 1."

@@ -1,0 +1,10 @@
+id: common-integrity
+regime: COMMON
+title: "Integrity checks: arithmetic, units and consistency (quality checks, not regulations)"
+version: 1.0.0
+status: quality_checks
+notes:
+  - "These checks are not regulatory requirements. They catch arithmetic, unit and consistency errors."
+sources:
+  - id: INTEGRITY
+    title: "Retractless quality checks (SPEC section 12.3) - not a regulation"

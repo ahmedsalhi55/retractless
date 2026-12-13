@@ -1,0 +1,20 @@
+id: CA-ADJ-01
+title: Keep adjacent-property information separate and do not imply similar results
+source_ref: "43-101CP s.3.3"
+source_id: CP43101
+severity: should_fix
+enabled: true
+applies_when: {regime: [CA], profile_any: [adjacent_property]}
+check: {kind: llm}
+message: "Information about an adjacent property is not clearly separated from the company's property, or implies similar results on the company's property."
+fix: "Identify the source of the adjacent-property information, state that it is not necessarily indicative of mineralization on the company's property, and keep it separate."
+requirement: "Disclosure about an adjacent property must identify its source, clearly distinguish it from the issuer's property, and not imply that the issuer's property will have similar mineralization."
+fixtures:
+  fail:
+    - "Our property is adjacent to Big Mining's 5 Moz deposit, so we expect similar grades."
+    - "The neighbouring mine produced 2 Moz; our claims cover the same trend."
+    - "Contiguous to a world-class discovery, the project is well placed for success."
+  pass:
+    - "The property is adjacent to Big Mining's Main deposit (source: Big Mining website). Mineralization on adjacent properties is not necessarily indicative of mineralization on the Company's property."
+    - "Results from the neighbouring property have not been verified by the QP and are not indicative of results on our property."
+    - "Hole AB-25-01 returned 12.4 g/t Au over 3.0 m on the Company's property."

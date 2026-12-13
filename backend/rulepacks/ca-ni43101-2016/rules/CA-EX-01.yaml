@@ -1,0 +1,22 @@
+id: CA-EX-01
+title: Summarize material results, interpretation and QA/QC
+source_ref: "NI 43-101 s.3.3(1)(a)–(c)"
+source_id: NI43101
+severity: must_fix
+enabled: true
+applies_when: {regime: [CA], profile_any: [exploration_info]}
+check: {kind: llm}
+message: "Exploration information is disclosed without a summary of the material results, their interpretation, and the QA/QC measures applied."
+fix: "Add a short summary of the material results, how they are interpreted, and the QA/QC program (standards, blanks, duplicates, chain of custody)."
+why_it_matters: "CSA Staff Notice 43-309: 67% of reviewed presentations had no QA/QC summary."
+requirement: "When disclosing exploration information, include a summary of the material results, an interpretation of the results, and a description of the quality assurance and quality control measures applied."
+required_items: ["summary of material results", "interpretation of results", "QA/QC measures"]
+fixtures:
+  fail:
+    - "Hole AB-25-01 intersected 12.4 g/t Au over 3.0 m."
+    - "Hole AB-25-01 intersected 12.4 g/t Au over 3.0 m. The zone is interpreted as a shear-hosted vein."
+    - "The 2025 drill program of 12 holes returned 12.4 g/t Au over 3.0 m in hole AB-25-01. Certified reference materials were inserted."
+  pass:
+    - "The 2025 program of 12 holes intersected the Main zone in 10 holes, best 12.4 g/t Au over 3.0 m in AB-25-01. The zone is interpreted as a steep shear-hosted vein. QA/QC included certified standards, blanks and field duplicates inserted every 20 samples."
+    - "Twelve holes tested the North zone; results range from 0.2 to 12.4 g/t Au. Mineralization is interpreted to follow a folded contact. The QA/QC program used blanks, standards and duplicates, with no material failures."
+    - "Channel sampling returned 4.2 g/t Au over 6.5 m and 0.4 g/t Au over 2.0 m, interpreted as two parallel veins. Standards and blanks were inserted in each batch and chain of custody was maintained."

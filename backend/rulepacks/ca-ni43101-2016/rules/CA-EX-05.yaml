@@ -1,0 +1,22 @@
+id: CA-EX-05
+title: Disclose significantly higher-grade intervals inside lower-grade intersections
+source_ref: "NI 43-101 s.3.3(2)(d)"
+source_id: NI43101
+severity: must_fix
+enabled: true
+applies_when: {regime: [CA], profile_any: [assay_results]}
+check: {kind: llm}
+message: "A long composite intersection is reported without disclosing significantly higher-grade intervals within it."
+fix: "Report the higher-grade sub-intervals ('including ...') inside each long composite."
+why_it_matters: "CSA Staff Notice 43-309: 42% of reviewed presentations omitted higher-grade intervals."
+requirement: "Disclose any significantly higher grade intervals within a lower grade intersection."
+required_items: ["higher-grade sub-intervals within long composites"]
+fixtures:
+  fail:
+    - "Hole AB-25-01 intersected 1.2 g/t Au over 85.0 m."
+    - "Hole AB-25-02 returned 0.45% Cu over 210 m."
+    - "Hole AB-25-03 intersected 2.1 g/t Au over 60.0 m, the longest intercept to date."
+  pass:
+    - "Hole AB-25-01 intersected 1.2 g/t Au over 85.0 m, including 15.1 g/t Au over 2.0 m."
+    - "Hole AB-25-02 returned 0.45% Cu over 210 m, including 1.8% Cu over 12.0 m."
+    - "Hole AB-25-03 intersected 2.1 g/t Au over 60.0 m; no significantly higher-grade sub-intervals are present."

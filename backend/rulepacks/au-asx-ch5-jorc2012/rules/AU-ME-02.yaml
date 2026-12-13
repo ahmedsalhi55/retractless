@@ -1,0 +1,19 @@
+id: AU-ME-02
+title: Metal equivalents must state recoveries
+source_ref: "JORC cl.50; ASX Compliance Update 01/25"
+source_id: JORC2012
+severity: must_fix
+enabled: true
+applies_when: {regime: [AU], profile_any: [metal_equivalent]}
+check: {kind: deterministic, evaluator: metal_equivalent_disclosure, params: {required: [recoveries]}}
+message: "Metal equivalents are reported without recoveries; without them 100% recovery is implied and ASX may require a retraction."
+fix: "State the assumed metallurgical recovery for each metal in the equivalent calculation."
+fixtures:
+  fail:
+    - {text: "Hole SV-24-11 returned 245 g/t AgEq (180 g/t Ag and 0.75 g/t Au) over 8.0 m using US$24/oz Ag and US$1,900/oz Au.", context: {regime: au}}
+    - {text: "Hole GD-25-03 intersected 3.1 g/t AuEq over 12.0 m (2.4 g/t Au and 0.45% Cu).", context: {regime: au}}
+    - {text: "The intercept graded 1.9% CuEq across 30.0 metres. CuEq = Cu + 0.6 × Au.", context: {regime: au}}
+  pass:
+    - {text: "Hole SV-24-11 returned 245 g/t AgEq (180 g/t Ag and 0.75 g/t Au) over 8.0 m, assuming recoveries of 90% for both metals.", context: {regime: au}}
+    - {text: "Hole GD-25-03 intersected 3.1 g/t AuEq over 12.0 m (2.4 g/t Au and 0.45% Cu) using metallurgical recoveries of 92% Au and 88% Cu.", context: {regime: au}}
+    - {text: "The intercept graded 1.9% CuEq across 30.0 metres; recoveries for Cu, Au and Ag were 90%, 75% and 70%.", context: {regime: au}}

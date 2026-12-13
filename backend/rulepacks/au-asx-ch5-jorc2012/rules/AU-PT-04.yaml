@@ -1,0 +1,21 @@
+id: AU-PT-04
+title: Production target underpinned by an exploration target - reasonable basis and caution
+source_ref: "ASX LR 5.16.5"
+source_id: ASXLR5
+severity: must_fix
+enabled: true
+applies_when: {regime: [AU], profile_all: [production_target, exploration_target]}
+check: {kind: llm}
+message: "A production target that includes an exploration target lacks the reasonable-basis explanation and the LR 5.16.5 cautionary statement."
+fix: "Explain the reasonable basis for including the exploration target and copy the LR 5.16.5 caution next to the production target."
+todo: ["Copy the exact LR 5.16.5 wording from https://asxonline.com/static/companies/files/listings/chapters/Chapter05.pdf; do not type it from memory."]
+requirement: "Where an exploration target underpins a production target, explain the reasonable basis for including it and include the LR 5.16.5 cautionary statement proximate to the production target."
+fixtures:
+  fail:
+    - {text: "The production target of 1 Mtpa includes 20% from the Exploration Target of 5–8 Mt.", context: {regime: au}}
+    - {text: "Ten percent of the production target comes from the Exploration Target of 5–8 Mt at 0.8–1.1% Cu.", context: {regime: au}}
+    - {text: "The production target includes the exploration target of 3–5 Mt at 1.0–1.4 g/t Au at the North zone.", context: {regime: au}}
+  pass:
+    - {text: "The production target of 1 Mtpa includes 20% from the Exploration Target of 5–8 Mt, which is reasonable because it is the down-dip extension of the drilled resource. The potential quantity and grade of the exploration target is conceptual and there is no certainty further exploration will convert it to Mineral Resources or that the production target will be realised.", context: {regime: au}}
+    - {text: "Ten percent of the production target comes from the Exploration Target of 5–8 Mt at 0.8–1.1% Cu, supported by drilling at 100 m spacing. It is uncertain that further exploration will result in Mineral Resources or that this part of the production target will be realised.", context: {regime: au}}
+    - {text: "The production target excludes the exploration target.", context: {regime: au}}

@@ -1,0 +1,20 @@
+id: CA-RD-03
+title: Do not disclose gross metal value of a deposit, sample or intercept
+source_ref: "NI 43-101 s.2.3(1)(c); 43-101CP s.2.3"
+source_id: NI43101
+severity: must_fix
+enabled: true
+applies_when: {regime: [CA], profile_any: [scientific_technical]}
+check: {kind: hybrid, evaluator: gross_metal_value}
+message: "The disclosure gives a gross (in-situ) metal or mineral value, such as '$2 billion of gold in the ground'."
+fix: "Remove the in-situ / gross value figure. Economic value can only be shown through a supported economic analysis."
+requirement: "Do not disclose the gross value of metal or mineral contained in a deposit, sample, intercept or zone."
+fixtures:
+  fail:
+    - "Indicated Mineral Resources of 2.0 Mt at 1.1 g/t Au contain gold worth $2 billion in the ground."
+    - "Hole AB-25-01 intersected 12.4 g/t Au over 3.0 m, a gross metal value of US$1,200 per tonne."
+    - "The deposit contains an in-situ value of C$4.5 billion. Indicated Mineral Resources are 20 Mt at 1.5 g/t Au."
+  pass:
+    - "Indicated Mineral Resources of 2.0 Mt at 1.1 g/t Au were estimated using a gold price of US$1,800/oz."
+    - "The Company raised $5 million to fund drilling. Hole AB-25-01 intersected 12.4 g/t Au over 3.0 m."
+    - "Hole AB-25-01 intersected 12.4 g/t Au over 3.0 m."

@@ -1,0 +1,20 @@
+id: AU-HF-02
+title: Historical/foreign estimate - non-JORC categories and how they differ
+source_ref: "ASX LR 5.12.2"
+source_id: ASXLR5
+severity: must_fix
+enabled: true
+applies_when: {regime: [AU], profile_any: [historical_estimate, foreign_code_estimate], material_project: true}
+check: {kind: llm}
+message: "The report does not say whether the estimate uses categories other than JORC categories, and how they differ."
+fix: "State the categories used and explain any differences from JORC categories."
+requirement: "State whether the historical or foreign estimates use categories of mineralisation other than those defined in the JORC Code and, if so, an explanation of the differences."
+fixtures:
+  fail:
+    - {text: "A historical estimate of 2 Mt at 3 g/t Au was reported in 1985.", context: {regime: au}}
+    - {text: "Historical resources of 5 Mt at 1.2% Cu were reported in 1979.", context: {regime: au}}
+    - {text: "The foreign estimate is 10 Mt at 1.2% Li2O (NI 43-101, 2024).", context: {regime: au}}
+  pass:
+    - {text: "The 1985 historical estimate of 2 Mt at 3 g/t Au uses 'probable ore', which has no JORC equivalent.", context: {regime: au}}
+    - {text: "The 1979 historical resource of 5 Mt at 1.2% Cu used 'drill-indicated' categories, which are broadly similar to JORC Indicated but were not based on JORC criteria.", context: {regime: au}}
+    - {text: "The NI 43-101 foreign estimate of 10 Mt at 1.2% Li2O uses CIM categories, which are materially the same as JORC categories.", context: {regime: au}}

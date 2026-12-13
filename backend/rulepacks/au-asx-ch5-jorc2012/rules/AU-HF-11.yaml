@@ -1,0 +1,20 @@
+id: AU-HF-11
+title: Historical/foreign estimates are not used in scoping, PFS or FS economics
+source_ref: "ASX LR 5.11"
+source_id: ASXLR5
+severity: must_fix
+enabled: true
+applies_when: {regime: [AU], profile_any: [historical_estimate, foreign_code_estimate], material_project: true}
+check: {kind: llm}
+message: "A historical or foreign estimate appears to be used in a scoping, pre-feasibility or feasibility study economic analysis (unless it is a qualifying foreign estimate)."
+fix: "Remove the historical/foreign estimate from the economic analysis, or report it under JORC first."
+requirement: "Historical estimates and foreign estimates (other than qualifying foreign estimates) must not be used in a scoping study, pre-feasibility study or feasibility study economic analysis."
+fixtures:
+  fail:
+    - {text: "The scoping study uses the 1985 historical estimate of 2 Mt at 3 g/t Au to calculate an NPV of A$80M.", context: {regime: au}}
+    - {text: "Based on the historical resource of 5 Mt at 1.2% Cu, the project has an IRR of 30%.", context: {regime: au}}
+    - {text: "The pre-feasibility study includes the foreign estimate in its production schedule.", context: {regime: au}}
+  pass:
+    - {text: "A historical estimate of 2 Mt at 3 g/t Au was reported in 1985. It is not used in any economic study.", context: {regime: au}}
+    - {text: "The scoping study is based only on JORC Indicated and Inferred Mineral Resources; the historical estimate is excluded.", context: {regime: au}}
+    - {text: "Historical resources of 5 Mt at 1.2% Cu were reported in 1979.", context: {regime: au}}

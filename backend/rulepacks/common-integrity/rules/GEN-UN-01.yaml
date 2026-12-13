@@ -1,0 +1,19 @@
+id: GEN-UN-01
+title: Units are clear and consistent
+source_ref: "Integrity check (not a regulation)"
+source_id: INTEGRITY
+severity: should_fix
+enabled: true
+applies_when: {regime: [CA, AU], profile_any: [scientific_technical]}
+check: {kind: deterministic, evaluator: unit_consistency}
+message: "Units are mixed or inconsistent (e.g. g/t and oz/t for the same metal, metres and feet, 'gpt' and 'g/t')."
+fix: "Use one unit per quantity throughout (e.g. g/t and metres). If you must show both, give the conversion (1 oz/t ≈ 34.2857 g/t; 1 ppm = 1 g/t)."
+fixtures:
+  fail:
+    - "Hole A-25-01 returned 12.4 g/t Au over 3.0 m and hole A-25-02 returned 0.35 oz/t Au over 5.0 m."
+    - "Hole A-25-01 returned 12.4 g/t Au over 3.0 m and hole A-25-02 returned 5.1 g/t Au over 10 ft."
+    - "Hole A-25-01 returned 12.4 gpt Au over 3.0 m and hole A-25-02 returned 5.1 g/t Au over 2.0 m."
+  pass:
+    - "Hole A-25-01 returned 12.4 g/t Au over 3.0 m and hole A-25-02 returned 5.1 g/t Au over 2.0 m."
+    - "Hole A-25-01 returned 1.25% Cu over 10.5 m and 0.4 g/t Au over 10.5 m."
+    - "Hole A-25-01 returned 0.35 oz/t Au over 5 ft and hole A-25-02 returned 0.21 oz/t Au over 8 ft."

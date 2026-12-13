@@ -1,0 +1,20 @@
+id: AU-HF-08
+title: Historical/foreign estimate - timing and funding of the verification work
+source_ref: "ASX LR 5.12.8"
+source_id: ASXLR5
+severity: must_fix
+enabled: true
+applies_when: {regime: [AU], profile_any: [historical_estimate, foreign_code_estimate], material_project: true}
+check: {kind: llm}
+message: "The report does not state the proposed timing of the verification work and how it will be funded."
+fix: "State when the verification work will be done and how it will be funded."
+requirement: "State the proposed timing of the evaluation and/or exploration work and a comment on how it is intended to be funded."
+fixtures:
+  fail:
+    - {text: "Twin drilling is required to verify the 1985 historical estimate of 2 Mt at 3 g/t Au.", context: {regime: au}}
+    - {text: "Historical resources of 5 Mt at 1.2% Cu were reported in 1979; confirmation drilling is planned.", context: {regime: au}}
+    - {text: "The foreign estimate of 10 Mt at 1.2% Li2O will be reviewed.", context: {regime: au}}
+  pass:
+    - {text: "Twin drilling to verify the 1985 historical estimate will start in Q2 2026 and be funded from existing cash.", context: {regime: au}}
+    - {text: "Confirmation drilling of the 1979 historical resource is planned for mid-2026, funded by the recent A$5M placement.", context: {regime: au}}
+    - {text: "The foreign estimate will be re-estimated under JORC by December 2026 using funds from the capital raising.", context: {regime: au}}

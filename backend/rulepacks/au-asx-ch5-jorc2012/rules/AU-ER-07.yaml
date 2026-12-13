@@ -1,0 +1,23 @@
+id: AU-ER-07
+title: Plans and sections for significant discoveries
+source_ref: "JORC cl.19; JORC Table 1 s.2 'Diagrams'"
+source_id: JORC2012
+severity: should_fix
+enabled: true
+applies_when: {regime: [AU], profile_any: [exploration_info]}
+check:
+  kind: llm
+  params:
+    requires_any: ["\\b(?:new|significant|major|maiden)\\s+discovery\\b", "\\bdiscovery\\s+hole\\b"]
+message: "A significant discovery is reported without plans and sections (including a collar plan)."
+fix: "Include a collar plan and at least one cross-section showing the significant intercepts."
+requirement: "Where a significant discovery is reported, include appropriate maps and sections (with scales), including a plan view of drill hole collar locations and appropriate sectional views."
+fixtures:
+  fail:
+    - {text: "Hole AB-25-01 is a significant discovery, intersecting 12.4 g/t Au over 30.0 m.", context: {regime: au}}
+    - {text: "A new discovery at the North prospect returned 2.1% Cu over 40 m in hole NP-25-03.", context: {regime: au}}
+    - {text: "The discovery hole LT-25-01 intersected 1.6% Li2O over 45 m.", context: {regime: au}}
+  pass:
+    - {text: "Hole AB-25-01 is a significant discovery, intersecting 12.4 g/t Au over 30.0 m. Figure 1 shows the collar plan and Figure 2 a cross-section through the intercept.", context: {regime: au}}
+    - {text: "A new discovery at the North prospect returned 2.1% Cu over 40 m in hole NP-25-03 (see collar plan in Figure 3 and section A-A' in Figure 4).", context: {regime: au}}
+    - {text: "Hole AB-25-02 returned 1.1 g/t Au over 6 m, extending known mineralisation.", context: {regime: au}, expect: not_applicable}

@@ -1,0 +1,21 @@
+id: GEN-SF-01
+title: No false precision in estimates
+source_ref: "Integrity check (not a regulation)"
+source_id: INTEGRITY
+severity: check
+enabled: true
+proven: true
+proven_note: "Proven: both of its failures on unseen real releases were right (real-world test round 3: Doubleview, Minnova). It points at the exact figure."
+applies_when: {regime: [CA, AU], profile_any: [resources, reserves]}
+check: {kind: deterministic, evaluator: false_precision, params: {max_significant_digits: 4}}
+message: "An estimate is quoted with more significant figures than its accuracy supports (e.g. '1,234,567 oz')."
+fix: "Round tonnes and contained metal to reflect the precision of the estimate (often 2–3 significant figures)."
+fixtures:
+  fail:
+    - "Indicated Mineral Resources of 2,134,567 t at 5.4 g/t Au for 370,612 oz."
+    - "Inferred Mineral Resources of 2.0 Mt at 1.5 g/t Au for 96,453 oz."
+    - "Inferred Mineral Resources of 12,345 kt at 1.07% Cu."
+  pass:
+    - "Indicated Mineral Resource of 2.1 Mt at 5.4 g/t Au for 365,000 oz."
+    - "Inferred Mineral Resources of 12.3 Mt at 1.07% Cu."
+    - "Measured Resources of 10.0 Mt at 1.00% Cu containing 100,000 t copper."

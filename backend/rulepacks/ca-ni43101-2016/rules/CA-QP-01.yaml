@@ -1,0 +1,31 @@
+id: CA-QP-01
+title: Name the qualified person and their relationship to the issuer
+source_ref: "NI 43-101 s.3.1"
+source_id: NI43101
+severity: must_fix
+enabled: true
+applies_when:
+  regime: [CA]
+  profile_any: [scientific_technical]
+check:
+  kind: hybrid
+  evaluator: qp_named_with_relationship     # deterministic first
+  llm_prompt: prompts/CA-QP-01.md            # used only if deterministic result is inconclusive
+  params:
+    near_miss:
+      "QP name": ["qualified\\s+persons?\\b[^.]{0,150}(?-i:\\b[A-Z][a-z]+\\s+[A-Z][a-z]+)", "(?-i:\\b[A-Z][a-z]+\\s+[A-Z][a-z]+)[^.]{0,150}qualified\\s+person"]
+      "relationship to the issuer": ["qualified\\s+persons?\\b[^.]{0,200}\\b(?:independent|employee|consultant|director|officer|president|CEO|COO|manager|geologist)\\b"]
+message: "The release gives technical information but does not clearly name the qualified person and/or their relationship to the company."
+fix: "Add a QP statement: name, professional designation, title, whether they are independent of or employed by the company, and that they reviewed/approved the technical information."
+why_it_matters: "CSA Staff Notice 43-309: 58% of 130 reviewed investor presentations failed to name the QP and relationship."
+requirement: "Written disclosure of scientific or technical information must name the qualified person who prepared, supervised the preparation of, or approved it, and state the QP's relationship to the issuer."
+required_items: ["QP name", "relationship to the issuer (independent / employee / officer / consultant)"]
+fixtures:
+  fail:
+    - "Hole AB-25-01 intersected 12.4 g/t Au over 3.0 m."
+    - "Channel sampling returned 4.2 g/t Au over 6.5 m at the Main zone. The technical information in this release was approved by a qualified person."
+    - "Drilling at the North zone intersected 1.25% Cu across 10.5 metres. Jane Doe, P.Geo., reviewed and approved the technical content of this release."
+  pass:
+    - "Hole AB-25-01 intersected 12.4 g/t Au over 3.0 m. The technical content of this release was reviewed and approved by Jane Doe, P.Geo., VP Exploration and an employee of the Company, a qualified person under NI 43-101."
+    - "Grab samples returned up to 25.1 g/t Au. John Smith, P.Geo., an independent consultant and a qualified person as defined by NI 43-101, has reviewed and approved the scientific and technical information in this news release."
+    - "Hole KR-22-07 returned 0.85% Cu over 42.0 m. Marie Tremblay, géo., Vice President Exploration of the Company and therefore not independent, is the qualified person who approved the technical content of this release."

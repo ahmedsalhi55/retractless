@@ -1,0 +1,22 @@
+id: CA-DV-01
+title: State whether a QP verified the data, how, and any limitations
+source_ref: "NI 43-101 s.3.2"
+source_id: NI43101
+severity: must_fix
+enabled: true
+applies_when: {regime: [CA], profile_any: [scientific_technical]}
+check: {kind: llm}
+message: "The disclosure does not say whether a QP verified the data, how it was verified, and any limitations (or why it was not verified)."
+fix: "Add a data-verification statement: whether the QP verified the data, the verification method (e.g. site visit, check assays, database audit), any limitations, and if not verified, why not."
+why_it_matters: "CSA Staff Notice 43-309: 64% of reviewed presentations had no data verification statement."
+requirement: "State whether a qualified person has verified the data disclosed, including sampling, analytical and test data; describe how the data was verified and any limitations; if not verified, explain why."
+required_items: ["whether a QP verified the data", "how the data was verified", "limitations on verification", "if not verified, why not"]
+fixtures:
+  fail:
+    - "Hole AB-25-01 intersected 12.4 g/t Au over 3.0 m."
+    - "Hole AB-25-01 intersected 12.4 g/t Au over 3.0 m. Jane Doe, P.Geo., an employee and the QP, approved this release."
+    - "Indicated Mineral Resources are 2.0 Mt at 1.1 g/t Au. The data has been reviewed."
+  pass:
+    - "Hole AB-25-01 intersected 12.4 g/t Au over 3.0 m. The QP verified the data by visiting the site, reviewing core and checking 5% of assays against lab certificates; no limitations were placed on the verification."
+    - "Indicated Mineral Resources are 2.0 Mt at 1.1 g/t Au. Jane Doe, P.Geo., the QP, verified the drill database against original logs and assay certificates; verification was limited to holes drilled since 2020."
+    - "Grab samples returned up to 25.1 g/t Au. The QP has not verified the historical data because original certificates are unavailable."

@@ -1,0 +1,20 @@
+id: CA-HE-02
+title: Historical estimate - comment on relevance and reliability
+source_ref: "NI 43-101 s.2.4(b)"
+source_id: NI43101
+severity: must_fix
+enabled: true
+applies_when: {regime: [CA], profile_any: [historical_estimate]}
+check: {kind: llm}
+message: "The historical estimate is disclosed without comment on its relevance and reliability."
+fix: "Explain why the historical estimate is relevant and how reliable it is."
+requirement: "Comment on the relevance and reliability of the historical estimate."
+fixtures:
+  fail:
+    - "A historical estimate of 2 Mt at 3 g/t Au was reported by Gold Corp. in 1985."
+    - "Noranda reported a historical resource of 5 Mt at 1.2% Cu in 1979."
+    - "The historical estimate is 1.1 Mt at 6 g/t Au (Brown, 1992)."
+  pass:
+    - "A historical estimate of 2 Mt at 3 g/t Au was reported in 1985. It is relevant as it guides drilling; its reliability is limited because QA/QC data are unavailable."
+    - "Noranda's 1979 historical resource of 5 Mt at 1.2% Cu is considered relevant and reasonably reliable as it was based on 120 drill holes."
+    - "The 1992 historical estimate is relevant to the Company's plans but its reliability cannot be confirmed."

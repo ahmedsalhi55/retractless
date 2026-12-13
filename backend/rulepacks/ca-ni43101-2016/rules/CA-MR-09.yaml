@@ -1,0 +1,30 @@
+id: CA-MR-09
+title: Equally prominent caution that resources are not reserves when economics include resources
+source_ref: "NI 43-101 s.3.4(e)"
+source_id: NI43101
+severity: must_fix
+enabled: true
+applies_when: {regime: [CA], profile_all: [economic_analysis, resources]}
+check:
+  kind: hybrid
+  evaluator: caution_statement
+  style: true
+  params:
+    trigger_flags: [economic_analysis]
+    placement: anywhere
+    concepts:
+      not_reserves: ["resources?\\s+(?:that|which)\\s+are\\s+not\\s+(?:mineral\\s+)?reserves", "not\\s+(?:mineral\\s+)?reserves"]
+      no_demonstrated_viability: ["demonstrated\\s+economic\\s+viability"]
+message: "An economic analysis includes mineral resources but there is no equally prominent statement that resources that are not reserves do not have demonstrated economic viability."
+fix: "Add the s.3.4(e) cautionary statement, copied word-for-word from NI 43-101, in the same type size and emphasis as the economic results."
+todo: ["Copy the exact s.3.4(e) wording from https://osc.ca/sites/default/files/2024-04/ni_20230609_43-101_unofficial-consolidation.pdf into the fix text after legal review."]
+why_it_matters: "CSA Staff Notice 43-309: 50% of reviewed disclosures lacked the 'resources are not reserves' caution."
+fixtures:
+  fail:
+    - {text: "The PEA has an after-tax NPV of US$450M and IRR of 25%. Indicated Mineral Resources are 20 Mt at 1.5 g/t Au.", styled: true}
+    - {text: "The PEA has an after-tax NPV of US$450M and IRR of 25%, based on Indicated Mineral Resources of 20 Mt at 1.5 g/t Au.\n\n{size=8} Mineral resources that are not mineral reserves do not have demonstrated economic viability.", styled: true}
+    - {text: "The study shows an after-tax NPV of US$300M and IRR of 21%, based on Indicated Mineral Resources of 12 Mt at 1.1 g/t Au.\n\n{italic} Mineral resources that are not mineral reserves do not have demonstrated economic viability.", styled: true}
+  pass:
+    - {text: "The PEA has an after-tax NPV of US$450M and IRR of 25%, based on Indicated Mineral Resources of 20 Mt at 1.5 g/t Au.\n\nMineral resources that are not mineral reserves do not have demonstrated economic viability.", styled: true}
+    - {text: "The study shows an after-tax NPV of US$300M and IRR of 21%, based on Indicated Mineral Resources of 12 Mt at 1.1 g/t Au. Mineral resources that are not mineral reserves do not have demonstrated economic viability.", styled: true}
+    - {text: "Indicated Mineral Resources are 9 Mt at 2.0 g/t Au.\n\nThe PEA shows an after-tax NPV of US$210M and IRR of 19%.\n\nMineral resources that are not mineral reserves do not have demonstrated economic viability.", styled: true}

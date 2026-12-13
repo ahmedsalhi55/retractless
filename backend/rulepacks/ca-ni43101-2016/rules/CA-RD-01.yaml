@@ -1,0 +1,20 @@
+id: CA-RD-01
+title: No quantity, grade or metal content for a deposit not categorized as a resource or reserve
+source_ref: "NI 43-101 s.2.3(1)(a)"
+source_id: NI43101
+severity: must_fix
+enabled: true
+applies_when: {regime: [CA], profile_any: [scientific_technical]}
+check: {kind: llm}
+message: "A quantity, grade or metal content is given for a deposit that has not been categorized as a mineral resource or reserve (and is not presented as an exploration target or historical estimate)."
+fix: "Remove the quantity/grade figure, or present it properly as an exploration target (s.2.3(2)) or historical estimate (s.2.4)."
+requirement: "Do not disclose the quantity, grade or metal content of a deposit that has not been categorized as an inferred, indicated or measured mineral resource or a probable or proven mineral reserve, unless it is an exploration target (s.2.3(2)) or a historical estimate (s.2.4)."
+fixtures:
+  fail:
+    - "Drilling to date suggests the zone contains about 5 Mt at 2 g/t Au."
+    - "Management believes the deposit holds 1 Moz of gold. Hole AB-25-01 returned 12.4 g/t Au over 3.0 m."
+    - "The North zone could host 20 million tonnes grading 1% Cu based on surface sampling."
+  pass:
+    - "Hole AB-25-01 returned 12.4 g/t Au over 3.0 m."
+    - "Indicated Mineral Resources are 2.0 Mt at 1.1 g/t Au."
+    - "Grab samples returned up to 25.1 g/t Au."

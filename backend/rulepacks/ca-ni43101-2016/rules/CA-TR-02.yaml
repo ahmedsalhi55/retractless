@@ -1,0 +1,20 @@
+id: CA-TR-02
+title: Reconcile material differences when announcing a technical report filing
+source_ref: "NI 43-101 s.4.2(5)(b)"
+source_id: NI43101
+severity: must_fix
+enabled: true
+applies_when: {regime: [CA], profile_any: [technical_report_filed]}
+check: {kind: llm}
+message: "The release announcing the technical report filing does not reconcile material differences with the earlier disclosure (or state there are none)."
+fix: "State whether the technical report differs materially from the earlier news release and explain any differences."
+requirement: "When a technical report is filed to support earlier disclosure, the filing release must reconcile any material differences between the report and the earlier disclosure."
+fixtures:
+  fail:
+    - "Acme has filed an NI 43-101 technical report on SEDAR+ supporting its May resource release."
+    - "The Company announces the filing of a technical report for the PEA."
+    - "The technical report has been filed and is available on SEDAR+."
+  pass:
+    - "Acme has filed an NI 43-101 technical report on SEDAR+. There are no material differences from the May 3 release."
+    - "The Company announces the filing of a technical report for the PEA. The NPV in the report is US$440M, compared with US$450M in the earlier release, due to updated capital costs."
+    - "The technical report has been filed; its resource estimate is unchanged from the June release."

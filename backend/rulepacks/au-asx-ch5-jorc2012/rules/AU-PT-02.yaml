@@ -1,0 +1,21 @@
+id: AU-PT-02
+title: Production target - material assumptions, CP statement and category proportions
+source_ref: "ASX LR 5.16.1–5.16.3"
+source_id: ASXLR5
+severity: must_fix
+enabled: true
+applies_when: {regime: [AU], profile_any: [production_target]}
+check: {kind: llm}
+message: "The production target is reported without all material assumptions, a statement that the underpinning estimates were prepared by a CP under JORC, or the proportions of each resource/reserve category and exploration target."
+fix: "List the material assumptions, state that the underlying estimates were prepared by a CP under JORC, and give the proportion of each category (and any exploration target)."
+requirement: "A production target must be accompanied by all material assumptions, a statement that the relevant estimates were prepared by a competent person under the JORC Code, and the relative proportions of each category of mineral resources/ore reserves and exploration target underpinning it."
+required_items: ["material assumptions", "CP/JORC statement for underpinning estimates", "proportions by category"]
+fixtures:
+  fail:
+    - {text: "The production target is 100,000 oz per year for 10 years.", context: {regime: au}}
+    - {text: "The production target of 1 Mtpa assumes a 92% recovery.", context: {regime: au}}
+    - {text: "The production target is based on Indicated and Inferred Mineral Resources.", context: {regime: au}}
+  pass:
+    - {text: "The production target of 100,000 oz per year is 70% Indicated and 30% Inferred Mineral Resources, estimated by a Competent Person under the JORC Code; material assumptions are open-pit mining, 92% recovery and A$3,000/oz.", context: {regime: au}}
+    - {text: "The production target of 1 Mtpa comprises 85% Probable Ore Reserves and 15% Indicated Resources prepared by a Competent Person under JORC 2012; assumptions are listed in Table 4.", context: {regime: au}}
+    - {text: "The production target is 60% Measured and 40% Indicated Mineral Resources (JORC 2012, prepared by a Competent Person). Key assumptions: 1.5 Mtpa throughput, 90% recovery, A$2,900/oz.", context: {regime: au}}

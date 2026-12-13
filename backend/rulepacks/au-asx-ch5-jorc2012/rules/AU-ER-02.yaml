@@ -1,0 +1,19 @@
+id: AU-ER-02
+title: Drill-hole information table (collars, dip, azimuth, widths, depths, end of hole)
+source_ref: "ASX LR 5.7.2; JORC Table 1 s.2 'Drill hole Information'"
+source_id: ASXLR5
+severity: must_fix
+enabled: true
+applies_when: {regime: [AU], profile_any: [drilling_results], material_project: true}
+check: {kind: deterministic, evaluator: drill_hole_table}
+message: "Drill results are reported without a drill-hole table giving collar easting, northing, RL/elevation, dip, azimuth, down-hole width and depth, and end-of-hole depth (or an explanation why they are omitted)."
+fix: "Add a drill-hole table with collar easting, northing, RL, dip, azimuth, down-hole from/to/width and end-of-hole depth for every hole reported."
+fixtures:
+  fail:
+    - {text: "Hole AB-25-01 intersected 12.4 g/t Au over 3.0 m.", context: {regime: au}}
+    - {text: "Hole AB-25-01 intersected 12.4 g/t Au over 3.0 m.\n\n| Hole ID | Easting | Northing | Dip | Azimuth | From (m) | To (m) | Au (g/t) |\n|---|---|---|---|---|---|---|---|\n| AB-25-01 | 512300 | 6123400 | -60 | 045 | 120.0 | 123.0 | 12.4 |", context: {regime: au}}
+    - {text: "Hole AB-25-01 intersected 12.4 g/t Au over 3.0 m.\n\n| Hole ID | Easting | Northing | RL | Azimuth | EOH (m) |\n|---|---|---|---|---|---|\n| AB-25-01 | 512300 | 6123400 | 350 | 045 | 250 |", context: {regime: au}}
+  pass:
+    - {text: "Hole AB-25-01 intersected 12.4 g/t Au over 3.0 m.\n\n| Hole ID | Easting | Northing | RL | Dip | Azimuth | EOH (m) |\n|---|---|---|---|---|---|---|\n| AB-25-01 | 512300 | 6123400 | 350 | -60 | 045 | 250 |\n\n| Hole ID | From (m) | To (m) | Width (m) | Au (g/t) |\n|---|---|---|---|---|\n| AB-25-01 | 120.0 | 123.0 | 3.0 | 12.4 |", context: {regime: au}}
+    - {text: "Hole AB-25-02 intersected 1.25% Cu across 10.5 metres.\n\n| Hole | Easting | Northing | Elevation | Dip | Azimuth | Total depth | From | To | Interval | Cu (%) |\n|---|---|---|---|---|---|---|---|---|---|---|\n| AB-25-02 | 455100 | 5501200 | 410 | -55 | 090 | 300 | 45.0 | 55.5 | 10.5 | 1.25 |", context: {regime: au}}
+    - {text: "Hole RC-01 returned 2.1 g/t Au over 4 m.\n\n| Hole ID | mE | mN | mRL | Dip | Azi | Depth (m) |\n|---|---|---|---|---|---|---|\n| RC-01 | 401000 | 6600000 | 300 | -60 | 270 | 120 |\n\n| Hole ID | From | To | Width | Au g/t |\n|---|---|---|---|---|\n| RC-01 | 36 | 40 | 4 | 2.1 |", context: {regime: au}}

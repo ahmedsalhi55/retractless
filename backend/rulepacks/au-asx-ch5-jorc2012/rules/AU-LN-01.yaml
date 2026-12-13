@@ -1,0 +1,32 @@
+id: AU-LN-01
+title: Factual, clear, objective language - no emotive or vague terms
+source_ref: "ASX Compliance Update 08/24"
+source_id: ASXCU0824
+severity: should_fix
+enabled: true
+proven: true
+proven_note: "Proven: it points at the exact word; its failure on an unseen real release was right (round 5: 'world-class'). Same word list and boilerplate handling as CA-LN-02."
+applies_when: {regime: [AU]}
+check:
+  kind: hybrid
+  evaluator: forbidden_terms
+  params:
+    terms:
+      - "\\b(?:single|double|triple)[- ]digit\\b"
+      - "\\bworld[- ]class\\b"
+      - "\\bspectacular\\b"
+      - "\\bexceptional\\b"
+      - "\\bbonanza\\b"
+      - "\\bgame[- ]chang(?:ing|er)\\b"
+      - "\\b(?:exciting|outstanding|stunning|phenomenal|incredible|extraordinary|remarkable)\\b"
+message: "The announcement uses emotive or vague language (e.g. 'exceptional', 'bonanza', 'double-digit')."
+fix: "Replace emotive or vague wording with the actual figures (e.g. '12.4 g/t Au over 3.0 m' instead of 'double-digit grades')."
+fixtures:
+  fail:
+    - {text: "Double-digit grades returned from hole AB-25-01.", context: {regime: au}}
+    - {text: "Bonanza grades intersected at the Main zone.", context: {regime: au}}
+    - {text: "These outstanding results are a game-changer for the Company.", context: {regime: au}}
+  pass:
+    - {text: "Hole AB-25-01 returned 12.4 g/t Au over 3.0 m.", context: {regime: au}}
+    - {text: "Drilling continues at the Main zone.", context: {regime: au}}
+    - {text: "The Company plans further drilling in 2026.", context: {regime: au}}

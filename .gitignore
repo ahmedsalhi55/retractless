@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+backend/.retractless-cache/
+frontend/node_modules/
+frontend/.next/
+frontend/next-env.d.ts
+*.egg-info/
+.env
+.env.*
+**/tests/eval/output/
+frontend/tsconfig.tsbuildinfo

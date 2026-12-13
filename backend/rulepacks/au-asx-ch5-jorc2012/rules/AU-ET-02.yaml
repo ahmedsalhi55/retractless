@@ -1,0 +1,30 @@
+id: AU-ET-02
+title: Exploration-target caution in the same paragraph as the first mention
+source_ref: "JORC cl.17; ASX Compliance Update 08/24"
+source_id: JORC2012
+severity: must_fix
+enabled: true
+applies_when: {regime: [AU], profile_any: [exploration_target]}
+check:
+  kind: hybrid
+  evaluator: caution_statement
+  style: true
+  params:
+    trigger_flags: [exploration_target]
+    placement: same_block
+    concepts:
+      conceptual: ["conceptual"]
+      insufficient_exploration: ["insufficient\\s+exploration", "exploration\\s+(?:has\\s+been\\s+|is\\s+)?insufficient", "not\\s+(?:been\\s+)?sufficient"]
+      uncertain_result: ["uncertain", "no\\s+certainty", "not\\s+certain"]
+message: "The first mention of the exploration target is not accompanied, in the same paragraph, by the statement that it is conceptual, exploration is insufficient to estimate a Mineral Resource, and it is uncertain further exploration will result in one."
+fix: "Put the JORC cl.17 cautionary statement, copied word-for-word, in the same paragraph as the first mention of the exploration target."
+todo: ["Copy the exact JORC cl.17 wording from https://jorc.org/docs/jorc_code2012.pdf after legal review."]
+fixtures:
+  fail:
+    - {text: "The Company has defined an Exploration Target of 20–30 Mt at 1.2–1.6% Li2O.", context: {regime: au}, styled: true}
+    - {text: "The Company has defined an Exploration Target of 20–30 Mt at 1.2–1.6% Li2O.\n\nThe potential quantity and grade of the Exploration Target is conceptual in nature, there has been insufficient exploration to estimate a Mineral Resource and it is uncertain if further exploration will result in the estimation of a Mineral Resource.", context: {regime: au}, styled: true}
+    - {text: "The Company has defined an Exploration Target of 20–30 Mt at 1.2–1.6% Li2O, which is conceptual in nature.", context: {regime: au}, styled: true}
+  pass:
+    - {text: "The Company has defined an Exploration Target of 20–30 Mt at 1.2–1.6% Li2O. The potential quantity and grade of the Exploration Target is conceptual in nature, there has been insufficient exploration to estimate a Mineral Resource and it is uncertain if further exploration will result in the estimation of a Mineral Resource.", context: {regime: au}, styled: true}
+    - {text: "An Exploration Target of 5–8 Mt at 0.8–1.1% Cu is reported. It is conceptual in nature; there has been insufficient exploration to estimate a Mineral Resource and there is no certainty that further exploration will result in one.", context: {regime: au}, styled: true}
+    - {text: "The Exploration Target (10–15 Mt at 1.8–2.4 g/t Au) is conceptual in nature, exploration is insufficient to estimate a Mineral Resource and it is uncertain whether further exploration will result in one.", context: {regime: au}, styled: true}

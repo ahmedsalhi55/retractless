@@ -1,0 +1,164 @@
+# Golden set (spec 14.4). Each case: a document + the rule IDs we expect to be raised (fail or
+# needs_review). Clean controls expect no deterministic "fail".
+#
+# IMPORTANT: every case below is SYNTHETIC (written for this test suite). The real-world seed
+# cases from SPEC 14.4 are listed in real_cases_todo.yaml: their original documents must be
+# obtained from SEDAR+ / company websites / newswires by a human and added under cases/real/.
+cases:
+  - id: syn-ca-promo-gold
+    source: synthetic
+    regime: ca
+    expected: [CA-QP-01, CA-LN-02, CA-RD-03, CA-EX-04, CA-EX-07, GEN-AR-01]
+    text: |
+      # Acme Gold Intersects 12.4 g/t Au over 3.0 m at Main Zone
+
+      Acme Gold Corp. reports spectacular results from its world-class Main project. Hole AB-25-01 intersected 12.4 g/t Au over 3.0 m.
+
+      The deposit hosts an Indicated Mineral Resource of 2.1 Mt at 5.4 g/t Au for 465,000 oz, worth $2 billion in the ground.
+
+      Samples were analysed by ALS. Jane Doe, P.Geo., reviewed and approved the technical content of this release.
+  - id: syn-ca-metal-equivalent
+    source: synthetic
+    regime: ca
+    expected: [CA-RD-04, CA-RD-05]
+    text: |
+      Silver Corp. reports hole SV-24-11 returned 245 g/t AgEq over 8.0 m (core length; true widths are not known) from the 2025 drill program.
+
+      John Smith, P.Geo., an independent consultant and qualified person, reviewed and approved this release.
+  - id: syn-ca-mii-total
+    source: synthetic
+    regime: ca
+    expected: [CA-MR-03, CA-MR-04, CA-MR-05, CA-EC-03]
+    text: |
+      Lake Gold Ltd. announces that MI&I resources now total 2.4 Moz gold at its Lake project.
+
+      Jane Doe, P.Geo., VP Exploration and an employee of the Company, approved this release.
+  - id: syn-ca-historical-noncompliant
+    source: synthetic
+    regime: ca
+    expected: [CA-HE-07, CA-HE-01]
+    text: |
+      The newly acquired North property hosts a historical estimate of 2 Mt at 3 g/t Au. It is not NI 43-101 compliant.
+
+      Jane Doe, P.Geo., VP Exploration and an employee of the Company, approved this release.
+  - id: syn-ca-foreign-jorc
+    source: synthetic
+    regime: ca
+    expected: [CA-FC-01, CA-TR-01]
+    text: |
+      Rock Metals Inc., a Canadian company, reports a JORC Indicated Mineral Resource of 10 Mt at 1.2% Li2O at its project, effective June 30, 2025, using a spodumene price of US$1,500/t.
+
+      Jane Doe, P.Geo., VP Exploration and an employee of the Company, approved this release.
+  - id: syn-au-exploration-target-headline
+    source: synthetic
+    regime: au
+    expected: [AU-ET-04, AU-ET-01, AU-ET-02, AU-CP-04]
+    text: |
+      # Lithium Ltd Defines 20 Mt Exploration Target
+
+      The Exploration Target of 20 Mt at 1.5% Li2O was first reported on 3 March 2025. The Company confirms that it is not aware of any new information or data that materially affects the information included in the original market announcement.
+  - id: syn-au-visual-no-caution
+    source: synthetic
+    regime: au
+    expected: [AU-VE-02, AU-VE-01, AU-LN-01]
+    text: |
+      Nickel Ltd reports bonanza visuals: visual estimates show 60–70% massive sulphides in hole NI-25-02 from 88 to 92 m.
+
+      The information is based on, and fairly represents, information compiled by Ann Brown, a Competent Person who is a Member of the AusIMM and a full-time employee of the Company.
+  - id: syn-au-drill-no-table
+    source: synthetic
+    regime: au
+    expected: [AU-ER-02, AU-ER-01, AU-ER-03, AU-CP-02]
+    text: |
+      Gold Ltd reports hole AB-25-01 intersected 12.4 g/t Au over 3.0 m from the 2025 drilling program.
+
+      The information is based on, and fairly represents, information compiled by Ann Brown, a Competent Person who is a Member of the AusIMM and a full-time employee of the Company.
+
+  - id: syn-ca-informal-gold-claim
+    source: synthetic
+    regime: ca
+    expected: [CA-QP-01, CA-QP-02, CA-DV-01, CA-RD-01]
+    text: |
+      hi we fing 3kg of gold in a river
+
+  # --- clean controls (synthetic): expect no deterministic fail -----------------------------------
+  - id: syn-clean-ca-drill
+    source: synthetic
+    regime: ca
+    clean: true
+    text: |
+      # Acme Gold Reports 2025 Drill Results from the Main Zone
+
+      Acme Gold Corp. reports results from 12 holes of its 2025 drill program. Hole AB-25-01 intersected 12.4 g/t Au over 3.0 m from 120.0 m to 123.0 m; the other 11 holes returned between 0.2 and 2.1 g/t Au. Reported widths are core lengths; true widths are not yet known.
+
+      | Hole ID | Easting | Northing | Azimuth | Dip | From (m) | To (m) | Width (m) | Au (g/t) |
+      |---|---|---|---|---|---|---|---|---|
+      | AB-25-01 | 512300 | 6123400 | 045 | -60 | 120.0 | 123.0 | 3.0 | 12.4 |
+
+      Half drill core samples were analysed by ALS in Vancouver, British Columbia, an independent ISO/IEC 17025 accredited laboratory, by fire assay of a 50 g charge with AA finish.
+
+      The technical content of this release was reviewed and approved by Jane Doe, P.Geo., VP Exploration and an employee of the Company, a qualified person under NI 43-101.
+  - id: syn-clean-ca-resource
+    source: synthetic
+    regime: ca
+    clean: true
+    text: |
+      # Acme Gold Updates Mineral Resource Estimate
+
+      The Mineral Resource estimate has an effective date of June 30, 2025. Indicated Mineral Resources are 2.1 Mt at 5.4 g/t Au for 365,000 oz and Inferred Mineral Resources are 1.5 Mt at 1.7 g/t Au for 82,000 oz, using a gold price of US$1,800/oz and a 0.5 g/t Au cut-off.
+
+      Drill core samples were analysed by SGS Canada in Lakefield, Ontario, independent of the Company, by fire assay of 30 g aliquots.
+
+      The technical content of this release was prepared by John Smith, P.Geo., an independent consultant and a qualified person under NI 43-101.
+  - id: syn-clean-ca-grab
+    source: synthetic
+    regime: ca
+    clean: true
+    text: |
+      # Acme Gold Reports Grab Sample Results from the North Prospect
+
+      Grab samples collected from outcrop at the North prospect in July 2025 returned between 0.1 and 25.1 g/t Au. Grab samples are selective by nature.
+
+      Samples were analysed by Bureau Veritas in Vancouver, independent of the Company, by fire assay of 30 g aliquots.
+
+      Marie Tremblay, géo., Vice President Exploration of the Company and therefore not independent, is the qualified person who approved the technical content of this release.
+  - id: syn-clean-au-drill
+    source: synthetic
+    regime: au
+    clean: true
+    text: |
+      # Gold Ltd Reports 2025 Drilling Results
+
+      Gold Ltd reports results from the 2025 drilling program. Hole AB-25-01 intersected 12.4 g/t Au over 3.0 m (down hole length, true width not known).
+
+      | Hole ID | Easting | Northing | RL | Dip | Azimuth | EOH (m) |
+      |---|---|---|---|---|---|---|
+      | AB-25-01 | 512300 | 6123400 | 350 | -60 | 045 | 250 |
+
+      | Hole ID | From (m) | To (m) | Width (m) | Au (g/t) |
+      |---|---|---|---|---|
+      | AB-25-01 | 120.0 | 123.0 | 3.0 | 12.4 |
+
+      JORC Table 1 Sections 1 and 2 are attached as Appendix 1.
+
+      The information in this announcement that relates to Exploration Results is based on, and fairly represents, information compiled by Ann Brown, a Competent Person who is a Member of the Australasian Institute of Mining and Metallurgy and a full-time employee of the Company. Ann Brown consents to the inclusion of this information in the form and context in which it appears.
+  - id: syn-clean-au-resource
+    source: synthetic
+    regime: au
+    clean: true
+    text: |
+      # Copper Ltd Mineral Resource Update
+
+      The Mineral Resource, effective 30 June 2025, comprises Indicated Mineral Resources of 10.0 Mt at 1.00% Cu containing 100,000 t copper and Inferred Mineral Resources of 5.0 Mt at 0.80% Cu containing 40,000 t copper. JORC Table 1 Sections 1, 2 and 3 are attached as Appendix 1.
+
+      The information is based on, and fairly represents, information compiled by Tom Green, a Competent Person who is a Member of the Australian Institute of Geoscientists and a consultant employed by Geo Services Pty Ltd. Tom Green consents to the inclusion of this information in the form and context in which it appears.
+  - id: syn-clean-au-target
+    source: synthetic
+    regime: au
+    clean: true
+    text: |
+      # Lithium Ltd Exploration Update
+
+      The Company has defined an Exploration Target of 20–30 Mt at 1.2–1.6% Li2O. The potential quantity and grade of the Exploration Target is conceptual in nature, there has been insufficient exploration to estimate a Mineral Resource and it is uncertain if further exploration will result in the estimation of a Mineral Resource.
+
+      The information on the Exploration Target is based on, and fairly represents, information compiled by Ann Brown, a Competent Person who is a Member of the AusIMM and an employee of the Company. Ann Brown consents to the inclusion of this information in the form and context in which it appears.

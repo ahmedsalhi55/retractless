@@ -1,0 +1,19 @@
+id: AU-CP-04
+title: Do not use a streamlined CP statement for an exploration target
+source_ref: "ASX Compliance Update 08/24; JORC cl.17"
+source_id: ASXCU0824
+severity: must_fix
+enabled: true
+applies_when: {regime: [AU], profile_all: [exploration_target, streamlined_cp_statement]}
+check: {kind: deterministic, evaluator: streamlined_not_for_target}
+message: "A streamlined (cross-reference) Competent Person statement is used where an exploration target is reported; a full CP statement is required every time."
+fix: "Replace the streamlined statement with a full CP statement (ASX LR 5.22) for the exploration target."
+fixtures:
+  fail:
+    - {text: "The Exploration Target of 20–30 Mt at 1.2–1.6% Li2O was first reported on 3 March 2025. The Company confirms that it is not aware of any new information or data that materially affects the information included in the original market announcement.", context: {regime: au}}
+    - {text: "Refer to the original announcement for the exploration target of 5–8 Mt at 0.8–1.1% Cu. The Company is not aware of any new information or data that materially affects that information.", context: {regime: au}}
+    - {text: "The exploration target (10–15 Mt at 1.8–2.4 g/t Au) is unchanged. The Company is not aware of any new information or data that materially affects the information in the original market announcement.", context: {regime: au}}
+  pass:
+    - {text: "The Exploration Target of 20–30 Mt at 1.2–1.6% Li2O was first reported on 3 March 2025. The Company is not aware of any new information or data that materially affects the original announcement. The information on the Exploration Target is based on, and fairly represents, information compiled by Ann Brown, a Competent Person who is a Member of the AusIMM and an employee of the Company.", context: {regime: au}}
+    - {text: "The exploration target of 5–8 Mt at 0.8–1.1% Cu is based on, and fairly represents, information compiled by Tom Green, MAIG, a consultant to the Company.", context: {regime: au}, expect: not_applicable}
+    - {text: "Hole AB-25-01 returned 12.4 g/t Au over 3.0 m. The Company is not aware of any new information or data that materially affects the original market announcement.", context: {regime: au}, expect: not_applicable}

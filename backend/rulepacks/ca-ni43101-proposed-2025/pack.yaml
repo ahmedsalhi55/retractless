@@ -1,0 +1,21 @@
+id: ca-ni43101-proposed-2025
+regime: CA
+title: "Proposed repeal and replacement of NI 43-101 (CSA notice 12 June 2025) - NOT IN FORCE"
+version: 0.1.0
+status: not_in_force
+notes:
+  - "Stub only (SPEC M10). Not in force as of the research date (12 Dec 2026); never selected for checks."
+  - "Comment period closed 10 Oct 2025. Re-check status before launch."
+  - "Section numbers below come from SPEC section 4 only. Verify every mapping against the final instrument."
+sources:
+  - id: BCSC43101
+    title: "BCSC instrument page (current + proposed replacement, June 2025)"
+    url: https://www.bcsc.bc.ca/securities-law/law-and-policy/instruments-and-policies/4-distribution-requirements/current/43-101
+section_mapping:
+  - {topic: "Name of the qualified person", current_ref: "s.3.1", proposed_ref: "s.10"}
+  - {topic: "Data verification", current_ref: "s.3.2", proposed_ref: "s.11"}
+  - {topic: "Exploration information", current_ref: "s.3.3", proposed_ref: "s.12"}
+  - {topic: "Mineral resources and mineral reserves", current_ref: "s.3.4", proposed_ref: "s.13"}
+  - {topic: "Restricted disclosure", current_ref: "s.2.3", proposed_ref: "s.7"}
+  - {topic: "Historical estimates", current_ref: "s.2.4", proposed_ref: "s.8"}
+  - {topic: "Limitation on disclaimers", current_ref: null, proposed_ref: "s.9", note: "TODO: current section not given in SPEC; look it up in https://osc.ca/sites/default/files/2024-04/ni_20230609_43-101_unofficial-consolidation.pdf"}

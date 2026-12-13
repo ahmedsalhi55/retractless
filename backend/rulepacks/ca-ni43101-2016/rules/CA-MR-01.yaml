@@ -1,0 +1,28 @@
+id: CA-MR-01
+title: Use only CIM resource and reserve categories
+source_ref: "NI 43-101 s.2.2(a)"
+source_id: NI43101
+severity: must_fix
+enabled: true
+applies_when: {regime: [CA], profile_any: [resources, reserves]}
+check:
+  kind: hybrid
+  evaluator: cim_categories_only
+  params:
+    forbidden_terms:
+      - "\\bPEM\\s+categor(?:y|ies)\\b"
+      - "\\bgeological\\s+resources?\\b"
+      - "\\bin[- ]situ\\s+resources?\\b"
+      - "\\bpotential\\s+(?:mineral\\s+)?resources?\\b"
+message: "The disclosure uses a resource/reserve term that is not a CIM category (e.g. 'geological resource', 'in-situ resource', 'potential resource')."
+fix: "Use only the CIM categories: Inferred, Indicated and Measured Mineral Resources; Probable and Proven Mineral Reserves."
+requirement: "Disclosure of mineral resources or reserves must use only the CIM Definition Standards categories."
+fixtures:
+  fail:
+    - "The deposit hosts a potential resource of 5 Mt. Indicated Mineral Resources are 2.0 Mt at 1.1 g/t Au."
+    - "The geological resource includes Inferred Mineral Resources of 3.0 Mt at 0.9% Cu."
+    - "An in-situ resource of 10 Mt was estimated in addition to Indicated Mineral Resources of 4.0 Mt at 1.2 g/t Au."
+  pass:
+    - "Indicated Mineral Resources are 2.0 Mt at 1.1 g/t Au and Inferred Mineral Resources are 1.0 Mt at 0.9 g/t Au."
+    - "Measured Mineral Resources total 1.2 Mt at 2.5 g/t Au."
+    - "Probable Mineral Reserves are 3.1 Mt at 1.8 g/t Au."

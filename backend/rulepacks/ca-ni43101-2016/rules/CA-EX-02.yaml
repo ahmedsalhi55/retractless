@@ -1,0 +1,21 @@
+id: CA-EX-02
+title: Give the location and type of samples
+source_ref: "NI 43-101 s.3.3(2)(a)"
+source_id: NI43101
+severity: must_fix
+enabled: true
+applies_when: {regime: [CA], profile_any: [assay_results]}
+check: {kind: hybrid, evaluator: sample_location_type}
+message: "Sample results are given without the location and/or type of the samples."
+fix: "State the sample type (e.g. drill core, RC chips, channel, grab) and where the samples were taken (hole, zone, coordinates or a map reference)."
+requirement: "When disclosing sample, analytical or testing results, state the location and type of the samples."
+required_items: ["sample type", "sample location"]
+fixtures:
+  fail:
+    - "Results returned 12.4 g/t Au and 8.1 g/t Au."
+    - "Assays returned up to 25.1 g/t Au and 3.2% Cu."
+    - "Highlights: 4.5 g/t Au, 2.1 g/t Au and 0.9 g/t Au were returned."
+  pass:
+    - "Grab samples collected from outcrop at the Main zone returned up to 25.1 g/t Au."
+    - "Channel samples from the North prospect returned 4.2 g/t Au over 6.5 m."
+    - "Drill core from hole AB-25-01, collared at UTM 512300E 6123400N, returned 12.4 g/t Au over 3.0 m."

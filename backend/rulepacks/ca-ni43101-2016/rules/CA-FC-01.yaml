@@ -1,0 +1,20 @@
+id: CA-FC-01
+title: Estimate under a foreign code - confirm it may be relied on or present it as historical
+source_ref: "NI 43-101 Part 7, s.2.4; OSC Refilings list (Rock Tech Lithium, Feb 2025)"
+source_id: NI43101
+severity: check
+enabled: true
+applies_when: {regime: [CA], profile_any: [foreign_code_estimate]}
+check: {kind: hybrid, evaluator: foreign_code_estimate}
+message: "An estimate is described under a foreign code (e.g. JORC, SAMREC, S-K 1300). Canadian issuers may rely on an acceptable foreign code only in limited cases; otherwise it must be presented as a historical estimate. Confirm with your QP."
+fix: "Confirm with your QP whether NI 43-101 Part 7 allows reliance on the foreign code; if not, present the estimate as a historical estimate with the s.2.4 disclosure, or prepare a current NI 43-101 estimate."
+requirement: "An estimate reported under a foreign code (JORC, SAMREC, S-K 1300, PERC) by a Canadian issuer may be relied on only in the limited cases of NI 43-101 Part 7; otherwise it must be disclosed as a historical estimate."
+fixtures:
+  fail:
+    - "The project hosts a JORC Indicated Mineral Resource of 10 Mt at 1.2% Li2O."
+    - "A SAMREC-compliant Inferred Resource of 5 Mt at 4 g/t Au was acquired with the property."
+    - "The S-K 1300 Measured Resource is 3 Mt at 0.8% Cu."
+  pass:
+    - "Under the JORC Code, the historical estimate comprises Indicated resources of 10 Mt at 1.2% Li2O. A qualified person has not done sufficient work to classify the historical estimate as current mineral resources and the Company is not treating it as current."
+    - "The SAMREC historical estimate includes Inferred resources of 5 Mt at 4 g/t Au. The Company is not treating the historical estimate as current mineral resources."
+    - {text: "Indicated Mineral Resources of 10 Mt at 1.2% Li2O were prepared under NI 43-101 by an independent QP.", expect: not_applicable}

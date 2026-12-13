@@ -1,0 +1,21 @@
+id: AU-VE-01
+title: Visual estimates - nature, minerals, abundance table and assay timing
+source_ref: "ASX Compliance Update 04/23"
+source_id: ASXCU0423
+severity: must_fix
+enabled: true
+applies_when: {regime: [AU], profile_any: [visual_estimate]}
+check: {kind: llm}
+message: "Visual estimates are reported without the nature of occurrence, the minerals observed, abundance estimates per interval in a table, and the expected timing of assays."
+fix: "Add a table per interval giving the mineral, its style of occurrence and estimated abundance, and say when assays are expected."
+requirement: "When reporting visual estimates of mineralisation (including photos suggesting mineralisation), state the nature of the occurrence, the minerals observed, abundance estimates for each interval in a table, and the expected timing of laboratory assays."
+required_items: ["nature of occurrence", "minerals observed", "abundance per interval (table)", "expected assay timing"]
+fixtures:
+  fail:
+    - {text: "Visual estimates show 5–10% chalcopyrite in hole AB-25-01.", context: {regime: au}}
+    - {text: "Spodumene observed in hole LT-25-04 over 30 m.", context: {regime: au}}
+    - {text: "Figure 2: Drill core from hole NI-25-02 showing massive sulphide.", context: {regime: au}}
+  pass:
+    - {text: "Visual estimates in hole AB-25-01: 120–135 m, disseminated chalcopyrite 5–10%; 135–140 m, vein-hosted chalcopyrite 2–5% (see Table 1). Assays are expected in March 2026.", context: {regime: au}}
+    - {text: "Hole LT-25-04 logged coarse spodumene in pegmatite: 40–55 m (15–20%), 55–70 m (10–15%), as tabulated in Table 2. Assay results are expected within six weeks.", context: {regime: au}}
+    - {text: "Massive sulphide (pyrrhotite and pentlandite) was logged in hole NI-25-02 from 88 to 92 m at 60–70% sulphides (Table 3). Assays are expected in Q1 2026.", context: {regime: au}}

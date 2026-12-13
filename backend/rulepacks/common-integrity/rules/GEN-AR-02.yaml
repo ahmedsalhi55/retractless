@@ -1,0 +1,19 @@
+id: GEN-AR-02
+title: Category subtotals add up to stated totals
+source_ref: "Integrity check (not a regulation)"
+source_id: INTEGRITY
+severity: should_fix
+enabled: true
+applies_when: {regime: [CA, AU], profile_any: [resources, reserves]}
+check: {kind: deterministic, evaluator: category_subtotals, params: {tolerance_pct: 2.0}}
+message: "A subtotal or total does not equal the sum of its categories."
+fix: "Recalculate the totals (e.g. Measured + Indicated) and correct the table or text."
+fixtures:
+  fail:
+    - "Measured Resources of 1.0 Mt at 2.0 g/t Au and Indicated Resources of 2.0 Mt at 1.5 g/t Au, for Measured and Indicated Resources of 3.5 Mt at 1.7 g/t Au."
+    - "| Category | Tonnes (Mt) | Au (g/t) | Au (koz) |\n|---|---|---|---|\n| Measured | 1.0 | 2.0 | 64 |\n| Indicated | 2.1 | 5.4 | 365 |\n| Total | 4.1 | 4.3 | 429 |"
+    - "Proven Reserves are 2.0 Mt at 1.0 g/t Au and Probable Reserves are 3.0 Mt at 1.2 g/t Au, for Proven and Probable Reserves of 6.0 Mt at 1.1 g/t Au."
+  pass:
+    - "Measured Resources of 1.0 Mt at 2.0 g/t Au and Indicated Resources of 2.0 Mt at 1.5 g/t Au, for Measured and Indicated Resources of 3.0 Mt at 1.7 g/t Au."
+    - "| Category | Tonnes (Mt) | Au (g/t) | Au (koz) |\n|---|---|---|---|\n| Measured | 1.0 | 2.0 | 64 |\n| Indicated | 2.1 | 5.4 | 365 |\n| Total | 3.1 | 4.3 | 429 |"
+    - "Proven Reserves are 2.0 Mt at 1.0 g/t Au and Probable Reserves are 3.0 Mt at 1.2 g/t Au, for Proven and Probable Reserves of 5.0 Mt at 1.1 g/t Au."

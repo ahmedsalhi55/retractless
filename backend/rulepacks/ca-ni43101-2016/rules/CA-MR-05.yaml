@@ -1,0 +1,21 @@
+id: CA-MR-05
+title: State the effective date of the estimate
+source_ref: "NI 43-101 s.3.4(a)"
+source_id: NI43101
+severity: must_fix
+enabled: true
+applies_when: {regime: [CA], profile_any: [resources, reserves]}
+check: {kind: hybrid, evaluator: effective_date}
+message: "Mineral resources or reserves are disclosed without the effective date of the estimate."
+fix: "State the effective date of the estimate (e.g. 'effective date: June 30, 2025')."
+requirement: "When disclosing mineral resources or reserves, state the effective date of each estimate."
+required_items: ["effective date"]
+fixtures:
+  fail:
+    - "Indicated Mineral Resources are 2.0 Mt at 1.1 g/t Au."
+    - "Inferred Mineral Resources are 3.0 Mt at 0.9% Cu."
+    - "Probable Mineral Reserves are 3.1 Mt at 1.8 g/t Au."
+  pass:
+    - "The Mineral Resource estimate has an effective date of June 30, 2025. Indicated Mineral Resources are 2.0 Mt at 1.1 g/t Au."
+    - "Inferred Mineral Resources, effective as of 31 March 2025, are 3.0 Mt at 0.9% Cu."
+    - "Probable Mineral Reserves (effective date: 2025-01-15) are 3.1 Mt at 1.8 g/t Au."

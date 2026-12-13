@@ -1,0 +1,20 @@
+id: AU-MR-04
+title: Attach JORC Table 1 Sections 1-3 for new or changed resources
+source_ref: "ASX LR 5.8.2"
+source_id: ASXLR5
+severity: must_fix
+enabled: true
+applies_when: {regime: [AU], profile_any: [resources], first_disclosure: true, material_project: true}
+check: {kind: hybrid, evaluator: table1_appendix, params: {sections: ["1", "2", "3"]}}
+message: "A new or materially changed Mineral Resource is reported without JORC Table 1 Sections 1, 2 and 3 as an appendix."
+fix: "Attach JORC Table 1 Sections 1, 2 and 3 as an appendix."
+requirement: "A report of a new or materially changed mineral resource estimate for a material project must include JORC Code Table 1 Sections 1, 2 and 3 as an appendix."
+fixtures:
+  fail:
+    - {text: "Indicated Mineral Resources are 2.0 Mt at 1.1 g/t Au.", context: {regime: au}}
+    - {text: "The maiden Inferred Mineral Resource is 3.0 Mt at 0.9% Cu.", context: {regime: au}}
+    - {text: "Measured Mineral Resources total 1.2 Mt at 2.5 g/t Au. See the appendix for drill holes.", context: {regime: au}}
+  pass:
+    - {text: "Indicated Mineral Resources are 2.0 Mt at 1.1 g/t Au. JORC Table 1 Sections 1, 2 and 3 are attached as Appendix 1.", context: {regime: au}}
+    - {text: "The maiden Inferred Mineral Resource is 3.0 Mt at 0.9% Cu. Refer to JORC Code Table 1 Sections 1 to 3 in Appendix 2.", context: {regime: au}}
+    - {text: "Measured Mineral Resources total 1.2 Mt at 2.5 g/t Au. Appendix A contains JORC Table 1 (Section 1, Section 2 and Section 3).", context: {regime: au}}

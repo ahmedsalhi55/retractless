@@ -1,0 +1,23 @@
+id: AU-PT-05
+title: Production target based solely on inferred resources - basis, confidence, independent report, caution
+source_ref: "ASX LR 5.16.6"
+source_id: ASXLR5
+severity: must_fix
+enabled: true
+applies_when: {regime: [AU], profile_any: [production_target]}
+check:
+  kind: llm
+  params:
+    requires_any: ["\\binferred\\b"]
+message: "A production target based solely on Inferred Mineral Resources lacks the reasonable basis, the level of confidence, an independent CP technical report, or the caution."
+fix: "Explain the reasonable basis and confidence, reference the independent CP technical report, and add the required caution."
+requirement: "A production target based solely on inferred mineral resources requires a reasonable basis, a statement of the level of confidence, an independent competent person's technical report, and a cautionary statement."
+fixtures:
+  fail:
+    - {text: "The production target of 50,000 oz per year is based solely on Inferred Mineral Resources.", context: {regime: au}}
+    - {text: "All of the production target comes from Inferred Mineral Resources.", context: {regime: au}}
+    - {text: "The production target is 100% Inferred Mineral Resources.", context: {regime: au}}
+  pass:
+    - {text: "The production target of 50,000 oz per year is based solely on Inferred Mineral Resources. The reasonable basis and low confidence are explained in the independent Competent Person's technical report in Appendix 2. There is a low level of geological confidence associated with inferred mineral resources.", context: {regime: au}}
+    - {text: "The production target is 80% Indicated and 20% Inferred Mineral Resources.", context: {regime: au}}
+    - {text: "The production target is based on Probable Ore Reserves.", context: {regime: au}, expect: not_applicable}

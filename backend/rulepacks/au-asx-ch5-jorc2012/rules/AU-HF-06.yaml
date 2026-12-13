@@ -1,0 +1,20 @@
+id: AU-HF-06
+title: Historical/foreign estimate - more recent estimates or data
+source_ref: "ASX LR 5.12.6"
+source_id: ASXLR5
+severity: must_fix
+enabled: true
+applies_when: {regime: [AU], profile_any: [historical_estimate, foreign_code_estimate], material_project: true}
+check: {kind: llm}
+message: "The report does not mention any more recent estimates or data relevant to the reported mineralisation."
+fix: "State any more recent estimates or data, or that none are available."
+requirement: "Include any more recent estimates or data relevant to the reported mineralisation available to the entity."
+fixtures:
+  fail:
+    - {text: "A historical estimate of 2 Mt at 3 g/t Au was reported in 1985 by Gold Corp.", context: {regime: au}}
+    - {text: "Historical resources of 5 Mt at 1.2% Cu were reported in 1979.", context: {regime: au}}
+    - {text: "The foreign estimate is 10 Mt at 1.2% Li2O (NI 43-101, 2024).", context: {regime: au}}
+  pass:
+    - {text: "A historical estimate of 2 Mt at 3 g/t Au was reported in 1985. No more recent estimates or data are available to the Company.", context: {regime: au}}
+    - {text: "Historical resources of 5 Mt at 1.2% Cu were reported in 1979; 2019 drilling by the vendor has not been incorporated in any estimate.", context: {regime: au}}
+    - {text: "The 2024 foreign estimate of 10 Mt at 1.2% Li2O is the most recent estimate; no newer data exist.", context: {regime: au}}

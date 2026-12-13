@@ -1,0 +1,20 @@
+id: AU-PT-06
+title: Forecast financial information from a production target
+source_ref: "ASX LR 5.17"
+source_id: ASXLR5
+severity: must_fix
+enabled: true
+applies_when: {regime: [AU], profile_any: [forecast_financials]}
+check: {kind: llm}
+message: "Forecast financial information derived from a production target is reported without all material assumptions, the production target and its LR 5.16 information, or the effect of excluding a significant exploration target."
+fix: "Give the material assumptions, the production target with all LR 5.16 information and, if an exploration target is significant, the result without it."
+requirement: "Forecast financial information derived from a production target must include all material assumptions, the production target with the LR 5.16 information, and, if an exploration target is a significant part, the effect of excluding it."
+fixtures:
+  fail:
+    - {text: "The project will generate revenue of A$1.2 billion and an NPV of A$450M.", context: {regime: au}}
+    - {text: "Free cash flow of A$100M per year is forecast.", context: {regime: au}}
+    - {text: "The Scoping Study NPV is A$450M, including the exploration target.", context: {regime: au}}
+  pass:
+    - {text: "Based on the production target (70% Indicated, 30% Inferred, prepared by a Competent Person), the project will generate revenue of A$1.2 billion and an NPV of A$450M, assuming A$3,000/oz and 92% recovery.", context: {regime: au}}
+    - {text: "Free cash flow of A$100M per year is forecast from the production target set out in Section 3, using the assumptions in Table 5.", context: {regime: au}}
+    - {text: "The Scoping Study NPV is A$450M including the exploration target and A$380M excluding it; material assumptions are listed in Table 2.", context: {regime: au}}

@@ -1,0 +1,20 @@
+id: CA-ST-01
+title: Use "pre-feasibility" or "feasibility study" only for studies meeting the definitions
+source_ref: "NI 43-101 s.2.3(4)"
+source_id: NI43101
+severity: check
+enabled: true
+applies_when: {regime: [CA], profile_any: [pfs_fs_terms]}
+check: {kind: llm}
+message: "Confirm that each study called a 'pre-feasibility study' or 'feasibility study' meets the NI 43-101 s.1.4 definitions."
+fix: "Ask your QP to confirm the study meets the definition; otherwise rename it (e.g. 'preliminary economic assessment')."
+requirement: "The terms pre-feasibility study and feasibility study may only be used for studies that meet the NI 43-101 definitions; the user must confirm with the QP."
+fixtures:
+  fail:
+    - "Our internal feasibility study, based on Inferred resources, shows strong returns."
+    - "The desktop pre-feasibility study used no metallurgical testwork."
+    - "Management's feasibility study suggests production in 2027."
+  pass:
+    - "The feasibility study was prepared by independent QPs under NI 43-101 and is based on Proven and Probable Mineral Reserves."
+    - "The pre-feasibility study, completed by XYZ Consultants, supports the estimation of Probable Mineral Reserves."
+    - "A technical report for the feasibility study will be filed on SEDAR+ within 45 days."

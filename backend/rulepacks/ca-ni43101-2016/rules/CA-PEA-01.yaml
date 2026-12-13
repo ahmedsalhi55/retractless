@@ -1,0 +1,31 @@
+id: CA-PEA-01
+title: Equally prominent PEA caution when the PEA uses inferred resources
+source_ref: "NI 43-101 s.2.3(3)(a)"
+source_id: NI43101
+severity: must_fix
+enabled: true
+applies_when: {regime: [CA], profile_all: [pea, economic_analysis]}  # PEA results, not a planned PEA
+check:
+  kind: hybrid
+  evaluator: caution_statement
+  style: true
+  params:
+    trigger_flags: [pea]
+    placement: anywhere
+    concepts:
+      preliminary: ["preliminary"]
+      inferred: ["inferred\\s+(?:mineral\\s+)?resources?"]
+      too_speculative: ["too\\s+speculative", "speculative\\s+geologically", "geologically\\s+(?:too\\s+)?speculative"]
+      no_certainty: ["no\\s+certainty", "not\\s+certain", "uncertain"]
+message: "The PEA results lack an equally prominent caution that the PEA is preliminary, includes inferred resources too speculative geologically to be categorized as reserves, and that there is no certainty it will be realized."
+fix: "Add the s.2.3(3)(a) cautionary statement, copied word-for-word from NI 43-101, in the same type size and emphasis as the PEA results."
+todo: ["Copy the exact s.2.3(3)(a) wording from https://osc.ca/sites/default/files/2024-04/ni_20230609_43-101_unofficial-consolidation.pdf after legal review."]
+fixtures:
+  fail:
+    - {text: "The PEA outlines an after-tax NPV of US$450M and an IRR of 25%.", styled: true}
+    - {text: "The PEA outlines an after-tax NPV of US$450M and an IRR of 25%.\n\n{size=8} This PEA is preliminary. It uses inferred mineral resources, which are too speculative geologically for economic considerations to be applied to them to categorize them as mineral reserves. There is no certainty that the PEA results will be realized.", styled: true}
+    - {text: "The PEA outlines an after-tax NPV of US$450M and an IRR of 25%. This PEA is preliminary and includes inferred mineral resources.", styled: true}
+  pass:
+    - {text: "The PEA outlines an after-tax NPV of US$450M and an IRR of 25%. This PEA is preliminary. It uses inferred mineral resources, which are too speculative geologically for economic considerations to be applied to them to categorize them as mineral reserves. There is no certainty that the PEA results will be realized.", styled: true}
+    - {text: "The PEA outlines an after-tax NPV of US$450M and an IRR of 25%.\n\nThis PEA is preliminary. It uses inferred mineral resources, which are too speculative geologically for economic considerations to be applied to them to categorize them as mineral reserves. There is no certainty that the PEA results will be realized.", styled: true}
+    - {text: "The preliminary economic assessment shows an after-tax IRR of 31%. The assessment is preliminary in nature and includes inferred mineral resources that are considered too speculative geologically to be categorized as mineral reserves; there is no certainty it will be realized.", styled: true}

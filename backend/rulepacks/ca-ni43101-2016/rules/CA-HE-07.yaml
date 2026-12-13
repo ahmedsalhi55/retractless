@@ -1,0 +1,30 @@
+id: CA-HE-07
+title: Equally prominent historical-estimate caution (not only "not NI 43-101 compliant")
+source_ref: "NI 43-101 s.2.4(g); CSA SN 43-309"
+source_id: NI43101
+severity: must_fix
+enabled: true
+applies_when: {regime: [CA], profile_any: [historical_estimate]}
+check:
+  kind: hybrid
+  evaluator: caution_statement
+  style: true
+  params:
+    trigger_flags: [historical_estimate]
+    placement: anywhere
+    concepts:
+      qp_insufficient_work: ["(?:qualified\\s+person|QP)\\s+(?:has\\s+)?not\\s+(?:done|completed|undertaken|carried\\s+out)\\s+sufficient\\s+work"]
+      not_treated_as_current: ["not\\s+treating\\s+(?:the\\s+)?(?:historical\\s+)?(?:estimates?|resources?|reserves?)\\s+as\\s+current", "not\\s+(?:being\\s+)?treated\\s+as\\s+current"]
+    not_enough: ["not\\s+(?:NI\\s?43-101|CIM)[- ]compliant", "non[- ]compliant"]
+message: "The historical estimate lacks an equally prominent statement that a QP has not done sufficient work to classify it as current and that the company is not treating it as current. 'Not NI 43-101 compliant' alone is not enough."
+fix: "Add the s.2.4(g) cautionary statement, copied word-for-word from NI 43-101, with the same prominence as the historical estimate."
+todo: ["Copy the exact s.2.4(g) wording from https://osc.ca/sites/default/files/2024-04/ni_20230609_43-101_unofficial-consolidation.pdf after legal review."]
+fixtures:
+  fail:
+    - {text: "A historical estimate of 2 Mt at 3 g/t Au was reported in 1985. It is not NI 43-101 compliant.", styled: true}
+    - {text: "The property hosts a historical resource of 5 Mt at 1.2% Cu (Smith, 1979).", styled: true}
+    - {text: "A historical estimate of 2 Mt at 3 g/t Au was reported in 1985.\n\n{size=8} A qualified person has not done sufficient work to classify the historical estimate as current mineral resources and the Company is not treating the historical estimate as current mineral resources.", styled: true}
+  pass:
+    - {text: "A historical estimate of 2 Mt at 3 g/t Au was reported in 1985. A qualified person has not done sufficient work to classify the historical estimate as current mineral resources and the Company is not treating the historical estimate as current mineral resources.", styled: true}
+    - {text: "The property hosts a historical resource of 5 Mt at 1.2% Cu (Smith, 1979).\n\nA qualified person has not done sufficient work to classify the historical estimate as current mineral resources and the Company is not treating the historical estimate as current mineral resources.", styled: true}
+    - {text: "Historical estimates from 1990 report 1.1 Mt at 6 g/t Au. The QP has not completed sufficient work to classify them as current, and they are not treated as current by the Company.", styled: true}

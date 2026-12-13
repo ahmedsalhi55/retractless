@@ -1,0 +1,26 @@
+id: AU-ET-01
+title: Give exploration targets as ranges and never call them resources or reserves
+source_ref: "JORC Code 2012 cl.17"
+source_id: JORC2012
+severity: must_fix
+enabled: true
+applies_when:
+  regime: [AU]
+  profile_any: [exploration_target]
+check:
+  kind: deterministic
+  evaluator: exploration_target_ranges
+  params:
+    require_ranges: [tonnes, grade]
+    forbid_terms: ["resource", "reserve"]
+message: "The exploration target is not given as ranges of both tonnage and grade, or it is described with the words 'Resource' or 'Reserve'."
+fix: "State the target as a tonnage range and a grade range (e.g. '20–30 Mt at 1.2–1.6% Li2O') and never describe it as a Resource or Reserve."
+fixtures:
+  fail:
+    - {text: "The Company has defined an Exploration Target of 20 Mt at 1.5% Li2O.", context: {regime: au}}
+    - {text: "An exploration target of 10–15 Mt at 2.0 g/t Au has been estimated for the Eastern zone.", context: {regime: au}}
+    - {text: "The exploration target resource of 5–8 Mt at 0.8–1.1% Cu supports further drilling.", context: {regime: au}}
+  pass:
+    - {text: "The Company has defined an Exploration Target of 20–30 Mt at 1.2–1.6% Li2O.", context: {regime: au}}
+    - {text: "An exploration target of 10 to 15 Mt at 1.8 to 2.4 g/t Au has been estimated for the Eastern zone.", context: {regime: au}}
+    - {text: "The Exploration Target for the Northern prospect is 5–8 Mt grading 0.8–1.1% Cu.", context: {regime: au}}

@@ -1,0 +1,27 @@
+id: CA-EX-04
+title: Give analytical values and widths, and true widths to the extent known
+source_ref: "NI 43-101 s.3.3(2)(c)"
+source_id: NI43101
+severity: must_fix
+enabled: true
+applies_when: {regime: [CA], profile_any: [assay_results]}
+check:
+  kind: hybrid
+  evaluator: widths_and_true_widths
+  params:
+    near_miss:
+      "true width, or a clear statement that true width is not known": ["true\\s+(?:thickness|width)", "apparent\\s+(?:width|thickness)", "perpendicular\\s+to\\s+(?:the\\s+)?(?:mineraliz|mineralis|vein|strike)", "(?:intersection|core)\\s+angle"]
+message: "Intervals are reported without widths, or without true widths (or a statement that true widths are not known)."
+fix: "Give the width of every interval and state whether it is a true width; if true widths are unknown, say so (e.g. 'reported widths are core lengths; true widths are not yet known')."
+why_it_matters: "CSA Staff Notice 43-309: 38% of reviewed presentations omitted true widths."
+requirement: "Give analytical values, widths and, to the extent known, true widths of the mineralized zone."
+required_items: ["interval widths", "true widths or a statement that they are not known"]
+fixtures:
+  fail:
+    - "Hole AB-25-01 intersected 12.4 g/t Au over 3.0 m."
+    - "Hole AB-25-02 returned 1.25% Cu across 10.5 metres and hole AB-25-03 returned 0.9% Cu across 22.0 metres."
+    - "Hole GD-25-03 returned 3.1 g/t Au."
+  pass:
+    - "Hole AB-25-01 intersected 12.4 g/t Au over 3.0 m (core length). True widths are not yet known."
+    - "Hole AB-25-02 returned 1.25% Cu over an estimated true width of 10.5 metres."
+    - "Grab samples returned up to 25.1 g/t Au."

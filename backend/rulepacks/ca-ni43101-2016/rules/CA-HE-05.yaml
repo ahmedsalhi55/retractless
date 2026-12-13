@@ -1,0 +1,20 @@
+id: CA-HE-05
+title: Historical estimate - disclose more recent estimates or data
+source_ref: "NI 43-101 s.2.4(e)"
+source_id: NI43101
+severity: must_fix
+enabled: true
+applies_when: {regime: [CA], profile_any: [historical_estimate]}
+check: {kind: llm}
+message: "The historical estimate is disclosed without mentioning any more recent estimates or data available to the issuer."
+fix: "State any more recent estimates or data, or that none are available."
+requirement: "Include any more recent estimates or data available to the issuer."
+fixtures:
+  fail:
+    - "A historical estimate of 2 Mt at 3 g/t Au was reported by Gold Corp. in 1985."
+    - "Noranda reported a historical resource of 5 Mt at 1.2% Cu in 1979."
+    - "The historical estimate is 1.1 Mt at 6 g/t Au (Brown, 1992)."
+  pass:
+    - "A historical estimate of 2 Mt at 3 g/t Au was reported in 1985. No more recent estimates or data are available."
+    - "Noranda's 1979 historical resource of 5 Mt at 1.2% Cu was updated in 1988 to 4.2 Mt at 1.1% Cu."
+    - "The 1992 historical estimate is the most recent estimate; 2021 drilling data are being compiled."

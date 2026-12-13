@@ -1,0 +1,172 @@
+1 likely problem, 12 items to confirm and 9 checks to read from the 32 checks that applied; 10 requirements were found in the draft. This is not a compliance opinion. Your qualified person and legal counsel must review this disclosure.
+
+ITEM    SEV     RULE       MESSAGE / EVIDENCE
+--------------------------------------------------------------------------------------------------------------
+PROBLEM SHOULD  CA-LN-02   The disclosure uses promotional or potentially misleading terms (e.g. 'world-
+                           class', 'spectacular results', 'production ready', 'management estimates').
+                           "spectacular" [130:141]
+                           "world-class" [159:170]
+                           source: CSA SN 43-309; 43-101CP general guidance (6)
+CONFIRM MUST    CA-EX-02   Could not decide automatically. Sample results are given without the location
+                           and/or type of the samples.
+                           missing: sample type
+                           "Acme Gold Intersects 12.4 g/t Au over 3.0 m at Main Zone" [0:56]
+                           source: NI 43-101 s.3.3(2)(a)
+CONFIRM MUST    CA-EX-03   Please confirm: Drill results are given without the location, azimuth, dip and/or
+                           depth of the sampled intervals.
+                           missing: hole location
+                           missing: azimuth
+                           missing: dip
+                           missing: depth of the sampled intervals
+                           "Acme Gold Intersects 12.4 g/t Au over 3.0 m at Main Zone" [0:56]
+                           note: This check has not yet proven reliable on real releases, so it is listed for you to confirm rather than as a problem.
+                           source: NI 43-101 s.3.3(2)(b)
+CONFIRM MUST    CA-EX-04   Please confirm: Intervals are reported without widths, or without true widths (or a
+                           statement that true widths are not known).
+                           missing: true width, or a clear statement that true width is not known
+                           "Acme Gold Intersects 12.4 g/t Au over 3.0 m at Main Zone" [0:56]
+                           "Hole AB-25-01 intersected 12.4 g/t Au over 3.0 m." [185:234]
+                           note: This check has not yet proven reliable on real releases, so it is listed for you to confirm rather than as a problem.
+                           source: NI 43-101 s.3.3(2)(c)
+CONFIRM MUST    CA-EX-07   Please confirm: Assay results are given without the analytical procedures, sample
+                           size, the name and location of each laboratory, and/or the laboratory's
+                           relationship to the company.
+                           missing: laboratory location
+                           missing: analytical/testing procedures
+                           missing: relationship of the laboratory to the issuer
+                           "Samples were analysed by ALS." [405:434]
+                           note: This check has not yet proven reliable on real releases, so it is listed for you to confirm rather than as a problem.
+                           source: NI 43-101 s.3.3(2)(f)
+CONFIRM MUST    CA-MR-05   Could not decide automatically. Mineral resources or reserves are disclosed without
+                           the effective date of the estimate.
+                           "Vancouver, BC – December 1, 2026 – Acme Gold Corp. is pleased to report spectacular res..." [58:184]
+                           note: A date was found but it is not clearly the effective date.
+                           source: NI 43-101 s.3.4(a)
+CONFIRM MUST    CA-QP-01   Please confirm: The release gives technical information but does not clearly name
+                           the qualified person and/or their relationship to the company.
+                           missing: relationship to the issuer
+                           "Jane Doe, P.Geo., reviewed and approved the technical content of this release." [435:513]
+                           note: This check has not yet proven reliable on real releases, so it is listed for you to confirm rather than as a problem.
+                           source: NI 43-101 s.3.1
+CONFIRM MUST    CA-RD-03   Please confirm: The disclosure gives a gross (in-situ) metal or mineral value, such
+                           as '$2 billion of gold in the ground'.
+                           "The deposit hosts an Indicated Mineral Resource of 2.1 Mt at 5.4 g/t Au for 465,000 oz,..." [284:403]
+                           note: This check has not yet proven reliable on real releases, so it is listed for you to confirm rather than as a problem.
+                           source: NI 43-101 s.2.3(1)(c); 43-101CP s.2.3
+CONFIRM MUST    CA-RD-04   Please confirm: A metal-equivalent grade is disclosed without the grade of each
+                           metal that makes it up.
+                           missing: grade of each metal used in the equivalent
+                           "Hole SV-24-11 returned 245 g/t AgEq over 8.0 m." [235:282]
+                           note: This check has not yet proven reliable on real releases, so it is listed for you to confirm rather than as a problem.
+                           source: NI 43-101 s.2.3(1)(d)
+CONFIRM SHOULD  CA-EC-03   Please confirm: Resource estimates or economic results are disclosed without the
+                           metal price assumptions.
+                           missing: metal price assumption(s)
+                           "The deposit hosts an Indicated Mineral Resource of 2.1 Mt at 5.4 g/t Au for 465,000 oz,..." [284:403]
+                           note: This check has not yet proven reliable on real releases, so it is listed for you to confirm rather than as a problem.
+                           source: NI 43-101 s.3.4(c); CSA SN 43-309 (30% missed)
+CONFIRM SHOULD  GEN-AR-01  Please confirm: Contained metal does not match tonnes x grade within the allowed
+                           tolerance.
+                           "Indicated Mineral Resource of 2.1 Mt at 5.4 g/t Au for 465,000 oz" [305:370]
+                           note: 2,100,000 t × 5.4 g/t ÷ 31.1035 = 364,589 oz; stated 465,000 oz (+27.5%, allowed ±3.4%)
+                           note: This check has not yet proven reliable on real releases, so it is listed for you to confirm rather than as a problem.
+                           source: Integrity check (not a regulation)
+CONFIRM CHECK   CA-RD-05   Please confirm: The metal-equivalent calculation does not state the metal prices,
+                           recoveries and formula used.
+                           missing: assumed price for each metal
+                           missing: assumed recovery for each metal and its basis
+                           missing: the metal-equivalent formula
+                           "Hole SV-24-11 returned 245 g/t AgEq over 8.0 m." [235:282]
+                           note: This check has not yet proven reliable on real releases, so it is listed for you to confirm rather than as a problem.
+                           source: Industry practice (see AU-ME-01); not an NI 43-101 requirement
+CONFIRM CHECK   GEN-DT-01  Please confirm: An estimate has no effective date, or drill results have no date or
+                           programme context.
+                           missing: effective date of the estimate
+                           "The deposit hosts an Indicated Mineral Resource of 2.1 Mt at 5.4 g/t Au for 465,000 oz,..." [284:403]
+                           note: This check has not yet proven reliable on real releases, so it is listed for you to confirm rather than as a problem.
+                           source: Integrity check (not a regulation)
+READ    MUST    CA-DV-01   Needs review: State whether a qualified person has verified the data disclosed,
+                           including sampling, analytical and test data; describe how the data was verified
+                           and any limitations; if not verified, explain why.
+                           "Acme Gold Intersects 12.4 g/t Au over 3.0 m at Main Zone" [0:56]
+                           note: AI review is not configured, so this judgment check was not run. Review it manually.
+                           source: NI 43-101 s.3.2
+READ    MUST    CA-EX-01   Needs review: When disclosing exploration information, include a summary of the
+                           material results, an interpretation of the results, and a description of the
+                           quality assurance and quality control measures applied.
+                           "Acme Gold Intersects 12.4 g/t Au over 3.0 m at Main Zone" [0:56]
+                           note: AI review is not configured, so this judgment check was not run. Review it manually.
+                           source: NI 43-101 s.3.3(1)(a)–(c)
+READ    MUST    CA-EX-05   Needs review: Disclose any significantly higher grade intervals within a lower
+                           grade intersection.
+                           "Acme Gold Intersects 12.4 g/t Au over 3.0 m at Main Zone" [0:56]
+                           "Hole AB-25-01 intersected 12.4 g/t Au over 3.0 m." [185:234]
+                           note: AI review is not configured, so this judgment check was not run. Review it manually.
+                           source: NI 43-101 s.3.3(2)(d)
+READ    MUST    CA-EX-06   Needs review: Summarize any drilling, sampling, recovery or other factors that
+                           could materially affect the accuracy or reliability of the data.
+                           "Acme Gold Intersects 12.4 g/t Au over 3.0 m at Main Zone" [0:56]
+                           "Hole AB-25-01 intersected 12.4 g/t Au over 3.0 m." [185:234]
+                           note: AI review is not configured, so this judgment check was not run. Review it manually.
+                           source: NI 43-101 s.3.3(2)(e)
+READ    MUST    CA-MR-07   Needs review: Identify the key assumptions, parameters and methods used to estimate
+                           the mineral resources or reserves, including cut-off grade and metal prices.
+                           "The deposit hosts an Indicated Mineral Resource of 2.1 Mt at 5.4 g/t Au for 465,000 oz,..." [284:403]
+                           note: AI review is not configured, so this judgment check was not run. Review it manually.
+                           source: NI 43-101 s.3.4(c)
+READ    MUST    CA-MR-08   Needs review: Identify any known legal, political, environmental or other risks
+                           that could materially affect the potential development of the mineral resources or
+                           reserves.
+                           "The deposit hosts an Indicated Mineral Resource of 2.1 Mt at 5.4 g/t Au for 465,000 oz,..." [284:403]
+                           note: AI review is not configured, so this judgment check was not run. Review it manually.
+                           source: NI 43-101 s.3.4(d)
+READ    MUST    CA-RD-01   Needs review: Do not disclose the quantity, grade or metal content of a deposit
+                           that has not been categorized as an inferred, indicated or measured mineral
+                           resource or a probable or proven mineral reserve, unless it is an exploration
+                           target (s.2.3(2)) or a historical estimate (s.2.4).
+                           "Acme Gold Intersects 12.4 g/t Au over 3.0 m at Main Zone" [0:56]
+                           note: AI review is not configured, so this judgment check was not run. Review it manually.
+                           source: NI 43-101 s.2.3(1)(a)
+READ    SHOULD  CA-BL-01   Needs review: The disclosure as a whole must be factual, complete and balanced; a
+                           headline or highlights showing only the best intercepts without context may be
+                           misleading.
+                           "Acme Gold Intersects 12.4 g/t Au over 3.0 m at Main Zone" [0:56]
+                           note: AI review is not configured, so this judgment check was not run. Review it manually.
+                           source: 43-101CP s.3.5; CP general guidance (6) on misleading disclosure
+READ    CHECK   CA-TR-01   Needs review: If this is the first disclosure (or a material change) of mineral
+                           resources, mineral reserves or PEA results on a material property, a supporting
+                           technical report must be filed within 45 days; check whether the release says so.
+                           "The deposit hosts an Indicated Mineral Resource of 2.1 Mt at 5.4 g/t Au for 465,000 oz,..." [284:403]
+                           note: AI review is not configured, so this judgment check was not run. Review it manually.
+                           source: NI 43-101 s.4.2(1)(j), s.4.2(5)(a)
+found   MUST    CA-MR-01   No issue found for: Use only CIM resource and reserve categories.
+                           "Indicated Mineral Resource of 2.1 Mt at 5.4 g/t Au for 465,000 oz" [305:370]
+                           source: NI 43-101 s.2.2(a)
+found   MUST    CA-MR-03   No issue found for: Do not add inferred resources to other categories.
+                           "Indicated Mineral Resource of 2.1 Mt at 5.4 g/t Au for 465,000 oz" [305:370]
+                           source: NI 43-101 s.2.2(c)
+found   MUST    CA-MR-04   No issue found for: Give quantity and grade whenever contained metal is disclosed.
+                           "Indicated Mineral Resource of 2.1 Mt at 5.4 g/t Au for 465,000 oz" [305:370]
+                           source: NI 43-101 s.2.2(d)
+found   MUST    CA-MR-06   No issue found for: Give quantity and grade for each category.
+                           "Indicated Mineral Resource of 2.1 Mt at 5.4 g/t Au for 465,000 oz" [305:370]
+                           source: NI 43-101 s.3.4(b)
+found   SHOULD  CA-LN-01   No issue found for: Do not use "ore" for mineral resources or exploration results.
+                           source: 43-101CP s.2.3
+found   SHOULD  CA-QP-02   No issue found for: State that the QP prepared, supervised or approved the
+                           information.
+                           "Jane Doe, P.Geo., reviewed and approved the technical content of this release." [435:513]
+                           source: NI 43-101 s.2.1
+found   SHOULD  GEN-AR-02  No issue found for: Category subtotals add up to stated totals.
+                           source: Integrity check (not a regulation)
+found   SHOULD  GEN-CS-01  No issue found for: The same figure is quoted identically in headline, body and
+                           tables.
+                           source: Integrity check (not a regulation)
+found   SHOULD  GEN-UN-01  No issue found for: Units are clear and consistent.
+                           source: Integrity check (not a regulation)
+found   CHECK   GEN-SF-01  No issue found for: No false precision in estimates.
+                           source: Integrity check (not a regulation)
+--------------------------------------------------------------------------------------------------------------
+Counts: likely problems=1, to confirm=12, to read=9, found=10, not applicable=0
+
+Retractless is a pre-check tool, not legal or professional advice. A qualified person and legal counsel must review all disclosure.

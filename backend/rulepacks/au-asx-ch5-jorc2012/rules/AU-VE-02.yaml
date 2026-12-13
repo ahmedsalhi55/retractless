@@ -1,0 +1,29 @@
+id: AU-VE-02
+title: Proximate caution that visual estimates are no substitute for laboratory analysis
+source_ref: "ASX Compliance Update 04/23 & 08/24"
+source_id: ASXCU0423
+severity: must_fix
+enabled: true
+applies_when: {regime: [AU], profile_any: [visual_estimate]}
+check:
+  kind: hybrid
+  evaluator: caution_statement
+  style: true
+  params:
+    trigger_flags: [visual_estimate]
+    placement: adjacent
+    concepts:
+      no_substitute_for_lab: ["(?:no|not\\s+a)\\s+substitute\\s+for\\s+(?:laboratory|lab)", "should\\s+not\\s+be\\s+(?:considered|taken|used)\\s+as\\s+a\\s+(?:proxy|substitute)", "not\\s+(?:a\\s+)?(?:proxy|substitute)\\s+for"]
+      impurities_or_grade: ["impurit", "deleterious"]
+message: "Visual estimates are reported without a proximate caution that they are no substitute for laboratory analysis and may not show impurities or deleterious elements."
+fix: "Place the visual-estimate caution (Compliance Update 04/23) immediately next to the visual estimates, in the same font and size."
+todo: ["Copy the exact caution expected by ASX from https://www.asx.com.au/content/dam/asx/documents/listings/compliance-updates/2023/listed-at-compliance-update-apr-2023.pdf after legal review."]
+fixtures:
+  fail:
+    - {text: "Visual estimates show 5–10% chalcopyrite in hole AB-25-01.", context: {regime: au}, styled: true}
+    - {text: "Visual estimates show 5–10% chalcopyrite in hole AB-25-01.\n\nDrilling continues.\n\nThe Company is well funded.\n\nVisual estimates of mineral abundance are no substitute for laboratory analysis and do not provide information on impurities or deleterious elements.", context: {regime: au}, styled: true}
+    - {text: "Visual estimates show 5–10% chalcopyrite in hole AB-25-01.\n\n{size=7} Visual estimates of mineral abundance are no substitute for laboratory analysis and do not provide information on impurities or deleterious elements.", context: {regime: au}, styled: true}
+  pass:
+    - {text: "Visual estimates show 5–10% chalcopyrite in hole AB-25-01. Visual estimates of mineral abundance are no substitute for laboratory analysis and do not provide information on impurities or deleterious elements.", context: {regime: au}, styled: true}
+    - {text: "Spodumene observed in hole LT-25-04 over 30 m.\n\nVisual estimates are not a substitute for laboratory analysis and cannot show impurities or deleterious elements. Assays are expected in March.", context: {regime: au}, styled: true}
+    - {text: "Visual estimates are not a substitute for laboratory analysis and may not identify deleterious elements.\n\nVisual estimates show 2–5% sulphides in hole NI-25-02.", context: {regime: au}, styled: true}

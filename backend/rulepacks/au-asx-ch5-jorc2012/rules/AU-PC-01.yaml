@@ -1,0 +1,20 @@
+id: AU-PC-01
+title: Peer comparisons - categories, like-for-like, development stage, source and date
+source_ref: "ASX Compliance Update 08/24"
+source_id: ASXCU0824
+severity: should_fix
+enabled: true
+applies_when: {regime: [AU], profile_any: [peer_comparison]}
+check: {kind: llm}
+message: "A peer comparison lacks categories and grades, compares exploration targets with resources/reserves, omits development-stage differences, or does not give the source, date and assumptions of the peer data."
+fix: "Show categories and grades for every deposit, compare like with like, note development-stage differences, and cite the source and date of peer data."
+requirement: "Peer comparisons must disclose categories and grades, must not compare exploration targets with mineral resources or ore reserves, must disclose differences in development stage, and must state the source, date and assumptions of the peer information."
+fixtures:
+  fail:
+    - {text: "Compared to its peers, Acme has the largest lithium resource.", context: {regime: au}}
+    - {text: "Our Exploration Target is similar to Beta Ltd's Ore Reserve.", context: {regime: au}}
+    - {text: "| Company | Deposit | Resource |\n|---|---|---|\n| Acme Ltd | Main | 2 Moz |\n| Beta Ltd | North | 1 Moz |\n| Gamma Corp | South | 3 Moz |", context: {regime: au}}
+  pass:
+    - {text: "Compared to its peers (source: company ASX releases as at 30 June 2025), Acme's 20 Mt Indicated Resource at 1.4% Li2O compares with Beta Ltd's 15 Mt Indicated at 1.2% Li2O; Beta is in production while Acme is at exploration stage.", context: {regime: au}}
+    - {text: "Grades are similar to Beta Ltd's Measured and Indicated Resource of 5 Mt at 2.1 g/t Au (Beta ASX release 2 May 2025), noting Beta is a producer.", context: {regime: au}}
+    - {text: "Drilling continues at the Main zone.", context: {regime: au}, expect: not_applicable}

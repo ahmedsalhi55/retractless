@@ -1,0 +1,29 @@
+id: AU-PT-03
+title: Inferred-resource production target caution (LR 5.16.4), proximate and equally prominent
+source_ref: "ASX LR 5.16.4"
+source_id: ASXLR5
+severity: must_fix
+enabled: true
+applies_when: {regime: [AU], profile_any: [production_target]}
+check:
+  kind: hybrid
+  evaluator: caution_statement
+  style: true
+  params:
+    trigger_flags: [production_target]
+    placement: adjacent
+    requires: ["\\binferred\\b"]
+    concepts:
+      low_geological_confidence: ["low\\s+level\\s+of\\s+geological\\s+confidence\\s+associated\\s+with\\s+inferred\\s+mineral\\s+resources"]
+message: "A production target underpinned by Inferred Mineral Resources lacks the proximate, equally prominent LR 5.16.4 cautionary statement (it begins 'There is a low level of geological confidence associated with inferred mineral resources')."
+fix: "Copy the full LR 5.16.4 cautionary statement from the Listing Rules and place it next to the production target in the same font and size."
+todo: ["Copy the full LR 5.16.4 wording from https://asxonline.com/static/companies/files/listings/chapters/Chapter05.pdf and add its remaining concepts to this rule; only the opening phrase is checked today."]
+fixtures:
+  fail:
+    - {text: "The production target of 1.2 Mt per year includes 30% Inferred Mineral Resources.", context: {regime: au}, styled: true}
+    - {text: "The production target of 1.2 Mt per year includes 30% Inferred Mineral Resources.\n\n{size=7} There is a low level of geological confidence associated with inferred mineral resources.", context: {regime: au}, styled: true}
+    - {text: "The production target of 1.2 Mt per year includes 30% Inferred Mineral Resources.\n\nDrilling continues.\n\nThe Company is well funded.\n\nThere is a low level of geological confidence associated with inferred mineral resources.", context: {regime: au}, styled: true}
+  pass:
+    - {text: "The production target of 1.2 Mt per year includes 30% Inferred Mineral Resources. There is a low level of geological confidence associated with inferred mineral resources.", context: {regime: au}, styled: true}
+    - {text: "The production target of 1.2 Mt per year includes 30% Inferred Mineral Resources.\n\nThere is a low level of geological confidence associated with inferred mineral resources.", context: {regime: au}, styled: true}
+    - {text: "The production target is based only on Probable Ore Reserves.", context: {regime: au}, styled: true, expect: not_applicable}

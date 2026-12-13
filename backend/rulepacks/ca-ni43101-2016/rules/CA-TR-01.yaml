@@ -1,0 +1,20 @@
+id: CA-TR-01
+title: Reminder - a technical report must be filed within 45 days
+source_ref: "NI 43-101 s.4.2(1)(j), s.4.2(5)(a)"
+source_id: NI43101
+severity: check
+enabled: true
+applies_when: {regime: [CA], profile_any: [resources, reserves, pea], first_disclosure: true, material_project: true}
+check: {kind: llm}
+message: "First disclosure (or material change) of resources, reserves or PEA results on a material property requires a technical report filed within 45 days. Confirm the filing plan and consider stating it in the release."
+fix: "State that a technical report supporting the disclosure will be filed on SEDAR+ within 45 days."
+requirement: "If this is the first disclosure (or a material change) of mineral resources, mineral reserves or PEA results on a material property, a supporting technical report must be filed within 45 days; check whether the release says so."
+fixtures:
+  fail:
+    - "Acme announces a maiden Indicated Mineral Resource of 2.0 Mt at 1.1 g/t Au."
+    - "The updated Inferred Mineral Resource is 3.0 Mt at 0.9% Cu."
+    - "The PEA outlines an after-tax NPV of US$450M."
+  pass:
+    - "Acme announces a maiden Indicated Mineral Resource of 2.0 Mt at 1.1 g/t Au. A technical report will be filed on SEDAR+ within 45 days."
+    - "The updated Inferred Mineral Resource is 3.0 Mt at 0.9% Cu. The supporting NI 43-101 technical report will be filed within 45 days of this release."
+    - "The PEA outlines an after-tax NPV of US$450M. An NI 43-101 technical report will be filed within 45 days."

@@ -1,0 +1,423 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://retractless.local/schema/rulepack.json",
+  "title": "Retractless rule pack and rule files",
+  "$defs": {
+    "profileFlag": {
+      "enum": [
+        "scientific_technical",
+        "exploration_info",
+        "assay_results",
+        "drilling_results",
+        "resources",
+        "reserves",
+        "economic_analysis",
+        "pea",
+        "scoping_study",
+        "pfs_fs_terms",
+        "production_decision",
+        "exploration_target",
+        "historical_estimate",
+        "foreign_code_estimate",
+        "metal_equivalent",
+        "visual_estimate",
+        "production_target",
+        "forecast_financials",
+        "adjacent_property",
+        "peer_comparison",
+        "forward_looking",
+        "technical_report_filed",
+        "streamlined_cp_statement",
+        "headline_present"
+      ]
+    },
+    "status": {
+      "enum": [
+        "fail",
+        "needs_review",
+        "pass",
+        "not_applicable"
+      ]
+    },
+    "fixture": {
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "text"
+          ],
+          "properties": {
+            "text": {
+              "type": "string",
+              "minLength": 1
+            },
+            "expect": {
+              "$ref": "#/$defs/status"
+            },
+            "context": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "regime": {
+                  "enum": [
+                    "ca",
+                    "au",
+                    "both"
+                  ]
+                },
+                "doc_type": {
+                  "enum": [
+                    "news_release",
+                    "presentation",
+                    "website",
+                    "other"
+                  ]
+                },
+                "first_disclosure": {
+                  "type": "boolean"
+                },
+                "material_project": {
+                  "type": "boolean"
+                }
+              }
+            },
+            "styled": {
+              "type": "boolean"
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        }
+      ]
+    },
+    "pack": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "regime",
+        "title",
+        "version",
+        "status",
+        "sources"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "regime": {
+          "enum": [
+            "CA",
+            "AU",
+            "COMMON"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$"
+        },
+        "status": {
+          "enum": [
+            "in_force",
+            "not_in_force",
+            "quality_checks"
+          ]
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "title"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_]+$"
+              },
+              "title": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string",
+                "pattern": "^https://"
+              }
+            }
+          }
+        },
+        "section_mapping": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "topic"
+            ],
+            "properties": {
+              "topic": {
+                "type": "string"
+              },
+              "current_ref": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "proposed_ref": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "source_ref",
+        "source_id",
+        "severity",
+        "applies_when",
+        "check",
+        "message",
+        "enabled"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^(CA|AU|GEN)-[A-Z]{2,4}-\\d{2}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 5
+        },
+        "source_ref": {
+          "type": "string",
+          "minLength": 2
+        },
+        "source_id": {
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "must_fix",
+            "should_fix",
+            "check"
+          ]
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "applies_when": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "regime"
+          ],
+          "properties": {
+            "regime": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "CA",
+                  "AU"
+                ]
+              }
+            },
+            "profile_any": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/profileFlag"
+              }
+            },
+            "profile_all": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/profileFlag"
+              }
+            },
+            "doc_type": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "news_release",
+                  "presentation",
+                  "website",
+                  "other"
+                ]
+              }
+            },
+            "first_disclosure": {
+              "type": "boolean"
+            },
+            "material_project": {
+              "type": "boolean"
+            }
+          }
+        },
+        "check": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "deterministic",
+                "llm",
+                "hybrid",
+                "style"
+              ]
+            },
+            "evaluator": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$"
+            },
+            "llm_prompt": {
+              "type": "string",
+              "pattern": "^prompts/[A-Za-z0-9_.-]+\\.md$"
+            },
+            "style": {
+              "type": "boolean"
+            },
+            "params": {
+              "type": "object"
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "deterministic",
+                      "hybrid",
+                      "style"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "evaluator"
+                ]
+              }
+            }
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 10
+        },
+        "fix": {
+          "type": "string"
+        },
+        "why_it_matters": {
+          "type": "string"
+        },
+        "requirement": {
+          "type": "string"
+        },
+        "required_items": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "todo": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "proven": {
+          "type": "boolean"
+        },
+        "proven_note": {
+          "type": "string"
+        },
+        "fixtures": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "fail": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/fixture"
+              }
+            },
+            "pass": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/fixture"
+              }
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "enabled": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "fixtures"
+            ],
+            "properties": {
+              "fixtures": {
+                "required": [
+                  "fail",
+                  "pass"
+                ],
+                "properties": {
+                  "fail": {
+                    "minItems": 3
+                  },
+                  "pass": {
+                    "minItems": 3
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

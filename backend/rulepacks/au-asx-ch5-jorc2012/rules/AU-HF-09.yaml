@@ -1,0 +1,30 @@
+id: AU-HF-09
+title: Proximate, equally prominent historical/foreign estimate caution (LR 5.12.9)
+source_ref: "ASX LR 5.12.9"
+source_id: ASXLR5
+severity: must_fix
+enabled: true
+applies_when: {regime: [AU], profile_any: [historical_estimate, foreign_code_estimate], material_project: true}
+check:
+  kind: hybrid
+  evaluator: caution_statement
+  style: true
+  params:
+    trigger_flags: [historical_estimate, foreign_code_estimate]
+    placement: adjacent
+    concepts:
+      not_jorc: ["not\\s+(?:been\\s+)?reported\\s+in\\s+accordance\\s+with\\s+(?:the\\s+)?JORC", "not\\s+JORC", "foreign\\s+estimates?", "historical\\s+estimates?"]
+      cp_insufficient_work: ["competent\\s+person\\s+has\\s+not\\s+(?:done|undertaken|completed|carried\\s+out)\\s+sufficient\\s+work"]
+      uncertain: ["uncertain", "no\\s+certainty", "not\\s+certain"]
+message: "The historical or foreign estimate lacks a proximate, equally prominent cautionary statement (it is not reported under JORC, a CP has not done sufficient work to classify it, and it is uncertain it will be reportable under JORC)."
+fix: "Copy the exact LR 5.12.9 cautionary statement from ASX Listing Rule 5.12.9 and place it next to the estimate in the same font and size."
+todo: ["Copy the exact LR 5.12.9 wording from https://asxonline.com/static/companies/files/listings/chapters/Chapter05.pdf; do not type it from memory."]
+fixtures:
+  fail:
+    - {text: "A historical estimate of 2 Mt at 3 g/t Au was reported by Gold Corp. in 1985.", context: {regime: au}, styled: true}
+    - {text: "A historical estimate of 2 Mt at 3 g/t Au was reported by Gold Corp. in 1985.\n\n{size=7} The historical estimate is not reported in accordance with the JORC Code. A competent person has not done sufficient work to classify it as Mineral Resources and it is uncertain that further work will allow it to be reported under the JORC Code.", context: {regime: au}, styled: true}
+    - {text: "A historical estimate of 2 Mt at 3 g/t Au was reported in 1985. It is not JORC compliant.", context: {regime: au}, styled: true}
+  pass:
+    - {text: "A historical estimate of 2 Mt at 3 g/t Au was reported by Gold Corp. in 1985. The historical estimate is not reported in accordance with the JORC Code. A competent person has not done sufficient work to classify it as Mineral Resources and it is uncertain that further work will allow it to be reported under the JORC Code.", context: {regime: au}, styled: true}
+    - {text: "A historical estimate of 2 Mt at 3 g/t Au was reported in 1985.\n\nThe historical estimate is not reported in accordance with the JORC Code. A competent person has not done sufficient work to classify it as Mineral Resources and it is uncertain that further exploration will allow it to be reported under the JORC Code.", context: {regime: au}, styled: true}
+    - {text: "The historical resources of 5 Mt at 1.2% Cu are not reported in accordance with the JORC Code; a competent person has not done sufficient work to classify them, and there is no certainty they will be reported under JORC.", context: {regime: au}, styled: true}

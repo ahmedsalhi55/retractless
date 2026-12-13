@@ -1,0 +1,19 @@
+id: CA-MR-06
+title: Give quantity and grade for each category
+source_ref: "NI 43-101 s.3.4(b)"
+source_id: NI43101
+severity: must_fix
+enabled: true
+applies_when: {regime: [CA], profile_any: [resources, reserves]}
+check: {kind: deterministic, evaluator: quantity_and_grade_per_category}
+message: "A resource or reserve category is disclosed without both its quantity (tonnage) and grade."
+fix: "Give the tonnage and grade for every category you mention."
+fixtures:
+  fail:
+    - "Inferred Mineral Resources contain 1.2 Moz gold."
+    - "Indicated Mineral Resources of 4.0 Mt were estimated."
+    - "Probable Mineral Reserves grade 1.8 g/t Au."
+  pass:
+    - "Indicated Mineral Resource of 2.1 Mt at 5.4 g/t Au for 365,000 oz."
+    - "Inferred Mineral Resources are 3.0 Mt at 0.9% Cu."
+    - "Probable Mineral Reserves are 3.1 Mt at 1.8 g/t Au."

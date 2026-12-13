@@ -1,0 +1,20 @@
+id: AU-HF-10
+title: Named CP statement that historical/foreign information accurately represents the data
+source_ref: "ASX LR 5.12.10"
+source_id: ASXLR5
+severity: must_fix
+enabled: true
+applies_when: {regime: [AU], profile_any: [historical_estimate, foreign_code_estimate], material_project: true}
+check: {kind: hybrid, evaluator: cp_accuracy_statement, params: {required: [name, accurately_represents, relationship, professional_org]}}
+message: "The historical/foreign estimate lacks a named CP statement that the information accurately represents the available data and studies, with the LR 5.22(b)–(c) details."
+fix: "Add a statement by a named CP that the information is an accurate representation of the available data and studies, with the CP's relationship and professional organisation."
+requirement: "Include a statement by a named competent person that the information provided is an accurate representation of the available data and studies, with the LR 5.22(b) and (c) details."
+fixtures:
+  fail:
+    - {text: "A historical estimate of 2 Mt at 3 g/t Au was reported by Gold Corp. in 1985.", context: {regime: au}}
+    - {text: "A historical estimate of 2 Mt at 3 g/t Au was reported in 1985. Ann Brown is a Competent Person.", context: {regime: au}}
+    - {text: "Historical resources of 5 Mt at 1.2% Cu were reported in 1979. Tom Green, a Competent Person, reviewed the report.", context: {regime: au}}
+  pass:
+    - {text: "A historical estimate of 2 Mt at 3 g/t Au was reported in 1985. Ann Brown, a Competent Person who is a Member of the AusIMM and an employee of the Company, confirms the information accurately represents the available data and studies.", context: {regime: au}}
+    - {text: "Historical resources of 5 Mt at 1.2% Cu were reported in 1979. The information accurately represents the available data, as confirmed by Tom Green, MAIG, a consultant to the Company.", context: {regime: au}}
+    - {text: "The historical estimate (1992) accurately reflects the available data and studies according to Sarah Lee, MAusIMM, a full-time employee of the Company and a Competent Person.", context: {regime: au}}

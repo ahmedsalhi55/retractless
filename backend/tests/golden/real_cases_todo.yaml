@@ -1,0 +1,50 @@
+# Real-world golden cases to collect (SPEC 14.4). NOT included in the repository yet.
+#
+# Why: the original documents must be found and downloaded by a person (SEDAR+, company websites,
+# newswire archives) and checked for licence/copyright before storing them in the test suite.
+# Skip any case whose original text cannot be found. When a document is added, save it as
+# tests/golden/real/<id>.(txt|docx|pdf) and move the entry into cases.yaml with source: real.
+# Expected rule IDs come from SPEC 14.4; "label after reading" cases need a human to label them.
+todo:
+  - id: real-rock-tech-lithium-2025-02-20
+    company: Rock Tech Lithium
+    document: "News release of 20 Feb 2025"
+    issue: "JORC estimate presented by a Canadian issuer, no technical report within 45 days"
+    expected: [CA-FC-01, CA-TR-01, CA-HE-07]
+    where: "OSC Refilings and Errors List https://www.osc.ca/fr/node/465861; SEDAR+"
+  - id: real-laurion-mineral-exploration
+    company: Laurion Mineral Exploration
+    document: "Investor presentation / website"
+    issue: "QP not named; historical estimate presented improperly"
+    expected: [CA-QP-01, CA-HE-01, CA-HE-02, CA-HE-03, CA-HE-04, CA-HE-05, CA-HE-06, CA-HE-07]
+    where: "OSC Refilings and Errors List; company website archive"
+  - id: real-abrasilver
+    company: AbraSilver
+    document: "Disclosure with silver-equivalent issues"
+    issue: "Silver-equivalent disclosure"
+    expected: [CA-RD-04, CA-RD-05]
+    where: "OSC Refilings and Errors List; SEDAR+"
+  - id: real-voyager-metals-2022-07-25
+    company: Voyager Metals
+    document: "News release of 25 Jul 2022"
+    issue: "Release needed clarification"
+    expected: []  # label after reading the original
+    where: "OSC Refilings and Errors List; newswire archives"
+  - id: real-neo-performance-materials-2022-08-22
+    company: Neo Performance Materials
+    document: "News release of 22 Aug 2022"
+    issue: "Release needed clarification"
+    expected: []  # label after reading the original
+    where: "OSC Refilings and Errors List; newswire archives"
+  - id: real-asx-examples
+    company: "(to choose)"
+    document: "ASX announcements subject to ASX corrective action"
+    issue: "Add ASX examples the same way (e.g. from ASX compliance updates)"
+    expected: []
+    where: "ASX Compliance Updates listed in SPEC section 18"
+  - id: real-clean-controls
+    company: "10 large producers (to choose)"
+    document: "Recent routine releases"
+    issue: "Negative controls: expect no deterministic fail"
+    expected: []
+    where: "Company websites / SEDAR+ / ASX"

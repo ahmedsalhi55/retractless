@@ -1,0 +1,32 @@
+id: ca-ni43101-2016
+regime: CA
+title: "NI 43-101 (in force) + 43-101CP + NI 51-102 Part 4A"
+version: 1.0.0
+status: in_force
+notes:
+  - "Rules are plain-language summaries (SPEC section 12, research date 12 Dec 2026). A qualified person and a securities lawyer must review this catalog before sale."
+  - "Exact cautionary wordings must be copied from the official texts below, never typed from memory."
+sources:
+  - id: NI43101
+    title: "NI 43-101 unofficial consolidation (amendments effective 9 June 2023)"
+    url: https://osc.ca/sites/default/files/2024-04/ni_20230609_43-101_unofficial-consolidation.pdf
+  - id: CP43101
+    title: "Companion Policy 43-101CP unofficial consolidation"
+    url: https://osc.ca/sites/default/files/2024-04/ni_20230609_43-101cp_unofficial-consolidation.pdf
+  - id: BCSC43101
+    title: "BCSC instrument page (current + proposed replacement, June 2025)"
+    url: https://www.bcsc.bc.ca/securities-law/law-and-policy/instruments-and-policies/4-distribution-requirements/current/43-101
+  - id: SN43309
+    title: "CSA Staff Notice 43-309 (review of website investor presentations)"
+    url: https://www.osc.ca/en/securities-law/instruments-rules-policies/4/43-309/csa-staff-notice-43-309-review-website-investor
+  - id: SN43311
+    title: "CSA Staff Notice 43-311 (review of resource estimates in technical reports)"
+    url: https://www.fcnb.ca/sites/default/files/2020-06/CSAN-2020-06-05-E.pdf
+  - id: OSCREFILINGS
+    title: "OSC Refilings and Errors List"
+    url: https://www.osc.ca/fr/node/465861
+  - id: SN51330
+    title: "NI 51-102 Part 4A forward-looking information - CSA Staff Notice 51-330"
+    url: https://www.bcsc.bc.ca/-/media/PWS/Resources/Securities_Law/Policies/Policy5/51330_CSA_Staff_Notice.pdf
+  - id: PRACTICE
+    title: "Industry practice (not an NI 43-101 requirement) - see AU-ME-01 / JORC Code 2012 cl.50"

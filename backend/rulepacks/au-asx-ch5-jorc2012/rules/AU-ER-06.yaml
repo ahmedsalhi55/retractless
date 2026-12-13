@@ -1,0 +1,21 @@
+id: AU-ER-06
+title: Headline is not only the best result when that result is unrepresentative
+source_ref: "ASX GN8 s.4.14; ASX Compliance Update 01/25"
+source_id: ASXCU0125
+severity: must_fix
+enabled: true
+applies_when: {regime: [AU], profile_all: [headline_present, assay_results]}
+check: {kind: llm}
+message: "The headline shows only the best or highest grade result, and that result is not representative of the results as a whole."
+fix: "Rewrite the headline to give a balanced view (e.g. include context such as the number of holes or the typical result)."
+todo: ["Add the ASX Guidance Note 8 URL to the pack sources (not listed in SPEC section 18)."]
+requirement: "Announcement headers and headlines must be balanced; they must not highlight only the best or highest grade result where it is not representative of the results reported."
+fixtures:
+  fail:
+    - {text: "# Acme Hits 88 g/t Au\n\nOf 120 rock chips, one returned 88 g/t Au; the median was 0.1 g/t Au.", context: {regime: au}}
+    - {text: "# Bonanza 45 g/t Au Intercept\n\nTwenty holes were drilled; one returned 45.2 g/t Au over 0.5 m and the rest were below 0.5 g/t Au.", context: {regime: au}}
+    - {text: "# Up to 12% Cu at North Prospect\n\nA single grab sample returned 12% Cu; 40 others averaged 0.2% Cu.", context: {regime: au}}
+  pass:
+    - {text: "# Acme Reports Rock Chip Results from North Prospect\n\nOf 120 rock chips, one returned 88 g/t Au; the median was 0.1 g/t Au.", context: {regime: au}}
+    - {text: "# Broad Gold Intercepts Across 20-Hole Program\n\nFifteen of 20 holes returned 1–3 g/t Au over 10–30 m.", context: {regime: au}}
+    - {text: "# Drilling Update - Main Zone\n\nHole AB-25-01 returned 12.4 g/t Au over 3.0 m, consistent with the other five holes (8–14 g/t Au).", context: {regime: au}}

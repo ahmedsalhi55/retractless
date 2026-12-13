@@ -1,0 +1,20 @@
+id: AU-HF-03
+title: Historical/foreign estimate - relevance and materiality
+source_ref: "ASX LR 5.12.3"
+source_id: ASXLR5
+severity: must_fix
+enabled: true
+applies_when: {regime: [AU], profile_any: [historical_estimate, foreign_code_estimate], material_project: true}
+check: {kind: llm}
+message: "The report does not explain the relevance and materiality of the historical or foreign estimate to the entity."
+fix: "Explain why the estimate is relevant and material to the entity."
+requirement: "State the relevance and materiality of the historical or foreign estimates to the entity."
+fixtures:
+  fail:
+    - {text: "A historical estimate of 2 Mt at 3 g/t Au was reported in 1985 by Gold Corp.", context: {regime: au}}
+    - {text: "Historical resources of 5 Mt at 1.2% Cu were reported in 1979.", context: {regime: au}}
+    - {text: "The foreign estimate is 10 Mt at 1.2% Li2O (NI 43-101, 2024).", context: {regime: au}}
+  pass:
+    - {text: "The 1985 historical estimate of 2 Mt at 3 g/t Au is material because it covers the main target on the project the Company is acquiring.", context: {regime: au}}
+    - {text: "The 1979 historical resource of 5 Mt at 1.2% Cu is relevant as it defines the focus of the Company's first drill program.", context: {regime: au}}
+    - {text: "The foreign estimate of 10 Mt at 1.2% Li2O is material to the Company as the project will be its main asset.", context: {regime: au}}

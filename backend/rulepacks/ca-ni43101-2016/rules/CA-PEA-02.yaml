@@ -1,0 +1,20 @@
+id: CA-PEA-02
+title: State the basis of the PEA and its qualifications and assumptions
+source_ref: "NI 43-101 s.2.3(3)(b)"
+source_id: NI43101
+severity: must_fix
+enabled: true
+applies_when: {regime: [CA], profile_all: [pea, economic_analysis]}
+check: {kind: llm}
+message: "PEA results are disclosed without the basis of the PEA and its qualifications and assumptions."
+fix: "Summarize the basis of the PEA (resources used, mining method, production rate) and its key assumptions and qualifications."
+requirement: "State the basis for the preliminary economic assessment and any qualifications and assumptions made by the qualified person."
+fixtures:
+  fail:
+    - "The PEA outlines an after-tax NPV of US$450M."
+    - "The PEA shows an IRR of 25%."
+    - "Acme's PEA confirms a robust project with an NPV of US$300M."
+  pass:
+    - "The PEA is based on the 2025 Mineral Resource, an open-pit mine at 10,000 tpd, US$1,800/oz gold and 92% recovery, and outlines an after-tax NPV of US$450M."
+    - "The PEA assumes underground mining of Indicated and Inferred resources at 1,500 tpd, a 5% discount rate and US$4.00/lb copper; the IRR is 25%."
+    - "Key PEA assumptions: 12-year mine life, US$320M initial capital, 90% recovery, US$1,900/oz gold. After-tax NPV is US$450M."

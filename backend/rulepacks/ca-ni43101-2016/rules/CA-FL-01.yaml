@@ -1,0 +1,20 @@
+id: CA-FL-01
+title: Identify forward-looking information with its risks and assumptions
+source_ref: "NI 51-102 s.4A.3"
+source_id: SN51330
+severity: should_fix
+enabled: true
+applies_when: {regime: [CA], profile_any: [forward_looking]}
+check: {kind: llm}
+message: "Material forward-looking information is not identified as such, or lacks material risk factors and the material factors/assumptions (beyond boilerplate)."
+fix: "Identify the forward-looking statements, and list the material risk factors and the material assumptions specific to them."
+requirement: "Material forward-looking information must be identified as such, accompanied by cautionary language identifying material risk factors, and state the material factors or assumptions used; generic boilerplate is not enough."
+fixtures:
+  fail:
+    - "Acme expects to begin production in 2027 and will produce 150,000 oz per year."
+    - "The Company plans to complete the feasibility study next quarter and anticipates a construction decision."
+    - "We will double our resource by year end."
+  pass:
+    - "This release contains forward-looking information, including the expected 2027 start of production, which assumes permits are received by Q2 2026 and financing is available; risks include permitting delays, metal prices and cost overruns."
+    - "Forward-looking statements (the planned feasibility study timing) are based on contractor availability and assay turnaround; actual results may differ due to weather and funding risks."
+    - "Hole AB-25-01 returned 12.4 g/t Au over 3.0 m."

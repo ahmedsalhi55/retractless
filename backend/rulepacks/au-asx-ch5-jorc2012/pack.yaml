@@ -1,0 +1,30 @@
+id: au-asx-ch5-jorc2012
+regime: AU
+title: "ASX Listing Rules 5.6-5.24 + JORC Code 2012 + ASX Guidance Note 31 + Compliance Updates"
+version: 1.0.0
+status: in_force
+notes:
+  - "Rules are plain-language summaries (SPEC section 12, research date 12 Dec 2026). A competent person and a securities lawyer must review this catalog before sale."
+  - "Exact cautionary wordings (e.g. LR 5.12.9, LR 5.16.4) must be copied from the official texts below, never typed from memory."
+sources:
+  - id: ASXLR5
+    title: "ASX Listing Rules Chapter 5"
+    url: https://asxonline.com/static/companies/files/listings/chapters/Chapter05.pdf
+  - id: ASXGN31
+    title: "ASX Guidance Note 31 (Reporting on mining activities)"
+    url: https://asxonline.com/static/companies/files/listings/guidance/gn31_reporting_on_mining_activities.pdf
+  - id: JORC2012
+    title: "JORC Code 2012"
+    url: https://jorc.org/docs/jorc_code2012.pdf
+  - id: ASXCU0423
+    title: "ASX Compliance Update 04/23 (visual estimates)"
+    url: https://www.asx.com.au/content/dam/asx/documents/listings/compliance-updates/2023/listed-at-compliance-update-apr-2023.pdf
+  - id: ASXCU0824
+    title: "ASX Compliance Update 08/24 (investor presentations, proximate cautions, CP statements, peers)"
+    url: https://asx.com.au/content/dam/asx/documents/listings/compliance-updates/2024/listed-at-compliance-update-25-july-2024.pdf
+  - id: ASXCU0125
+    title: "ASX Compliance Update 01/25 (balanced headers, metal equivalents)"
+    url: https://www.asx.com.au/content/dam/asx/documents/listings/compliance-updates/2025/listed-at-compliance-update-18-february-2025.pdf
+  - id: ASXSCOPING
+    title: "ASX guidance on reporting scoping studies (with checklist)"
+    url: https://www.asx.com.au/content/dam/asx/about/compliance/asx-guidance-on-reporting-scoping-studies-with-checklist.pdf

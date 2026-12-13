@@ -1,0 +1,19 @@
+id: AU-ET-05
+title: Full CP statement every time an exploration target is reported
+source_ref: "JORC cl.17; ASX Compliance Update 08/24"
+source_id: JORC2012
+severity: must_fix
+enabled: true
+applies_when: {regime: [AU], profile_any: [exploration_target]}
+check: {kind: deterministic, evaluator: full_cp_statement, params: {required: [name, relationship, professional_org]}}
+message: "The exploration target is reported without a full Competent Person statement."
+fix: "Include a full CP statement (named CP, professional organisation, relationship to the entity) every time the exploration target is reported."
+fixtures:
+  fail:
+    - {text: "An Exploration Target of 20–30 Mt at 1.2–1.6% Li2O was estimated.", context: {regime: au}}
+    - {text: "An Exploration Target of 20–30 Mt at 1.2–1.6% Li2O was estimated by Ann Brown, a Competent Person.", context: {regime: au}}
+    - {text: "An Exploration Target of 20–30 Mt at 1.2–1.6% Li2O was first reported on 3 March 2025. The Company is not aware of any new information or data that materially affects the original market announcement.", context: {regime: au}}
+  pass:
+    - {text: "An Exploration Target of 20–30 Mt at 1.2–1.6% Li2O was estimated. The information is based on, and fairly represents, information compiled by Ann Brown, a Competent Person who is a Member of the AusIMM and an employee of the Company.", context: {regime: au}}
+    - {text: "An Exploration Target of 5–8 Mt at 0.8–1.1% Cu was estimated by Tom Green, MAIG, a consultant to the Company and a Competent Person.", context: {regime: au}}
+    - {text: "The Exploration Target (10–15 Mt at 1.8–2.4 g/t Au) was compiled by Sarah Lee, MAusIMM, a full-time employee of the Company and a Competent Person.", context: {regime: au}}

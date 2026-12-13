@@ -1,0 +1,20 @@
+id: AU-PT-01
+title: Production target not based solely on exploration targets, inferred plus targets, or historical/foreign estimates
+source_ref: "ASX LR 5.15"
+source_id: ASXLR5
+severity: must_fix
+enabled: true
+applies_when: {regime: [AU], profile_any: [production_target]}
+check: {kind: llm}
+message: "The production target appears to be based solely on an exploration target, solely on inferred resources plus an exploration target, or on historical/foreign estimates."
+fix: "Base the production target on JORC Mineral Resources/Ore Reserves, or remove it."
+requirement: "A production target must not be based solely on an exploration target, solely on a combination of inferred mineral resources and an exploration target, or on historical or foreign estimates (other than qualifying foreign estimates)."
+fixtures:
+  fail:
+    - {text: "The production target of 100,000 oz per year is based on the Exploration Target.", context: {regime: au}}
+    - {text: "The production target is based on Inferred Mineral Resources and the Exploration Target.", context: {regime: au}}
+    - {text: "Our production target of 1 Mtpa is based on the historical estimate.", context: {regime: au}}
+  pass:
+    - {text: "The production target of 100,000 oz per year is based on 80% Probable Ore Reserves and 20% Indicated Mineral Resources.", context: {regime: au}}
+    - {text: "The production target is based on Measured and Indicated Mineral Resources.", context: {regime: au}}
+    - {text: "The production target of 1 Mtpa is based on Proved and Probable Ore Reserves.", context: {regime: au}}

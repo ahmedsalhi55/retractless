@@ -1,0 +1,20 @@
+id: CA-LN-01
+title: Do not use "ore" for mineral resources or exploration results
+source_ref: "43-101CP s.2.3"
+source_id: CP43101
+severity: should_fix
+enabled: true
+applies_when: {regime: [CA], profile_any: [resources, exploration_info]}
+check: {kind: hybrid, evaluator: ore_term_usage}
+message: "The word 'ore' is used for mineral resources or exploration results, which may be misleading."
+fix: "Replace 'ore' with 'mineralization' or the correct CIM category ('mineral resource')."
+requirement: "Using 'ore' to describe mineral resources (not reserves) or exploration results is potentially misleading."
+fixtures:
+  fail:
+    - "Hole AB-25-01 intersected high-grade ore over 3.0 m grading 12.4 g/t Au."
+    - "Indicated Mineral Resources of 2.0 Mt of ore at 1.1 g/t Au were estimated."
+    - "The drill program extended the orebody 200 m along strike."
+  pass:
+    - "Hole AB-25-01 intersected 12.4 g/t Au over 3.0 m of mineralization."
+    - "Indicated Mineral Resources of 2.0 Mt at 1.1 g/t Au were estimated."
+    - "The drill program extended the mineralized zone 200 m along strike."

@@ -1,0 +1,20 @@
+id: CA-RD-02
+title: No economic analysis based on inferred resources (except a qualifying PEA), historical estimates or targets
+source_ref: "NI 43-101 s.2.3(1)(b); 43-101CP s.2.3"
+source_id: NI43101
+severity: must_fix
+enabled: true
+applies_when: {regime: [CA], profile_any: [economic_analysis]}
+check: {kind: llm}
+message: "An economic analysis appears to include inferred resources outside a PEA, or to be based on historical estimates or exploration targets."
+fix: "Remove the economics, or base them on a PEA that meets s.2.3(3) or on mineral reserves."
+requirement: "Do not disclose the results of an economic analysis that includes or is based on inferred mineral resources (except a PEA meeting s.2.3(3)), historical estimates or exploration targets."
+fixtures:
+  fail:
+    - "Based on the historical estimate, the project has an NPV of US$200M."
+    - "Using the exploration target, management calculates an IRR of 40%."
+    - "Our internal study on Inferred Mineral Resources shows an after-tax NPV of US$90M."
+  pass:
+    - "The PEA, which includes inferred mineral resources, shows an after-tax NPV of US$450M."
+    - "The feasibility study based on Proven and Probable Mineral Reserves shows an after-tax NPV of US$600M."
+    - "The pre-feasibility study on Probable Mineral Reserves shows an after-tax IRR of 22%."

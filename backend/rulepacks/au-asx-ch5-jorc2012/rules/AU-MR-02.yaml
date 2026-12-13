@@ -1,0 +1,20 @@
+id: AU-MR-02
+title: Basis for reasonable prospects of eventual economic extraction
+source_ref: "JORC cl.20"
+source_id: JORC2012
+severity: must_fix
+enabled: true
+applies_when: {regime: [AU], profile_any: [resources]}
+check: {kind: llm}
+message: "The Mineral Resource is reported without the basis (and timeframe) for reasonable prospects for eventual economic extraction."
+fix: "Explain the basis for reasonable prospects for eventual economic extraction (e.g. pit shell, cut-off, prices, timeframe)."
+requirement: "Disclose and discuss the basis for the reasonable prospects for eventual economic extraction of the Mineral Resource, including the timeframe assumed."
+fixtures:
+  fail:
+    - {text: "Indicated Mineral Resources are 2.0 Mt at 1.1 g/t Au.", context: {regime: au}}
+    - {text: "The maiden Inferred Mineral Resource is 3.0 Mt at 0.9% Cu at a 0.2% Cu cut-off.", context: {regime: au}}
+    - {text: "Measured Mineral Resources total 1.2 Mt at 2.5 g/t Au.", context: {regime: au}}
+  pass:
+    - {text: "Indicated Mineral Resources are 2.0 Mt at 1.1 g/t Au, constrained within an optimised pit shell at A$3,000/oz, which supports reasonable prospects for eventual economic extraction over a 10-year timeframe.", context: {regime: au}}
+    - {text: "The Inferred Mineral Resource of 3.0 Mt at 0.9% Cu is reported within underground stope shapes at a 0.6% Cu cut-off, providing reasonable prospects for eventual economic extraction.", context: {regime: au}}
+    - {text: "Measured Mineral Resources total 1.2 Mt at 2.5 g/t Au; reasonable prospects for eventual economic extraction are based on proximity to the Company's mill and a A$2,800/oz pit shell.", context: {regime: au}}

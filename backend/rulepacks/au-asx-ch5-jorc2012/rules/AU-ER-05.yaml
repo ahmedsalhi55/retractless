@@ -1,0 +1,20 @@
+id: AU-ER-05
+title: Balanced reporting of exploration results
+source_ref: "JORC cl.19; JORC Table 1 s.2"
+source_id: JORC2012
+severity: must_fix
+enabled: true
+applies_when: {regime: [AU], profile_any: [exploration_info]}
+check: {kind: llm}
+message: "Exploration results are not balanced: isolated assays or holes are reported without context, or low and high grades/widths are not both represented."
+fix: "Report all relevant results (or representative low and high grades and widths), including holes with no significant results."
+requirement: "Reporting of exploration results must be balanced: avoid reporting isolated assays, holes or samples out of context; where comprehensive reporting is not practicable, report representative low and high grades and/or widths."
+fixtures:
+  fail:
+    - {text: "Hole AB-25-07 returned 45.2 g/t Au over 2.0 m.", context: {regime: au}}
+    - {text: "The best sample returned 88 g/t Au from the 2025 rock chip program.", context: {regime: au}}
+    - {text: "Highlights from 30 holes include 12.4 g/t Au over 3.0 m and 9.8 g/t Au over 2.0 m.", context: {regime: au}}
+  pass:
+    - {text: "Twenty holes were drilled; 12 returned no significant results, and the best was 45.2 g/t Au over 2.0 m. All results are in Appendix 1.", context: {regime: au}}
+    - {text: "Rock chip results ranged from below detection to 88 g/t Au (median 0.4 g/t Au) across 120 samples.", context: {regime: au}}
+    - {text: "All 30 holes are listed in Table 2, including low results; intercepts range from 0.3 g/t Au over 1 m to 12.4 g/t Au over 3.0 m.", context: {regime: au}}

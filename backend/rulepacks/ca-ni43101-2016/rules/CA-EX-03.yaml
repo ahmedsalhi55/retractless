@@ -1,0 +1,32 @@
+id: CA-EX-03
+title: For drilling, give hole location, azimuth, dip and depth of sampled intervals
+source_ref: "NI 43-101 s.3.3(2)(b)"
+source_id: NI43101
+severity: must_fix
+enabled: true
+applies_when: {regime: [CA], profile_any: [drilling_results]}
+check:
+  kind: hybrid
+  evaluator: drill_hole_details
+  params:
+    # A collar table may be an image the parser cannot read.
+    near_miss:
+      "*": ["collar\\s+(?:table|data|information|details|locations?|orientations?)", "enhanced\\s+version\\s+of\\s+this\\s+(?:graphic|table|image)"]
+message: "Drill results are given without the location, azimuth, dip and/or depth of the sampled intervals."
+fix: "Add a drill-hole table (or text) with collar location, azimuth, dip and the from/to depths of each sampled interval."
+requirement: "For drilling results, give the location, azimuth and dip of the drill hole and the depth of the sampled interval."
+required_items: ["hole location", "azimuth", "dip", "depth of the sampled intervals"]
+fixtures:
+  fail:
+    - "Hole AB-25-01 intersected 12.4 g/t Au over 3.0 m."
+    - "Hole AB-25-02 intersected 1.25% Cu across 10.5 metres from 45.0 m to 55.5 m."
+    - "Hole GD-25-03 (azimuth 045°, dip -60°) returned 3.1 g/t Au over 12.0 m."
+  pass:
+    - "Hole AB-25-01 (UTM 512300E, 6123400N; azimuth 045°, dip -60°) intersected 12.4 g/t Au over 3.0 m from 120.0 m to 123.0 m down hole."
+    - |
+      Hole AB-25-01 intersected 12.4 g/t Au over 3.0 m.
+
+      | Hole ID | Easting | Northing | Azimuth | Dip | From (m) | To (m) | Au (g/t) |
+      |---|---|---|---|---|---|---|---|
+      | AB-25-01 | 512300 | 6123400 | 045 | -60 | 120.0 | 123.0 | 12.4 |
+    - "Hole KR-22-07 was drilled at an azimuth of 090° and a dip of -55° from coordinates 455100E 5501200N and returned 0.85% Cu over 42.0 m from a depth of 88.0 m."

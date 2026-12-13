@@ -1,0 +1,20 @@
+id: AU-OR-01
+title: New or changed Ore Reserves - LR 5.9.1 summary, Table 1 Sections 1-4, inclusive/additional statement
+source_ref: "ASX LR 5.9; JORC cl.26/34; ASX Compliance Update 08/24"
+source_id: ASXLR5
+severity: must_fix
+enabled: true
+applies_when: {regime: [AU], profile_any: [reserves], first_disclosure: true, material_project: true}
+check: {kind: llm}
+message: "A new or materially changed Ore Reserve is reported without the LR 5.9.1 summary items, JORC Table 1 Sections 1–4, or a statement whether Mineral Resources are inclusive of or additional to Ore Reserves."
+fix: "Add the LR 5.9.1 summary, attach JORC Table 1 Sections 1–4 and state whether Mineral Resources are inclusive of or additional to the Ore Reserves."
+requirement: "A report of a new or materially changed ore reserve for a material project must include the LR 5.9.1 summary items, JORC Table 1 Sections 1 to 4, and state whether mineral resources are reported inclusive of or additional to ore reserves."
+fixtures:
+  fail:
+    - {text: "Probable Ore Reserves are 3.1 Mt at 1.8 g/t Au.", context: {regime: au}}
+    - {text: "The maiden Proved Ore Reserve is 1.0 Mt at 2.4 g/t Au. JORC Table 1 Sections 1 to 4 are attached.", context: {regime: au}}
+    - {text: "Probable Ore Reserves are 3.1 Mt at 1.8 g/t Au; Mineral Resources are inclusive of Ore Reserves.", context: {regime: au}}
+  pass:
+    - {text: "Probable Ore Reserves are 3.1 Mt at 1.8 g/t Au based on a PFS with open-pit mining, 92% recovery, 10% dilution and A$2,800/oz. Mineral Resources are inclusive of Ore Reserves. JORC Table 1 Sections 1 to 4 are in Appendix 1.", context: {regime: au}}
+    - {text: "The Proved Ore Reserve of 1.0 Mt at 2.4 g/t Au uses underground stoping, a 1.8 g/t Au cut-off and 95% recovery; Mineral Resources are reported additional to Ore Reserves; see JORC Table 1 Sections 1–4.", context: {regime: au}}
+    - {text: "Probable Ore Reserves of 12.4 Mt at 0.52% Cu are based on the feasibility study (study status, cut-off, mining and processing methods, approvals and costs are summarised in Section 4). Resources include the Ore Reserves. Table 1 Sections 1, 2, 3 and 4 are attached.", context: {regime: au}}

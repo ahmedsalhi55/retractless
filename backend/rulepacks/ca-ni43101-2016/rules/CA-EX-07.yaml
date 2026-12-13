@@ -1,0 +1,33 @@
+id: CA-EX-07
+title: Describe analytical procedures and name and locate each laboratory
+source_ref: "NI 43-101 s.3.3(2)(f)"
+source_id: NI43101
+severity: must_fix
+enabled: true
+applies_when: {regime: [CA], profile_any: [assay_results]}
+check:
+  kind: hybrid
+  evaluator: lab_details
+  params:
+    # Wording that suggests the item is there in a form the parser does not read: the result is
+    # then "to review", not "fail".
+    near_miss:
+      "laboratory name": ["(?-i:\\b[A-Z][A-Za-z&.]+(?:\\s+[A-Z][A-Za-z&.]+){0,3}\\s+(?:Laborator(?:y|ies)|Labs?)\\b)"]
+      "laboratory location": ["laborator(?:y|ies)[^.]{0,100}\\b(?:in|at)\\s+(?-i:[A-Z][a-z]+)", "(?-i:[A-Z][a-z]+)-based\\s+(?:\\w+\\s+){0,3}(?:laborator|lab|facilit)", "facilit(?:y|ies)\\s+in\\s+(?-i:[A-Z][a-z]+)"]
+      "analytical/testing procedures": ["\\bassay", "analy[sz]"]
+      "sample size": ["\\bsamples?\\b"]
+      "relationship of the laboratory to the issuer": ["laborator", "\\blab\\b"]
+message: "Assay results are given without the analytical procedures, sample size, the name and location of each laboratory, and/or the laboratory's relationship to the company."
+fix: "Name each laboratory and its location, describe the analytical method and sample size, and state whether the lab is independent of the company (and any certification)."
+why_it_matters: "CSA Staff Notice 43-309: 71% of reviewed presentations did not give the lab name and location."
+requirement: "Describe the analytical or testing procedures, the sample size, the name and location of each analytical or testing laboratory, and any relationship of the laboratory to the issuer."
+required_items: ["analytical procedures", "sample size", "laboratory name", "laboratory location", "laboratory relationship to issuer"]
+fixtures:
+  fail:
+    - "Hole AB-25-01 intersected 12.4 g/t Au over 3.0 m."
+    - "Hole AB-25-02 returned 3.1 g/t Au over 6.0 m. Samples were analysed by ALS using fire assay with a 50 g charge."
+    - "Channel samples returned 4.2 g/t Au over 6.5 m. Samples were sent to an independent laboratory for fire assay."
+  pass:
+    - "Hole AB-25-01 intersected 12.4 g/t Au over 3.0 m. Samples were analysed by ALS in Vancouver, British Columbia, an independent ISO/IEC 17025 accredited laboratory, by fire assay of a 50 g charge with AA finish."
+    - "Grab samples returned up to 25.1 g/t Au. SGS Canada in Lakefield, Ontario, which is independent of the Company, crushed samples to 75% passing 2 mm and assayed 30 g aliquots by fire assay."
+    - "Hole KR-22-07 returned 0.85% Cu over 42.0 m. Bureau Veritas in Vancouver, independent of the Company, analysed 0.25 g pulps by four-acid digestion and ICP-ES."

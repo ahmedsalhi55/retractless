@@ -1,0 +1,20 @@
+id: AU-ER-01
+title: Attach JORC Table 1 Sections 1 and 2 for new exploration results
+source_ref: "ASX LR 5.7.1"
+source_id: ASXLR5
+severity: must_fix
+enabled: true
+applies_when: {regime: [AU], profile_any: [exploration_info], first_disclosure: true, material_project: true}
+check: {kind: hybrid, evaluator: table1_appendix, params: {sections: ["1", "2"]}}
+message: "New exploration results for a material project are reported without JORC Table 1 Sections 1 and 2 as an appendix."
+fix: "Attach JORC Table 1 Sections 1 and 2 as an appendix, explaining any criteria judged not material."
+requirement: "A report of exploration results for a material project must include JORC Code Table 1 Sections 1 and 2 as an appendix, explaining criteria judged not material."
+fixtures:
+  fail:
+    - {text: "Hole AB-25-01 intersected 12.4 g/t Au over 3.0 m.", context: {regime: au}}
+    - {text: "Drilling continues at the Main zone. Hole AB-25-02 returned 3.1 g/t Au over 6.0 m.", context: {regime: au}}
+    - {text: "Channel samples returned 4.2 g/t Au over 6.5 m. See Appendix 1 for drill hole details.", context: {regime: au}}
+  pass:
+    - {text: "Hole AB-25-01 intersected 12.4 g/t Au over 3.0 m. JORC Table 1 Sections 1 and 2 are attached as Appendix 1.", context: {regime: au}}
+    - {text: "Hole AB-25-02 returned 3.1 g/t Au over 6.0 m. Refer to Appendix 2 for JORC Code Table 1 (Section 1 and Section 2).", context: {regime: au}}
+    - {text: "Channel samples returned 4.2 g/t Au over 6.5 m. The JORC Table 1, Sections 1–2, is included as Appendix A.", context: {regime: au}}

@@ -1,0 +1,19 @@
+id: GEN-DT-01
+title: Estimates have an effective date; drill results have dates or programme context
+source_ref: "Integrity check (not a regulation)"
+source_id: INTEGRITY
+severity: check
+enabled: true
+applies_when: {regime: [CA, AU], profile_any: [resources, reserves, drilling_results]}
+check: {kind: deterministic, evaluator: dates_present}
+message: "An estimate has no effective date, or drill results have no date or programme context."
+fix: "Give the effective date of each estimate and say when the drilling was done (e.g. '2025 drill program')."
+fixtures:
+  fail:
+    - "Indicated Mineral Resources are 2.0 Mt at 1.1 g/t Au."
+    - "Hole AB-25-01 intersected 12.4 g/t Au over 3.0 m."
+    - "Hole AB-25-01 intersected 12.4 g/t Au over 3.0 m. Indicated Mineral Resources are 2.0 Mt at 1.1 g/t Au."
+  pass:
+    - "Indicated Mineral Resources, effective June 30, 2025, are 2.0 Mt at 1.1 g/t Au."
+    - "The 2025 drill program continues. Hole AB-25-01 intersected 12.4 g/t Au over 3.0 m."
+    - "Hole AB-25-01, drilled in March 2025, intersected 12.4 g/t Au over 3.0 m."

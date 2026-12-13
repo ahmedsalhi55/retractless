@@ -1,0 +1,21 @@
+id: CA-QP-02
+title: State that the QP prepared, supervised or approved the information
+source_ref: "NI 43-101 s.2.1"
+source_id: NI43101
+severity: should_fix
+enabled: true
+applies_when: {regime: [CA], profile_any: [scientific_technical]}
+check: {kind: hybrid, evaluator: qp_role_stated}
+message: "The QP statement does not make clear that the qualified person prepared, supervised the preparation of, or approved the technical information."
+fix: "Say what the QP did: 'prepared', 'supervised the preparation of' or 'reviewed and approved' the scientific and technical information."
+requirement: "Disclosure of scientific or technical information must be based on information prepared by or under the supervision of a QP, or approved by a QP; the QP statement should make this clear."
+required_items: ["the QP prepared, supervised or approved the information"]
+fixtures:
+  fail:
+    - "Hole AB-25-01 intersected 12.4 g/t Au over 3.0 m."
+    - "Hole AB-25-02 returned 3.1 g/t Au over 6.0 m. Jane Doe, P.Geo., VP Exploration, is the qualified person for the project."
+    - "Channel samples returned 4.2 g/t Au over 6.5 m. John Smith, P.Geo., an independent qualified person, is responsible for the exploration program."
+  pass:
+    - "Hole AB-25-01 intersected 12.4 g/t Au over 3.0 m. The technical content of this release was reviewed and approved by Jane Doe, P.Geo., VP Exploration and an employee of the Company, a qualified person under NI 43-101."
+    - "Grab samples returned up to 25.1 g/t Au. The scientific and technical information in this release was prepared by John Smith, P.Geo., an independent qualified person."
+    - "Hole KR-22-07 returned 0.85% Cu over 42.0 m. Exploration was supervised by Marie Tremblay, géo., Vice President Exploration and a qualified person."

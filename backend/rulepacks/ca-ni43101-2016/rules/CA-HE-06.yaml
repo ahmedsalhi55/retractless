@@ -1,0 +1,20 @@
+id: CA-HE-06
+title: Historical estimate - work needed to upgrade or verify it as current
+source_ref: "NI 43-101 s.2.4(f)"
+source_id: NI43101
+severity: must_fix
+enabled: true
+applies_when: {regime: [CA], profile_any: [historical_estimate]}
+check: {kind: llm}
+message: "The historical estimate is disclosed without the work needed to upgrade or verify it as a current estimate."
+fix: "Describe the work needed (e.g. twin drilling, re-assaying, new estimate) to upgrade or verify it as current."
+requirement: "Describe what work needs to be done to upgrade or verify the historical estimate as current mineral resources or reserves."
+fixtures:
+  fail:
+    - "A historical estimate of 2 Mt at 3 g/t Au was reported by Gold Corp. in 1985."
+    - "Noranda reported a historical resource of 5 Mt at 1.2% Cu in 1979."
+    - "The historical estimate is 1.1 Mt at 6 g/t Au (Brown, 1992)."
+  pass:
+    - "A historical estimate of 2 Mt at 3 g/t Au was reported in 1985. Twin drilling and re-assaying of core are needed to verify it as current."
+    - "To upgrade Noranda's 1979 historical resource, the Company must drill 20 confirmation holes and prepare a new estimate."
+    - "Verification of the 1992 historical estimate requires a database audit, check assays and a new resource model."

@@ -1,0 +1,20 @@
+id: CA-ET-03
+title: State the basis of the exploration target
+source_ref: "NI 43-101 s.2.3(2)(b)"
+source_id: NI43101
+severity: must_fix
+enabled: true
+applies_when: {regime: [CA], profile_any: [exploration_target]}
+check: {kind: llm}
+message: "The exploration target is disclosed without the basis on which its potential quantity and grade were determined."
+fix: "Explain the basis of the target (e.g. drill spacing, geophysics, surface sampling, dimensions and grades used)."
+requirement: "State the basis on which the disclosed potential quantity and grade of the exploration target has been determined."
+fixtures:
+  fail:
+    - "The exploration target is 20–30 Mt at 1.2–1.6% Li2O."
+    - "We have an exploration target of 5–8 Mt at 0.8–1.1% Cu at the North prospect."
+    - "An exploration target of 10–15 Mt at 1.8–2.4 g/t Au was announced."
+  pass:
+    - "The exploration target of 20–30 Mt at 1.2–1.6% Li2O is based on 15 drill holes over a 2 km strike length, a 20 m average thickness and the grade range of drill intercepts."
+    - "The exploration target of 5–8 Mt at 0.8–1.1% Cu is based on the extent of a magnetic anomaly and grades from 40 surface samples."
+    - "The exploration target of 10–15 Mt at 1.8–2.4 g/t Au is based on modelling of 22 drill holes at 100 m spacing."

@@ -1,0 +1,20 @@
+id: AU-HF-12
+title: Later reports of historical/foreign estimates cross-reference the first announcement
+source_ref: "ASX LR 5.13"
+source_id: ASXLR5
+severity: must_fix
+enabled: true
+applies_when: {regime: [AU], profile_any: [historical_estimate, foreign_code_estimate], first_disclosure: false, material_project: true}
+check: {kind: llm}
+message: "A later report of a historical or foreign estimate does not cross-reference the first announcement, confirm there is no new material information, or keep the LR 5.12.9 caution."
+fix: "Cross-reference the first announcement, confirm no new material information, and repeat the LR 5.12.9 cautionary statement next to the estimate."
+requirement: "Subsequent reports of historical or foreign estimates must identify the original announcement, confirm the entity is not in possession of new information that materially affects it, and include the LR 5.12.9 cautionary statement proximate to the estimate."
+fixtures:
+  fail:
+    - {text: "The historical estimate of 2 Mt at 3 g/t Au remains a key target.", context: {regime: au, first_disclosure: false}}
+    - {text: "As previously reported, historical resources of 5 Mt at 1.2% Cu exist on the project.", context: {regime: au, first_disclosure: false}}
+    - {text: "The foreign estimate of 10 Mt at 1.2% Li2O underpins our strategy.", context: {regime: au, first_disclosure: false}}
+  pass:
+    - {text: "The historical estimate of 2 Mt at 3 g/t Au was first reported on 3 March 2025. The Company is not in possession of any new information that materially affects it. The historical estimate is not reported in accordance with the JORC Code; a competent person has not done sufficient work to classify it, and it is uncertain it will be reported under JORC.", context: {regime: au, first_disclosure: false}}
+    - {text: "Historical resources of 5 Mt at 1.2% Cu (see announcement of 10 June 2025) remain unchanged with no new material information. They are not reported under the JORC Code and a competent person has not done sufficient work to classify them; it is uncertain whether they will be reported under JORC.", context: {regime: au, first_disclosure: false}}
+    - {text: "Hole AB-25-01 returned 12.4 g/t Au over 3.0 m.", context: {regime: au, first_disclosure: false}, expect: not_applicable}

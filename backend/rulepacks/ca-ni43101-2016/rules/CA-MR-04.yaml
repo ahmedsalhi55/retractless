@@ -1,0 +1,20 @@
+id: CA-MR-04
+title: Give quantity and grade whenever contained metal is disclosed
+source_ref: "NI 43-101 s.2.2(d)"
+source_id: NI43101
+severity: must_fix
+enabled: true
+applies_when: {regime: [CA], profile_any: [resources]}
+check: {kind: deterministic, evaluator: contained_needs_tonnes_grade}
+message: "Contained metal is disclosed without the quantity (tonnage) and grade for the same category."
+fix: "Next to each contained-metal figure, give the tonnage and grade of the same category."
+fixtures:
+  fail:
+    - "Inferred Mineral Resources contain 1.2 Moz gold."
+    - "MI&I resources now total 2.4 Moz gold."
+    - "Indicated Mineral Resources of 4.0 Mt contain 300,000 oz of gold."
+    - "Indicated Mineral Resources are 426 Mt at 561 ppm Li2O. The deposit is estimated to contain 600,000 tonnes of lithium carbonate equivalent."
+  pass:
+    - "Indicated Mineral Resource of 2.1 Mt at 5.4 g/t Au for 365,000 oz."
+    - "Inferred Mineral Resources of 1.5 Mt at 1.7 g/t Au contain 82,000 oz gold."
+    - "Measured Resources of 10.0 Mt at 1.00% Cu containing 100,000 t copper."

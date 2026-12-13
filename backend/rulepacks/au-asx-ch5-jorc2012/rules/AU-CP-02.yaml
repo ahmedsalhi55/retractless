@@ -1,0 +1,19 @@
+id: AU-CP-02
+title: Reminder - the Competent Person's prior written consent is required
+source_ref: "ASX LR 5.22; JORC cl.9"
+source_id: ASXLR5
+severity: check
+enabled: true
+applies_when: {regime: [AU], profile_any: [exploration_info, resources, reserves, exploration_target], first_disclosure: true, material_project: true}
+check: {kind: deterministic, evaluator: cp_consent}
+message: "No statement was found that the Competent Person consents to the inclusion of the information in the form and context in which it appears. Confirm you hold the CP's prior written consent."
+fix: "Obtain the CP's prior written consent and include the consent statement."
+fixtures:
+  fail:
+    - {text: "Hole AB-25-01 intersected 12.4 g/t Au over 3.0 m.", context: {regime: au}}
+    - {text: "Indicated Mineral Resources are 2.0 Mt at 1.1 g/t Au. Ann Brown, MAusIMM, is the Competent Person.", context: {regime: au}}
+    - {text: "Channel samples returned 4.2 g/t Au over 6.5 m.", context: {regime: au}}
+  pass:
+    - {text: "Hole AB-25-01 intersected 12.4 g/t Au over 3.0 m. Ann Brown consents to the inclusion of this information in the form and context in which it appears.", context: {regime: au}}
+    - {text: "Indicated Mineral Resources are 2.0 Mt at 1.1 g/t Au. Tom Green has given prior written consent to the inclusion of the matters based on his information in the form and context in which it appears.", context: {regime: au}}
+    - {text: "Channel samples returned 4.2 g/t Au over 6.5 m. The Competent Person consents to the inclusion in this report of the matters based on their information in the form and context in which it appears.", context: {regime: au}}

@@ -1,0 +1,31 @@
+id: CA-LN-02
+title: Avoid promotional or misleading terms
+source_ref: "CSA SN 43-309; 43-101CP general guidance (6)"
+source_id: SN43309
+severity: should_fix
+enabled: true
+proven: true
+proven_note: "Proven: it points at the exact word. On unseen real releases its failures were right (round 3: 'world-class'); the one false alarm ('management estimates' in forward-looking statements) was fixed by ignoring legal boilerplate."
+applies_when: {regime: [CA]}
+check:
+  kind: hybrid
+  evaluator: forbidden_terms
+  params:
+    terms:
+      - "\\bworld[- ]class\\b"
+      - "\\bspectacular\\b"
+      - "\\bexceptional\\s+(?:\\w+\\s+)?(?:results?|grades?|intercepts?|values?)\\b"
+      - "\\bproduction[- ]ready\\b"
+      - "\\bmanagement(?:'s|’s)?\\s+estimates?\\b"
+message: "The disclosure uses promotional or potentially misleading terms (e.g. 'world-class', 'spectacular results', 'production ready', 'management estimates')."
+fix: "Remove the promotional wording and let the factual results speak for themselves."
+why_it_matters: "CSA Staff Notice 43-309: 38% of reviewed presentations used promotional or misleading language."
+fixtures:
+  fail:
+    - "Acme's world-class project returned 12.4 g/t Au over 3.0 m."
+    - "Spectacular results continue at the Main zone with 25.1 g/t Au."
+    - "The project is production ready according to management estimates."
+  pass:
+    - "Hole AB-25-01 returned 12.4 g/t Au over 3.0 m at the Main zone."
+    - "Drilling continues at the Main zone."
+    - "The Company plans further drilling in 2026."

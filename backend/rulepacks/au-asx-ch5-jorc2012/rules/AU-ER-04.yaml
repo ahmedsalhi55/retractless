@@ -1,0 +1,21 @@
+id: AU-ER-04
+title: Explain data aggregation methods
+source_ref: "JORC Table 1 s.2"
+source_id: JORC2012
+severity: must_fix
+enabled: true
+applies_when: {regime: [AU], profile_any: [assay_results]}
+check: {kind: llm}
+message: "Data aggregation is not explained: weighting, top-cuts, cut-off grades, and how short high-grade and long low-grade lengths were combined (with examples)."
+fix: "State the aggregation method (length-weighted averages), any top-cut, the reporting cut-off grade, maximum internal dilution, and show how high-grade sub-intervals were included."
+requirement: "Describe data aggregation methods: weighting averaging techniques, maximum and/or minimum grade truncations (top-cuts), cut-off grades, and where short lengths of high-grade results and longer lengths of low-grade results are aggregated, the procedure used with typical examples."
+required_items: ["weighting method", "top-cuts", "cut-off grade", "aggregation of high- and low-grade lengths with examples"]
+fixtures:
+  fail:
+    - {text: "Hole AB-25-01 intersected 1.2 g/t Au over 85.0 m, including 15.1 g/t Au over 2.0 m.", context: {regime: au}}
+    - {text: "Intercepts were calculated using a 0.3 g/t Au cut-off. Hole AB-25-01 returned 1.2 g/t Au over 85.0 m.", context: {regime: au}}
+    - {text: "Hole AB-25-02 returned 0.45% Cu over 210 m.", context: {regime: au}}
+  pass:
+    - {text: "Intercepts are length-weighted averages at a 0.3 g/t Au cut-off with up to 4 m internal dilution and no top-cut. Hole AB-25-01 returned 1.2 g/t Au over 85.0 m, including 15.1 g/t Au over 2.0 m.", context: {regime: au}}
+    - {text: "Results are length-weighted, use a 0.2% Cu cut-off, no top-cut, and high-grade sub-intervals above 1% Cu are reported separately. Hole AB-25-02 returned 0.45% Cu over 210 m including 1.8% Cu over 12 m.", context: {regime: au}}
+    - {text: "Composites are length-weighted at a 0.5 g/t Au cut-off; grades were top-cut at 50 g/t Au. Hole AB-25-03 returned 2.1 g/t Au over 20 m.", context: {regime: au}}

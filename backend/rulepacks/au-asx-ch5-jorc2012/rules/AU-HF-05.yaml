@@ -1,0 +1,20 @@
+id: AU-HF-05
+title: Historical/foreign estimate - work programs, key assumptions, parameters and methods
+source_ref: "ASX LR 5.12.5"
+source_id: ASXLR5
+severity: must_fix
+enabled: true
+applies_when: {regime: [AU], profile_any: [historical_estimate, foreign_code_estimate], material_project: true}
+check: {kind: llm}
+message: "The report does not describe the work programs on which the estimate is based and its key assumptions, mining and processing parameters and methods."
+fix: "Summarize the work behind the estimate and its key assumptions, mining and processing parameters and methods, to the extent known."
+requirement: "To the extent known, provide a summary of the work programs on which the historical or foreign estimates are based and of the key assumptions, mining and processing parameters and methods used."
+fixtures:
+  fail:
+    - {text: "A historical estimate of 2 Mt at 3 g/t Au was reported in 1985 by Gold Corp.", context: {regime: au}}
+    - {text: "Historical resources of 5 Mt at 1.2% Cu were reported in 1979.", context: {regime: au}}
+    - {text: "The foreign estimate is 10 Mt at 1.2% Li2O (NI 43-101, 2024).", context: {regime: au}}
+  pass:
+    - {text: "The 1985 historical estimate was based on 40 diamond holes and used polygonal estimation with a 1 g/t Au cut-off; mining and processing parameters are not known.", context: {regime: au}}
+    - {text: "The 1979 historical resource used 120 holes on 50 m sections, a 0.5% Cu cut-off and assumed open-pit mining.", context: {regime: au}}
+    - {text: "The foreign estimate used ordinary kriging, a 0.4% Li2O cut-off and an open-pit shell at US$1,500/t spodumene concentrate.", context: {regime: au}}

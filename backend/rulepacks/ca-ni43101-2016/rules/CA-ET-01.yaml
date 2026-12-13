@@ -1,0 +1,22 @@
+id: CA-ET-01
+title: Give exploration targets as ranges of quantity and grade
+source_ref: "NI 43-101 s.2.3(2)"
+source_id: NI43101
+severity: must_fix
+enabled: true
+applies_when: {regime: [CA], profile_any: [exploration_target]}
+check:
+  kind: deterministic
+  evaluator: exploration_target_ranges
+  params: {require_ranges: [tonnes, grade]}
+message: "The exploration target is not expressed as ranges of potential quantity and grade."
+fix: "Express the target as a tonnage range and a grade range (e.g. '20–30 Mt at 1.2–1.6% Li2O')."
+fixtures:
+  fail:
+    - "The Company has an exploration target of 20 Mt at 1.5% Li2O."
+    - "An exploration target of 10–15 Mt at 2.0 g/t Au was estimated for the Eastern zone."
+    - "The exploration target is 5 Mt grading 0.8–1.1% Cu."
+  pass:
+    - "The Company has an exploration target of 20–30 Mt at 1.2–1.6% Li2O."
+    - "An exploration target of 10 to 15 Mt at 1.8 to 2.4 g/t Au was estimated for the Eastern zone."
+    - "The exploration target is 5–8 Mt grading 0.8–1.1% Cu."

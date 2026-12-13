@@ -1,0 +1,25 @@
+id: AU-ER-03
+title: State the relationship between mineralisation width and intercept length
+source_ref: "JORC Table 1 s.2"
+source_id: JORC2012
+severity: must_fix
+enabled: true
+applies_when: {regime: [AU], profile_any: [assay_results]}
+check:
+  kind: hybrid
+  evaluator: widths_and_true_widths
+  params:
+    near_miss:
+      "true width, or a clear statement that true width is not known": ["true\\s+(?:thickness|width)", "apparent\\s+(?:width|thickness)", "perpendicular\\s+to\\s+(?:the\\s+)?(?:mineraliz|mineralis|vein|strike)", "(?:intersection|core)\\s+angle"]
+message: "Intercepts are reported without stating the relationship between mineralisation width and intercept length (e.g. 'down hole length, true width not known')."
+fix: "State whether widths are true widths; if not known, say clearly e.g. 'down hole length, true width not known'."
+requirement: "Report the relationship between mineralisation widths and intercept lengths; if only down-hole lengths are reported, a clear statement such as 'down hole length, true width not known' is required."
+fixtures:
+  fail:
+    - {text: "Hole AB-25-01 intersected 12.4 g/t Au over 3.0 m.", context: {regime: au}}
+    - {text: "Hole AB-25-02 returned 1.25% Cu across 10.5 metres and hole AB-25-03 returned 0.9% Cu across 22.0 metres.", context: {regime: au}}
+    - {text: "Hole GD-25-03 returned 3.1 g/t Au.", context: {regime: au}}
+  pass:
+    - {text: "Hole AB-25-01 intersected 12.4 g/t Au over 3.0 m (down hole length, true width not known).", context: {regime: au}}
+    - {text: "Hole AB-25-02 returned 1.25% Cu over an estimated true width of 10.5 metres.", context: {regime: au}}
+    - {text: "Rock chip samples returned up to 25.1 g/t Au.", context: {regime: au}}

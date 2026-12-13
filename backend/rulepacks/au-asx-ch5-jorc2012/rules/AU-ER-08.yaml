@@ -1,0 +1,20 @@
+id: AU-ER-08
+title: No unreasonable implication of an economic discovery
+source_ref: "JORC cl.18–19"
+source_id: JORC2012
+severity: must_fix
+enabled: true
+applies_when: {regime: [AU], profile_any: [exploration_info]}
+check: {kind: llm}
+message: "The report implies that a potentially economic discovery has been made without reasonable basis, or assigns tonnage/grade to exploration results (outside a JORC cl.17 exploration target)."
+fix: "Remove statements implying economic potential or tonnages derived from exploration results, unless reported as an exploration target under cl.17."
+requirement: "Public reports of exploration results must not contain estimates of tonnage and grade (other than an exploration target under cl.17) and must not unreasonably imply that potentially economic mineralisation has been discovered."
+fixtures:
+  fail:
+    - {text: "Hole AB-25-01 returned 12.4 g/t Au over 3.0 m, confirming an economic gold deposit.", context: {regime: au}}
+    - {text: "Drilling suggests about 5 Mt of 2 g/t Au mineralisation at the Main zone.", context: {regime: au}}
+    - {text: "Hole NP-25-01 returned 4.1 g/t Au over 6.0 m. These results demonstrate a potential mine at North prospect.", context: {regime: au}}
+  pass:
+    - {text: "Hole AB-25-01 returned 12.4 g/t Au over 3.0 m. Further drilling is needed to determine the extent of mineralisation.", context: {regime: au}}
+    - {text: "Drilling at the Main zone returned 2.1 g/t Au over 20 m.", context: {regime: au}}
+    - {text: "Rock chips returned up to 25.1 g/t Au; follow-up mapping is planned.", context: {regime: au}}

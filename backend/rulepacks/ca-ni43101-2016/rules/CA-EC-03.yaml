@@ -1,0 +1,19 @@
+id: CA-EC-03
+title: State metal price assumptions for estimates and economics
+source_ref: "NI 43-101 s.3.4(c); CSA SN 43-309 (30% missed)"
+source_id: NI43101
+severity: should_fix
+enabled: true
+applies_when: {regime: [CA], profile_any: [resources, economic_analysis]}
+check: {kind: deterministic, evaluator: metal_price_assumptions}
+message: "Resource estimates or economic results are disclosed without the metal price assumptions."
+fix: "State the metal price(s) used (e.g. 'US$1,800/oz gold')."
+fixtures:
+  fail:
+    - "Indicated Mineral Resources are 2.0 Mt at 1.1 g/t Au."
+    - "The PEA has an after-tax NPV of US$450M and IRR of 25%."
+    - "Inferred Mineral Resources are 3.0 Mt at 0.9% Cu."
+  pass:
+    - "Indicated Mineral Resources are 2.0 Mt at 1.1 g/t Au, estimated using a gold price of US$1,800/oz."
+    - "The PEA has an after-tax NPV of US$450M and IRR of 25% using metal prices of US$1,900/oz gold and US$24/oz silver."
+    - "Inferred Mineral Resources are 3.0 Mt at 0.9% Cu using a long-term copper price of US$4.00/lb."

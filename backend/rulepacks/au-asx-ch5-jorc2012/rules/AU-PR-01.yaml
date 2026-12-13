@@ -1,0 +1,20 @@
+id: AU-PR-01
+title: Presentations - new Chapter 5 information first released as a stand-alone announcement
+source_ref: "ASX Compliance Update 08/24"
+source_id: ASXCU0824
+severity: must_fix
+enabled: true
+applies_when: {regime: [AU], doc_type: [presentation], first_disclosure: true, profile_any: [scientific_technical]}
+check: {kind: llm}
+message: "The presentation appears to contain new or materially changed Chapter 5 information. Confirm it was first released in a stand-alone announcement."
+fix: "Release the new information in a stand-alone ASX announcement before (or with) the presentation, and cross-reference it."
+requirement: "New or materially changed exploration results, estimates, production targets or forecast financial information must first be released as a stand-alone announcement, not first in an investor presentation."
+fixtures:
+  fail:
+    - {text: "New drilling results: hole AB-25-09 returned 12.4 g/t Au over 3.0 m.", context: {regime: au, doc_type: presentation}}
+    - {text: "Maiden Indicated Mineral Resource of 2.0 Mt at 1.1 g/t Au (first announced here).", context: {regime: au, doc_type: presentation}}
+    - {text: "Updated Exploration Target: 20–30 Mt at 1.2–1.6% Li2O.", context: {regime: au, doc_type: presentation}}
+  pass:
+    - {text: "Hole AB-25-09 returned 12.4 g/t Au over 3.0 m (see ASX announcement of 3 March 2025).", context: {regime: au, doc_type: presentation}}
+    - {text: "Indicated Mineral Resource of 2.0 Mt at 1.1 g/t Au, as released to ASX on 1 May 2025.", context: {regime: au, doc_type: presentation}}
+    - {text: "Exploration Target (refer ASX release of 10 June 2025): 20–30 Mt at 1.2–1.6% Li2O.", context: {regime: au, doc_type: presentation}}
